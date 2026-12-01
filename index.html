@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CPRM Live Demos</title>
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#1b2140;--mute:#5b6283;--navy:#2a3990;--band:#2a3990;--pink:#d23369;--berry:#9c254d;--blue:#7890cd;--teal:#2f8f86;--panel:#f3f5fc;--line:#d9ddef;--grid:#e7e9f4;--warn:#fff4e0;--warnline:#e0a33a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Cabin,"Gill Sans","Gill Sans MT",Calibri,"Segoe UI",sans-serif;overflow-x:clip}
+.top{background:var(--band);color:#fff;padding:12px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:20}
+.top h1{margin:0;font-size:20px;line-height:1.2;font-weight:700;flex:1}
+.top h1 small{display:block;font-weight:400;font-size:13.5px;color:#d8defa}
+.tocbtn{display:none;height:40px;padding:0 14px;border-radius:10px;border:1.5px solid #8796dd;background:transparent;color:#fff;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.shell{display:grid;grid-template-columns:290px minmax(0,1fr);align-items:start}
+.toc{position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;border-right:1px solid var(--line);padding:14px 10px 30px 14px;background:var(--panel)}
+.toc h4{margin:16px 6px 6px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
+.toc h4:first-child{margin-top:2px}
+.toc h4 span{display:block;text-transform:none;letter-spacing:0;color:var(--mute);font-weight:400;font-size:12.5px}
+.toc a{display:block;text-decoration:none;color:var(--ink);border-radius:8px;padding:6px 8px;font-size:14.5px;line-height:1.3}
+.toc a:hover{background:#e6e9f8}
+.toc a.on{background:var(--navy);color:#fff;font-weight:600}
+.toc a b{display:inline-block;min-width:1.6em;font-weight:700}
+.toc .sub{margin:2px 0 8px 22px;border-left:2px solid var(--line);padding-left:6px}
+.toc .sub a{font-size:13.5px;color:var(--mute);padding:3px 8px}
+.toc .sub a:hover{color:var(--ink)}
+main{padding:20px 24px 60px;max-width:1360px}
+.kicker{color:var(--pink);font-weight:600;font-size:14.5px;margin:0}
+h2{margin:2px 0 4px;font-size:clamp(25px,2.6vw,34px);line-height:1.1;letter-spacing:-.015em;color:var(--navy);text-wrap:balance}
+.srcl{font-size:13.5px;color:var(--mute);margin:0 0 12px}
+.dhead{display:flex;gap:10px 20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.pager{display:flex;gap:8px}
+.btn{height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14.5px inherit;font-family:inherit;cursor:pointer}
+.btn:hover{border-color:var(--navy)}
+.btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.idea{background:var(--panel);border-left:5px solid var(--navy);border-radius:10px;padding:12px 16px;margin:0 0 12px;max-width:95ch}
+.idea p{margin:0 0 6px}.idea p:last-child{margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin:0 0 16px}
+.fig1{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}
+.fig1 span{display:block;font-size:13px;color:var(--mute);line-height:1.25}
+.fig1 strong{font-size:clamp(19px,2vw,24px);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--navy)}
+.fig1.hot{border-color:var(--pink)}.fig1.hot strong{color:var(--pink)}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}
+.levers{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow-y:auto;background:var(--panel);border-radius:14px;padding:12px 14px}
+.levers h3{margin:0 0 2px;font-size:16px;color:var(--navy)}
+.levers .lh{font-size:13px;color:var(--mute);margin:0 0 8px}
+.levers h5{margin:12px 0 4px;font-size:13px;color:var(--pink);text-transform:uppercase;letter-spacing:.05em}
+.lv{margin:0 0 10px;padding:0 0 8px;border-bottom:1px solid var(--line)}
+.lv:last-child{border-bottom:0}
+.lv label,.lv .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:600}
+.lv output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--pink)}
+.lv p{margin:2px 0 0;font-size:12.8px;line-height:1.35;color:var(--mute)}
+input[type=range]{width:100%;height:26px;accent-color:#d23369;margin:2px 0 0}
+input[type=number],select{width:100%;height:34px;font:15px inherit;font-family:inherit;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 6px;font-variant-numeric:tabular-nums}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.seg .btn{height:34px;font-size:13.5px;padding:0 10px}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:4px}
+.ngrid div span{display:block;font-size:12px;color:var(--mute);font-weight:400}
+.reset{width:100%;margin:0 0 10px}
+.step{border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px;scroll-margin-top:76px}
+.step h3{margin:0 0 6px;font-size:18px;color:var(--navy);display:flex;gap:10px;align-items:baseline}
+.step h3 i{font-style:normal;flex:none;background:var(--navy);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}
+.step p{margin:0 0 8px;max-width:88ch}
+.f{font-family:"Cambria Math",Cambria,Georgia,serif;font-size:16px;line-height:1.55;background:#f7f8fd;border:1px solid var(--grid);border-radius:8px;padding:7px 10px;margin:6px 0 8px;overflow-x:auto}
+.f .ar{font-family:Arial,"Segoe UI Symbol",sans-serif}
+.f b{color:var(--pink)}
+.cap{font-size:14px;color:var(--ink);background:#fafbff;border-left:3px solid var(--blue);padding:6px 10px;margin:8px 0 4px}
+.cap b{color:var(--navy)}
+.chk{font-size:13.8px;background:var(--warn);border-left:4px solid var(--warnline);border-radius:6px;padding:7px 10px;margin:8px 0 2px}
+.chk b{color:#8a5a00}
+.chart{position:relative;width:100%;margin:6px 0 2px}
+.chart svg{display:block;width:100%}
+svg text{font:12.5px Cabin,"Gill Sans","Gill Sans MT",Calibri,sans-serif;fill:var(--mute)}
+svg .lab{fill:var(--ink)}
+svg .ttl{fill:var(--navy);font-weight:700;font-size:14px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;margin:2px 2px 4px}
+.legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;background:var(--c);margin-right:6px;vertical-align:-1px}
+.scroll{overflow-x:auto;margin:4px 0 6px}
+table{border-collapse:collapse;font-size:14px;min-width:60%}
+th,td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600;vertical-align:bottom}
+tr.hl td{background:#fde9f0;font-weight:600}
+td.hl{background:#fde9f0;font-weight:600}
+tr.tot td{border-top:2px solid var(--navy);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.heat{min-width:0}.heat td{text-align:center;padding:2px 3px;font-size:11px;min-width:2.1em}
+.heat th{font-size:11px;padding:2px 3px}
+ul.q{margin:4px 0 8px;padding-left:20px}ul.q li{margin:0 0 4px}
+.loopfig{max-width:720px}
+@media(max-width:1180px){.work{grid-template-columns:minmax(0,1fr)}.levers{position:static;max-height:none;order:-1}}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.tocbtn{display:block}.toc{display:none;position:fixed;inset:64px 0 0 0;height:auto;z-index:30;border-right:0;box-shadow:0 10px 30px rgba(0,0,0,.2)}.toc.open{display:block}main{padding:16px 14px 50px}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:4px 5px}.top h1 small{display:none}}
+@media print{.toc,.levers,.top,.pager{display:none}.shell,.work{display:block}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="tocbtn" id="tocbtn" aria-expanded="false" aria-controls="toc">Contents</button>
+  <h1>Credit Portfolio Risk Management: live demos<small>Each demo rebuilds one course spreadsheet step by step. Move the levers to see what drives the result.</small></h1>
+</header>
+<div class="shell">
+  <nav class="toc" id="toc" aria-label="Table of contents"></nav>
+  <main>
+    <div class="dhead">
+      <div><p class="kicker" id="kick"></p><h2 id="title"></h2><p class="srcl" id="src"></p></div>
+      <div class="pager"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button></div>
+    </div>
+    <section class="idea" id="idea" aria-label="The idea"></section>
+    <div class="figs" id="figs"></div>
+    <div class="work">
+      <div id="steps"></div>
+      <aside class="levers" id="levers" aria-label="Levers"></aside>
+    </div>
+  </main>
+</div>
+<script>
+/* CPRM demos: calculation layer. Pure functions, no DOM. Tested with node. */
+(function (root) {
+  'use strict';
+  const C = {};
+
+  /* ---------- basic statistics ---------- */
+  C.mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+  C.varS = a => { const m = C.mean(a); return a.reduce((s, x) => s + (x - m) ** 2, 0) / (a.length - 1); };
+
+  // standard normal density and CDF (Abramowitz-Stegun 7.1.26 via erf with high-accuracy rational approx)
+  C.phi = x => Math.exp(-(x ** 2) / 2) / Math.sqrt(2 * Math.PI);
+  C.Phi = x => {
+    // Hart (1968) double-precision algorithm, as given by G. West (2005)
+    const z = Math.abs(x); let c;
+    if (z > 37) c = 0;
+    else {
+      const e = Math.exp(-z * z / 2);
+      if (z < 7.07106781186547) {
+        let n = 3.52624965998911e-02 * z + 0.700383064443688; n = n * z + 6.37396220353165; n = n * z + 33.912866078383; n = n * z + 112.079291497871; n = n * z + 221.213596169931; n = n * z + 220.206867912376;
+        let d = 8.83883476483184e-02 * z + 1.75566716318264; d = d * z + 16.064177579207; d = d * z + 86.7807322029461; d = d * z + 296.564248779674; d = d * z + 637.333633378831; d = d * z + 793.826512519948; d = d * z + 440.413735824752;
+        c = e * n / d;
+      } else {
+        let b = z + 0.65; b = z + 4 / b; b = z + 3 / b; b = z + 2 / b; b = z + 1 / b; c = e / b / 2.506628274631;
+      }
+    }
+    return x > 0 ? 1 - c : c;
+  };
+  // inverse normal CDF (Acklam), refined by one Newton step
+  C.PhiInv = p => {
+    if (p <= 0) return -Infinity; if (p >= 1) return Infinity;
+    const a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+    const b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+    const c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+    const d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+    const pl = 0.02425; let q, r, x;
+    if (p < pl) { q = Math.sqrt(-2 * Math.log(p)); x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    else if (p <= 1 - pl) { q = p - 0.5; r = q * q; x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+    else { q = Math.sqrt(-2 * Math.log(1 - p)); x = -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    const e = C.Phi(x) - p; const u = e * Math.sqrt(2 * Math.PI) * Math.exp(x * x / 2);
+    return x - u / (1 + x * u / 2);
+  };
+
+  // Bivariate normal CDF P(X<h, Y<k; r). Genz (2004) algorithm (port of bvnu), accurate to ~1e-15.
+  C.bvn = (h, k, r) => {
+    if (h === -Infinity || k === -Infinity) return 0;
+    if (h === Infinity) return C.Phi(k);
+    if (k === Infinity) return C.Phi(h);
+    return bvnu(-h, -k, r);
+  };
+  function bvnu(dh, dk, r) {
+    // P(X>dh, Y>dk)
+    let w, x;
+    if (Math.abs(r) < 0.3) {
+      w = [0.1713244923791705, 0.3607615730481384, 0.4679139345726904];
+      x = [0.9324695142031522, 0.6612093864662647, 0.2386191860831970];
+    } else if (Math.abs(r) < 0.75) {
+      w = [0.04717533638651177, 0.1069393259953183, 0.1600783285433464, 0.2031674267230659, 0.2334925365383547, 0.2491470458134029];
+      x = [0.9815606342467191, 0.9041172563704750, 0.7699026741943050, 0.5873179542866171, 0.3678314989981802, 0.1252334085114692];
+    } else {
+      w = [0.01761400713915212, 0.04060142980038694, 0.06267204833410906, 0.08327674157670475, 0.1019301198172404, 0.1181945319615184, 0.1316886384491766, 0.1420961093183821, 0.1491729864726037, 0.1527533871307259];
+      x = [0.9931285991850949, 0.9639719272779138, 0.9122344282513259, 0.8391169718222188, 0.7463319064601508, 0.6360536807265150, 0.5108670019508271, 0.3737060887154196, 0.2277858511416451, 0.07652652113349733];
+    }
+    const h = dh, k = dk; let hk = h * k, bvn = 0;
+    if (Math.abs(r) < 0.925) {
+      const hs = (h * h + k * k) / 2, asr = Math.asin(r);
+      for (let i = 0; i < w.length; i++) {
+        for (const sgn of [-1, 1]) {
+          const sn = Math.sin(asr * (sgn * x[i] + 1) / 2);
+          bvn += w[i] * Math.exp((sn * hk - hs) / (1 - sn * sn));
+        }
+      }
+      bvn = bvn * asr / (4 * Math.PI) + C.Phi(-h) * C.Phi(-k);
+    } else {
+      let kk = k, hkk = hk;
+      if (r < 0) { kk = -k; hkk = -hk; }
+      if (Math.abs(r) < 1) {
+        const as = (1 - r) * (1 + r); let a = Math.sqrt(as); const bs = (h - kk) ** 2;
+        const c = (4 - hkk) / 8, d = (12 - hkk) / 16;
+        let asr = -(bs / as + hkk) / 2;
+        if (asr > -100) bvn = a * Math.exp(asr) * (1 - c * (bs - as) * (1 - d * bs / 5) / 3 + c * d * as * as / 5);
+        if (hkk > -100) {
+          const b = Math.sqrt(bs);
+          bvn -= Math.exp(-hkk / 2) * Math.sqrt(2 * Math.PI) * C.Phi(-b / a) * b * (1 - c * bs * (1 - d * bs / 5) / 3);
+        }
+        a = a / 2;
+        for (let i = 0; i < w.length; i++) {
+          for (const sgn of [-1, 1]) {
+            let xs = (a * (sgn * x[i] + 1)) ** 2; const rs = Math.sqrt(1 - xs);
+            asr = -(bs / xs + hkk) / 2;
+            if (asr > -100) bvn += a * w[i] * Math.exp(asr) * (Math.exp(-hkk * (1 - rs) / (2 * (1 + rs))) / rs - (1 + c * xs * (1 + d * xs)));
+          }
+        }
+        bvn = -bvn / (2 * Math.PI);
+      }
+      if (r > 0) bvn += C.Phi(-Math.max(h, kk));
+      else { bvn = -bvn; if (kk > h) bvn += C.Phi(kk) - C.Phi(h); }
+    }
+    return Math.max(0, Math.min(1, bvn));
+  }
+
+  // seeded RNG (Park-Miller) and standard normal draws (Box-Muller)
+  C.rng = seed => { let s = (seed % 2147483647 + 2147483647) % 2147483647 || 1; return () => (s = s * 16807 % 2147483647) / 2147483647; };
+  C.normals = (n, seed) => { const u = C.rng(seed); const out = new Float64Array(n); for (let i = 0; i < n; i += 2) { const r = Math.sqrt(-2 * Math.log(u())), t = 2 * Math.PI * u(); out[i] = r * Math.cos(t); if (i + 1 < n) out[i + 1] = r * Math.sin(t); } return out; };
+  C.quantile = (arr, q) => { const a = Array.from(arr).sort((x, y) => x - y); const pos = (a.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos); return a[lo] + (a[hi] - a[lo]) * (pos - lo); };
+
+  C.sum = a => a.reduce((s, x) => s + x, 0);
+  C.sd = a => Math.sqrt(C.varS(a));
+
+  /* =====================================================================
+     DEMO 1 — Performance_Risk_Factoring_Example_RAPM.xlsx, "Channels RAPM Analysis"
+     ===================================================================== */
+  C.ch = {
+    names: ['OTC', 'ATM', 'Agency/Mobile'],
+    data: [[570, 619, 271], [500, 551, 248], [486, 571, 237], [556, 754, 282], [606, 683, 301], [509, 585, 283], [477, 552, 275], [534, 726, 295], [618, 730, 342], [523, 584, 300], [475, 540, 286], [492, 657, 314]],
+    revenue: [207, 241, 100], cost: [60, 14, 7], alpha: 0.2,
+    typedRisk: [68.4, 105.94, 43.4] // row 31 of the sheet
+  };
+  C.channels = (alpha, revenue, cost) => C.ch.names.map((name, j) => {
+    const col = C.ch.data.map(r => r[j]);
+    const mean = C.mean(col), variance = C.varS(col), vol = Math.sqrt(variance);
+    const max = Math.max(...col), min = Math.min(...col), dist = max - min;
+    const risk = alpha * dist + (1 - alpha) * vol;          // B20 = alpha*B19 + gamma*B16
+    const ret = revenue[j] - cost[j];
+    return { name, col, mean, variance, vol, max, min, dist, risk, ret, rapm: ret / risk, rapmTyped: ret / C.ch.typedRisk[j] };
+  });
+
+  /* =====================================================================
+     DEMO 2 — same workbook, "Fitted P&L Risk Factors" (Equity Bank weekly P&L, Jan-Apr 2012)
+     ===================================================================== */
+  C.pnl = {
+    dates: ['14 Jan', '21 Jan', '28 Jan', '4 Feb', '11 Feb', '18 Feb', '25 Feb', '3 Mar', '10 Mar', '17 Mar', '24 Mar', '31 Mar', '7 Apr', '14 Apr', '21 Apr', '28 Apr'],
+    actual: [25732125.370000005, 507017528.7800001, 258577349.02999997, 236894349.78999996, 374067721.24, -80243146.37000012, 573852609.5000002, -320705572.4200001, 679350006.5, -80756523.49000025, 322161101.4300003, 127038354.80999994, 529869429.71000004, 198199520.5, 539890702.2299995, -331009035.4499998],
+    fitted: [11632245.001098752, 408522535.9836911, -9945369.546800435, 152396678.92050973, 454355755.54011285, 49676972.66822994, 431927104.2741287, -147179048.29087183, 825121431.5632906, -61902045.31254953, 471293431.65247566, 12458450.947623044, 522411706.96910775, 141307945.5169412, 371027612.0288943, -73168886.75588346],
+    coef: [['Intercept', 350174425.3866577, 137551766.64537984, 2.5457646522958677, 0.02719942143629471], ['Clearing', -0.12000785101745187, 0.08363526537676498, -1.4348953216903606, 0.17913255233814718], ['Cash withdrawal', 0.12010031042900479, 0.062287157530988485, 1.9281713147570378, 0.08003472893327547], ['Net RTGS', -0.025070753250800288, 0.031335764965884784, -0.8000683333594949, 0.4406077266310441], ['Lagged P&L', -0.7173009062392534, 0.16199199462567113, -4.428002185520231, 0.0010149712067947366]],
+    r2: 0.7845942844345969, adjR2: 0.7062649333199048, se: 170023112.55764166, F: 10.0166, sigF: 0.00114404, n: 16, k: 4,
+    kpi: { level: 25000000, target: 600000000, sigma: 0.01, H: 1 } // H75, H78, H77, H74; mu = (target - level)/level (H76)
+  };
+  C.pnlStats = () => {
+    const a = C.pnl.actual, f = C.pnl.fitted; const res = a.map((x, i) => x - f[i]);
+    return { mean: C.mean(a), sd: C.sd(a), res, sse: C.sum(res.map(r => r * r)) };
+  };
+  // BSM applied to a KPI: distance to target and the chance of ending below it
+  C.kpiBSM = (level, target, mu, sigma, H) => {
+    const dd = (Math.log(level / target) + (mu - 0.5 * sigma * sigma) * H) / (sigma * Math.sqrt(H));
+    const ddSheet = Math.pow(sigma * Math.sqrt(H), -1) * (Math.log(level) / target) + (mu - 0.5 * sigma * sigma) * H; // H80 as built
+    return { dd, pMiss: C.Phi(-dd), ddSheet, pMissSheet: C.Phi(-ddSheet), muReach: Math.log(target / level) / H };
+  };
+
+  /* =====================================================================
+     DEMO 3 — The African Algorithm (Ewing 2026, Table 1)
+     ===================================================================== */
+  C.aa = {
+    posts: 2252, triggers: 1345, records: 724, dev: 405, holdout: 319, holdoutDefaults: 54,
+    aucLogit: 0.662, aucForest: 0.704, phrases: 115889, literalHits: 10, matched: 309, unmatched: 96,
+    rounds: [{ name: 'Round 1', contacts: 40, replies: 35 }, { name: 'Round 2', contacts: 40, replies: 38, positive: 0 }]
+  };
+
+  /* =====================================================================
+     DEMO 4 — Stress_Testing_Credit_Models_Pfl.xls, "Correlation" rows 36-74
+     ===================================================================== */
+  C.expo = [
+    { V0: 1000, mu: 0.4, sigma: 0.2, STD: 600, LTD: 800, H: 1, adj: -0.007, COM: 10000000, OS: 5000000, UGD: 0.65, rec: 0.5 },
+    { V0: 1000, mu: 0.2, sigma: 0.35, STD: 400, LTD: 400, H: 1, adj: 0.004, COM: 10000000, OS: 5000000, UGD: 0.65, rec: 0.5 }
+  ];
+  C.exposure = e => {
+    const DPT = e.STD + 0.5 * e.LTD;                                              // P46
+    const DD = (Math.log(e.V0 / DPT) + (e.mu - 0.5 * e.sigma ** 2) * e.H) / (e.sigma * Math.sqrt(e.H)); // P49
+    const index = C.Phi(-DD);                                                      // P51 (BSM index)
+    const PD = index + e.adj;                                                      // F47 (calibrated PD)
+    const EAD = e.OS + (e.COM - e.OS) * e.UGD;                                     // F45
+    const LGD = 1 - e.rec;                                                         // F49
+    const EL = EAD * PD * LGD;                                                     // F50
+    const UL = Math.sqrt(Math.max(0, PD - PD * PD)) * EAD * LGD;                   // F52
+    return { DPT, DD, d1: DD + e.sigma * Math.sqrt(e.H), index, PD, EAD, LGD, EL, UL };
+  };
+
+  /* =====================================================================
+     DEMO 5 — "UL Correl" and "Correlation" rows 13-31
+     ===================================================================== */
+  C.twoUL = (p1, p2, lgd1, lgd2, ead1, ead2, rho) => {
+    const EL = p1 * lgd1 * ead1 + p2 * lgd2 * ead2;
+    const UL1 = lgd1 * ead1 * Math.sqrt(p1 - p1 * p1), UL2 = lgd2 * ead2 * Math.sqrt(p2 - p2 * p2);
+    const ULp = Math.sqrt(Math.max(0, UL1 * UL1 + UL2 * UL2 + 2 * rho * UL1 * UL2));
+    const RC1 = UL1 * (UL1 + UL2 * rho) / ULp, RC2 = UL2 * (UL2 + UL1 * rho) / ULp;
+    return { EL, UL1, UL2, ULp, sumUL: UL1 + UL2, RC1, RC2, ul99: 3 * ULp };
+  };
+  // joint PD from asset correlation (bivariate normal on default thresholds) and the implied default correlation
+  C.jointFromAsset = (p1, p2, rhoA) => {
+    const jpd = C.bvn(C.PhiInv(p1), C.PhiInv(p2), rhoA);
+    const rhoD = (jpd - p1 * p2) / Math.sqrt(p1 * (1 - p1) * p2 * (1 - p2));
+    return { jpd, rhoD, indep: p1 * p2 };
+  };
+  // the sheet's formulas as built (H14, H16), for the "sheet shows" notes
+  C.sheetJPD = (i1, i2, rhoA) => {
+    const jpd = i1 * i2 + rhoA * Math.sqrt(i2 * (1 - i2) * i1 * (1 - i1));
+    const rho = (jpd - i1 * i2) / Math.sqrt(i2 - (i2 ** 2) * i1 - i1 ** 2);
+    return { jpd, rho };
+  };
+  C.ulc5 = {
+    names: ['Asset 1', 'Asset 2', 'Asset 3', 'Asset 4', 'Asset 5'],
+    el: [0.10, 0.12, 0.13, 0.10, 0.03],
+    covSheet: [[0.1, 0.04, 0.03, 0.2, 0.06], [0.04, 0.2, -0.04, -0.05, -0.03], [0.03, -0.04, 0.6, -0.02, -0.01], [0.2, -0.05, -0.02, 0.3, -0.07], [0.06, -0.03, -0.01, -0.07, 0.2]],
+    w: [0.2, 0.25, 0.15, 0.3, 0.1]
+  };
+  C.ulc5.cov = C.ulc5.covSheet.map((r, i) => r.map((x, j) => ((i === 0 && j === 3) || (i === 3 && j === 0)) ? 0.02 : x)); // Rebalance sheet's copy uses 0.02
+  C.quad = (a, M, b) => { let s = 0; for (let i = 0; i < a.length; i++) for (let j = 0; j < b.length; j++) s += a[i] * M[i][j] * b[j]; return s; };
+  C.dot = (a, b) => a.reduce((s, x, i) => s + x * b[i], 0);
+
+  /* =====================================================================
+     DEMO 6 — "Correlation" rows 122-210 and "Cpla"
+     ===================================================================== */
+  C.pairsJPD = (N, T) => ({ pairs: N * (N - 1) / 2, defPairs: T * (T - 1) / 2, jpd: N > 1 ? (T * (T - 1) / 2) / (N * (N - 1) / 2) : 0 });
+  // years: defaults T_t and firms N_t (the sheet's row 157, labelled "Non-Defaults", is used as the number of firms by its formulas)
+  C.yearsJPD = (T, N, userW) => {
+    const g = T.map((t, i) => C.pairsJPD(N[i], t).jpd);
+    const n = T.length;
+    const eq = C.sum(g) / n;
+    const relW = N.map(x => x / C.sum(N));
+    const acW = N.map(x => x * (x - 1)); const acS = C.sum(acW); const acW2 = acW.map(x => x / acS);
+    const ds = T.map((t, i) => (t * t) / (N[i] * N[i]));
+    const uw = C.sum(userW) > 0 ? userW.map(x => x / C.sum(userW)) : userW;
+    return {
+      g, eq, relW, rel: C.dot(relW, g), acW: acW2, acad: C.dot(acW2, g), ds, dsEq: C.sum(ds) / n, user: C.dot(uw, g), dsUser: C.dot(uw, ds),
+      sheet: { eq: C.sum(g) / 2,
+        relW: N.map((x, i) => x / (C.sum(N) - x)),
+        acW: N.map((x, i) => x * (x - 1) / (C.sum(acW) - x * (x - 1))) }
+    };
+  };
+  C.sheetAcademic = (acW, g) => acW[0] * g[0] + acW[1] + g[1] + acW[2] * g[2]; // B170 as built
+  C.spNames = ["Automobiles", "Financial", "Building Materials", "Chemicals", "Electronics (Instrumentation)", "Energy", "Entertainment", "Foods", "Health Care", "Insurance Composite", "Machinery (diversified)", "Manufacturing (diversified)", "Metals Mining", "Oil & Gas (refining and marketing)", "Paper & Forest Products", "Publishing", "Technology", "Telecommunications (Long distance)", "Textiles (apparel)", "Transport", "Utilities", "Other"];
+  C.sp = [[11, 1, 1.1, 1.1, 0.6, 0.3, 0.5, 0.1, 0.1, 0.3, 2.6, 1.7, 1.2, 0.8, 1.3, 0.4, 0.8, 0.4, 0.3, 2.2, 0.2, 2], [1, 13.9, 2.1, 2.2, 1.5, 1.6, 2.5, 2.4, 3.1, 5.6, 1.9, 4, 1, 0.9, 0.8, 1.8, 1.8, 2, 0.8, 3.5, 3.1, 2], [1.1, 2.1, 10.6, 1.7, 0.8, 1.2, 1.2, 0.5, 0.6, 1.1, 2.3, 2.9, 1, 1.1, 1.2, 0.9, 1.2, 0.4, 0.5, 3, 0.6, 2], [1.1, 2.2, 1.7, 13, 1.1, 1.6, 1.6, 0.9, 0.9, 0.9, 3.1, 4.3, 2.7, 1.8, 2.8, 1.3, 1.4, 0.6, 0.6, 3.8, 0.4, 2], [0.6, 1.5, 0.8, 1.1, 11.1, 0.5, 1.1, 1, 1.4, 0.5, 1.2, 1.7, 1.2, 1.1, 0.7, 0.8, 3.8, 0.6, 0, 2, 0.4, 2], [0.3, 1.6, 1.2, 1.6, 0.5, 10.2, 0.7, 1, 1, 0.8, 1.4, 1.2, 0.4, 2, 0.3, 0.7, 0.3, 0.8, 0.3, 1.5, 1.4, 2], [0.5, 2.5, 1.2, 1.6, 1.1, 0.7, 11.3, 2.2, 2.7, 1.2, 1.4, 2.2, 0.9, 1.1, 0.7, 1.9, 2, 1.4, 0.5, 2.3, 0.9, 2], [0.1, 2.4, 0.5, 0.9, 1, 1, 2.2, 11.8, 5.4, 1.5, 0.6, 1.7, 0.1, 0.4, 0.1, 1.5, 1, 1.6, 0.6, 1.1, 2.1, 2], [0.1, 3.1, 0.6, 0.9, 1.4, 1, 2.7, 5.4, 15.8, 1.4, 0.4, 1.5, 0, 0.3, 0, 1.7, 1.8, 1.3, 0.3, 1.5, 1.4, 2], [0.3, 5.6, 1.1, 0.9, 0.5, 0.8, 1.2, 1.5, 1.4, 7.9, 0.9, 2.1, 0.3, 0.4, 0.3, 1.1, 0.8, 1.7, 0.2, 1.4, 2.1, 2], [2.6, 1.9, 2.3, 3.1, 1.2, 1.4, 1.4, 0.6, 0.4, 0.9, 12, 4, 2.5, 2.2, 2.7, 0.8, 2.1, 0.5, 0.6, 3.8, 0.4, 2], [1.7, 4, 2.9, 4.3, 1.7, 1.2, 2.2, 1.7, 1.5, 2.1, 4, 12.8, 2.3, 1.8, 2, 1.9, 2.6, 1, 0.9, 5, 1.2, 2], [1.2, 1, 1, 2.7, 1.2, 0.4, 0.9, 0.1, 0, 0.3, 2.5, 2.3, 17, 1, 2.8, 0.7, 1.5, 0.6, 0.7, 2.7, 0, 2], [0.8, 0.9, 1.1, 1.8, 1.1, 2, 1.1, 0.4, 0.3, 0.4, 2.2, 1.8, 1, 14.2, 0.8, 0.9, 1.4, 0.7, 0.3, 2.1, 0.5, 2], [1.3, 0.8, 1.2, 2.8, 0.7, 0.3, 0.7, 0.1, 0, 0.3, 2.7, 2, 2.8, 0.8, 11.7, 0.6, 1, 0.5, 0.5, 3.1, 0.1, 2], [0.4, 1.8, 0.9, 1.3, 0.8, 0.7, 1.9, 1.5, 1.7, 1.1, 0.8, 1.9, 0.7, 0.9, 0.6, 13.3, 0.9, 1.7, 0.3, 2.1, 1, 2], [0.8, 1.8, 1.2, 1.4, 3.8, 0.3, 2, 1, 1.8, 0.8, 2.1, 2.6, 1.5, 1.4, 1, 0.9, 11.5, 0.7, 0.5, 2.6, 0.3, 2], [0.4, 2, 0.4, 0.6, 0.6, 0.8, 1.4, 1.6, 1.3, 1.7, 0.5, 1, 0.6, 0.7, 0.5, 1.7, 0.7, 14.6, 0.3, 1, 2.2, 2], [0.3, 0.8, 0.5, 0.6, 0, 0.3, 0.5, 0.6, 0.3, 0.2, 0.6, 0.9, 0.7, 0.3, 0.5, 0.3, 0.5, 0.3, 10.6, 0.9, 0.2, 2], [2.2, 3.5, 3, 3.8, 2, 1.5, 2.3, 1.1, 1.5, 1.4, 3.8, 5, 2.7, 2.1, 3.1, 2.1, 2.6, 1, 0.9, 14.4, 1.4, 2], [0.2, 3.1, 0.6, 0.4, 0.4, 1.4, 0.9, 2.1, 1.4, 2.1, 0.4, 1.2, 0, 0.5, 0.1, 1, 0.3, 2.2, 0.2, 1.4, 10, 2], [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]];
+  // copulas on marginals u, v (sheet "Cpla": u = NORMSDIST(asset value))
+  C.copulas = (u, v, th) => ({
+    indep: u * v,
+    gumbel: Math.exp(-Math.pow(Math.pow(-Math.log(u), th) + Math.pow(-Math.log(v), th), 1 / th)),
+    gumbelSheet: Math.pow(Math.exp(-(Math.pow(-Math.log(u), th) + Math.pow(-Math.log(v), th))), 1 / th),
+    frank: (-1 / th) * Math.log(1 + ((Math.exp(-th * u) - 1) * (Math.exp(-th * v) - 1)) / (Math.exp(-th) - 1)),
+    clayton: Math.max(Math.pow(Math.pow(u, -th) + Math.pow(v, -th) - 1, -1 / th), 0)
+  });
+
+  /* =====================================================================
+     DEMO 7 — "Simulation" (Cholesky)
+     ===================================================================== */
+  C.chol2 = (sA, sB, rho) => {
+    const a = sA * sA, b = rho * sA * sB, c = sB * sB;
+    return { a, b, c, alpha: Math.sqrt(a), beta: b / Math.sqrt(a), phi: Math.sqrt(Math.max(0, c - b * b / a)) };
+  };
+  C.corr = (x, y) => { const mx = C.mean(x), my = C.mean(y); let sxy = 0, sx = 0, sy = 0; for (let i = 0; i < x.length; i++) { sxy += (x[i] - mx) * (y[i] - my); sx += (x[i] - mx) ** 2; sy += (y[i] - my) ** 2; } return sxy / Math.sqrt(sx * sy); };
+
+  /* =====================================================================
+     DEMO 8 — "CreditMetrics"
+     ===================================================================== */
+  C.cm = {
+    ratings: ['AAA', 'AA', 'A', 'BBB', 'BB', 'B', 'CCC', 'Default'],
+    // one-year transition matrix in % (sheet rows 16-22; rows A, BBB, BB are typed as decimals there and are shown here in %)
+    T: [[90.8, 8.33, 0.69, 0.06, 0.12, 0, 0, 0], [0.7, 90.65, 7.79, 0.64, 0.06, 0.14, 0.02, 0], [0.09, 2.27, 91.05, 5.52, 0.74, 0.26, 0.01, 0.06], [0.02, 0.33, 5.95, 86.93, 5.3, 1.17, 0.12, 0.18], [0.03, 0.14, 0.67, 7.73, 80.53, 8.84, 1, 1.06], [0, 0.11, 0.24, 0.43, 6.48, 83.46, 4.07, 5.2], [0.22, 0, 0.22, 1.3, 2.38, 11.24, 64.86, 19.79]],
+    // one-year forward zero curves (years 1-4); CCC year 3 is typed 0.01403 in the sheet, read here as 14.03%
+    fwd: [[0.036, 0.0417, 0.0473, 0.0512], [0.0365, 0.0422, 0.0478, 0.0517], [0.0372, 0.0432, 0.0493, 0.0532], [0.041, 0.0467, 0.0525, 0.0563], [0.0555, 0.0602, 0.0678, 0.0727], [0.0605, 0.0702, 0.0803, 0.0852], [0.1505, 0.1502, 0.1403, 0.1352]],
+    fwdSheetCCC3: 0.01403,
+    seniority: [['Senior secured', 0.588, 0.2686], ['Senior unsecured', 0.5113, 0.2545], ['Senior subordinated', 0.3852, 0.2381], ['Subordinated', 0.3274, 0.2018], ['Junior subordinated', 0.1709, 0.109]]
+  };
+  C.cmRow = i => C.cm.T[i].map(x => x / 100);
+  // value one year forward of a 5-year annual-coupon bond: coupon now + 4 remaining flows on the forward curve
+  C.fwdValue = (coupon, curve, face = 100) => coupon * face + coupon * face / (1 + curve[0]) + coupon * face / (1 + curve[1]) ** 2 + coupon * face / (1 + curve[2]) ** 3 + (coupon * face + face) / (1 + curve[3]) ** 4;
+  // thresholds: Z for each rating is the normal quantile of the probability of ending in a worse state (sheet E27:E33)
+  C.thresholds = p => { const z = []; for (let k = 0; k < 7; k++) { let worse = 0; for (let j = k + 1; j < 8; j++) worse += p[j]; z.push(C.PhiInv(worse)); } return z; };
+  C.bands = p => p.map((_, k) => { let worse = 0; for (let j = k + 1; j < 8; j++) worse += p[j]; const lo = worse > 0 ? C.PhiInv(worse) : -Infinity; const hiP = worse + p[k]; const hi = hiP < 1 - 1e-12 ? C.PhiInv(hiP) : Infinity; return [lo, hi]; });
+  C.oneBond = (rating, coupon, recovery, fixCCC = true) => {
+    const p = C.cmRow(rating);
+    const curves = C.cm.fwd.map((c, i) => (i === 6 && !fixCCC) ? [c[0], c[1], C.cm.fwdSheetCCC3, c[3]] : c);
+    const V = curves.map(c => C.fwdValue(coupon, c)).concat([recovery * 100]);
+    const mean = C.dot(p, V);
+    const dev2 = V.map(v => (v - mean) ** 2); const variance = C.dot(p, dev2); const sd = Math.sqrt(variance);
+    // percentile: accumulate probability from the worst value upward
+    const order = V.map((v, i) => i).sort((a, b) => V[a] - V[b]);
+    let cum = 0; const cumRows = []; let q1 = null, q5 = null;
+    for (const i of order) { cum += p[i]; cumRows.push({ i, v: V[i], p: p[i], cum }); if (q1 === null && cum >= 0.01 - 1e-12) q1 = V[i]; if (q5 === null && cum >= 0.05 - 1e-12) q5 = V[i]; }
+    return { p, V, mean, dev2, variance, sd, z: C.thresholds(p), cumRows, q1, q5, var1: mean - q1, var5: mean - q5, normal1: 2.33 * sd, normal5: 1.65 * sd };
+  };
+  C.rect = (b1, b2, r) => { const [l1, h1] = b1, [l2, h2] = b2; return C.bvn(h1, h2, r) - C.bvn(l1, h2, r) - C.bvn(h1, l2, r) + C.bvn(l1, l2, r); };
+  C.twoBonds = (r1, cpn1, def1, r2, cpn2, def2, rho) => {
+    const p1 = C.cmRow(r1), p2 = C.cmRow(r2);
+    const b1 = C.bands(p1), b2 = C.bands(p2);
+    const J = p1.map((_, i) => p2.map((__, j) => Math.max(0, C.rect(b1[i], b2[j], rho))));
+    const tot = C.sum(J.map(r => C.sum(r)));
+    const V1 = C.cm.fwd.map(c => C.fwdValue(cpn1, c)).concat([def1]), V2 = C.cm.fwd.map(c => C.fwdValue(cpn2, c)).concat([def2]);
+    const states = []; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) states.push({ i, j, v: V1[i] + V2[j], p: J[i][j] / tot });
+    const mean = C.sum(states.map(s => s.p * s.v)); const sd = Math.sqrt(C.sum(states.map(s => s.p * (s.v - mean) ** 2)));
+    const sorted = states.slice().sort((a, b) => a.v - b.v); let cum = 0, q1 = null, q5 = null;
+    for (const s of sorted) { cum += s.p; if (q1 === null && cum >= 0.01 - 1e-12) q1 = s.v; if (q5 === null && cum >= 0.05 - 1e-12) q5 = s.v; }
+    return { p1, p2, z1: C.thresholds(p1), z2: C.thresholds(p2), J, V1, V2, states, mean, sd, q1, q5, var1: mean - q1, var5: mean - q5, bothDefault: J[7][7] / tot, bothStay: J[r1][r2] / tot, indepStay: p1[r1] * p2[r2] };
+  };
+
+  /* =====================================================================
+     DEMO 9 — "KMV Correl"
+     ===================================================================== */
+  C.kmvDPT = (A0, g, sigma, H, edf) => A0 * Math.exp((g - 0.5 * sigma * sigma) * H + sigma * Math.sqrt(H) * C.PhiInv(edf));
+  C.kmvYear = (lambda, v, R2, A0, g, sigma, H, DPT) => v.map(vi => {
+    const x = Math.sqrt(R2) * lambda + Math.sqrt(1 - R2) * vi;
+    const A = A0 * Math.exp((g - 0.5 * sigma * sigma) * H + sigma * Math.sqrt(H) * x);
+    return { v: vi, x, A, def: A < DPT ? 1 : 0 };
+  });
+  C.kmvMany = (years, nFirms, R2, A0, g, sigma, H, DPT, seed) => {
+    const z = C.normals(years * (nFirms + 1), seed); const counts = new Array(nFirms + 1).fill(0);
+    for (let y = 0; y < years; y++) {
+      const base = y * (nFirms + 1), lam = z[base]; let d = 0;
+      for (let f = 0; f < nFirms; f++) { const x = Math.sqrt(R2) * lam + Math.sqrt(1 - R2) * z[base + 1 + f]; const A = A0 * Math.exp((g - 0.5 * sigma * sigma) * H + sigma * Math.sqrt(H) * x); if (A < DPT) d++; }
+      counts[d]++;
+    }
+    return counts.map(c => c / years);
+  };
+  C.binomPMF = (n, p) => { const out = []; for (let k = 0; k <= n; k++) { let c = 1; for (let i = 0; i < k; i++) c = c * (n - i) / (i + 1); out.push(c * Math.pow(p, k) * Math.pow(1 - p, n - k)); } return out; };
+  C.pmfQuantile = (pmf, q) => { let c = 0; for (let k = 0; k < pmf.length; k++) { c += pmf[k]; if (c >= q - 1e-12) return k; } return pmf.length - 1; };
+
+  /* =====================================================================
+     DEMO 10 — "CR+"
+     ===================================================================== */
+  C.poisson = (mu, kmax) => { const pdf = [Math.exp(-mu)]; for (let k = 1; k <= kmax; k++) pdf.push(pdf[k - 1] * mu / k); const cdf = []; let c = 0; for (const x of pdf) { c += x; cdf.push(c); } return { pdf, cdf }; };
+  C.crSector = { firms: [[0.0012, 0.02], [0.02, 0.03], [0.0038, 0.05], [0.04, 0.07], [0.0001, 0.18]] };
+  C.crCorr = (pA, pB, wA, wB, vol) => {
+    const pk = C.sum(C.crSector.firms.map(([p, w]) => p * w)) + wA * pA + wB * pB;
+    const f = C.crSector.firms; const pkSheet = f[0][1] * f[0][0] + f[1][1] * f[1][0] + f[2][1] + f[2][0] + f[3][1] + f[3][0] + f[4][1] * f[4][0] + wA * pA + wB * pB; // F108 as built
+    const rho = Math.sqrt(pA * pB) * wA * wB * (vol / pk) ** 2;
+    return { pk, rho, pkSheet, rhoSheet: Math.sqrt(pA * pB) * wA * wB * (vol / pkSheet) ** 2, wSum: C.sum(f.map(x => x[1])) + wA + wB };
+  };
+
+  /* =====================================================================
+     DEMO 11 — "Stress Testing"
+     ===================================================================== */
+  C.st = {
+    S: 100, mu: 0.3, sigma: 0.3, T: 1, N: 24, phiEx: 0.52,
+    un: [-0.126751729112584, 0.721609012543922, -1.08988160718582, -0.604259184910916, 1.9316121324664, -0.125210135593079, -1.26600298244739, 1.56797796080355, -0.262584762822371, 0.0898148755368311, 1.05041635833913, -0.121048060464091, -0.735174126020866, 2.13554812944494, 0.018092123355018, 1.52621396409813, -1.18157913675532, -0.670629560772795, -1.66115569300018, 1.16017190521234, 0.909572008822579, 1.64200628205435, -0.0607383299211506, -0.587904196436284],
+    sx: [-2.94168421532959, -2.26144766202197, -2.22482412937097, -1.03514321381226, -1.02010017144494, -0.899060978554189, -0.801643182057887, -0.574073055759072, -0.513768100063317, -0.50089875003323, -0.4014145815745, -0.0851687218528241, 0.618023477727547, 0.644482497591525, 0.775660737417638, 0.794712832430378, 1.15267175715417, 1.32722743728664, 1.54986264533363, 1.95090615306981, 1.99995338334702, 3.52354254573584, 3.72706563211978, 3.93757363781333],
+    cb: [-0.771946361055598, -1.00380384537857, 1.25468432088383, -2.14792817132548, -1.48405524669215, -1.12534053187119, -0.901388830243377, -1.89673301065341, -1.52498614625074, 2.19706635107286, -0.185691533260979, -1.15897364594275, 0.146519596455619, -0.157585873239441, -0.0909676600713283, -0.692243702360429, -0.612913026998285, 0.675811406836147, -1.00020997706451, -0.460834144178079, -0.373108832718572, -1.17255694931373, -0.158903503688634, 0.107726236819872],
+    cbStressed: 5,
+    bins: { un: [90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116], sx: [80, 82, 84, 86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116, 118, 120, 122, 124, 125, 126], cb: [86, 88, 90, 92, 94, 96, 98, 100, 102, 104, 106, 108, 110, 112, 114, 116] }
+  };
+  C.stPrice = (S, mu, sigma, dt, phi) => S + (mu * dt + sigma * Math.sqrt(dt) * phi) * S;
+  // histogram with Excel FREQUENCY semantics, reversed CDF, and the sheet's interpolated VaR (price level with `level` of outcomes above it)
+  C.stVaR = (prices, bins, level) => {
+    const n = prices.length; const freq = bins.map((b, k) => prices.filter(x => x <= b && (k === 0 || x > bins[k - 1])).length);
+    const over = prices.filter(x => x > bins[bins.length - 1]).length;
+    let c = 0; const rows = bins.map((b, k) => { c += freq[k]; return { bin: b, freq: freq[k], pdf: freq[k] / n, cdf: c / n, rev: 1 - c / n }; });
+    let varv = null;
+    for (let k = 1; k < rows.length; k++) if (rows[k].rev <= level + 1e-12 && rows[k - 1].rev > level) { const a = rows[k - 1], b = rows[k]; varv = a.bin + (b.bin - a.bin) * (a.rev - level) / (a.rev - b.rev); break; }
+    if (varv === null && rows.length && rows[0].rev <= level) varv = rows[0].bin;
+    return { rows, over, var: varv };
+  };
+  C.binsFor = (arr, width = 2) => { const lo = Math.floor(Math.min(...arr) / width) * width, hi = Math.ceil(Math.max(...arr) / width) * width; const out = []; for (let b = lo; b <= hi + 1e-9; b += width) out.push(b); return out; };
+
+  /* =====================================================================
+     DEMO 12 — RAPM_Examples.xls, "RAPM Ex"
+     ===================================================================== */
+  C.rapm = a => { const RaR = a.AIS - a.SR * (a.rho * a.ULp * a.UL) / a.ULp - a.EL; const EC = a.UL; return { RaR, EC, RaRORAC: RaR / EC, RaROC: (a.AIS - a.EL) / EC }; };
+  C.minAIS = (EL, EC, HR) => EL + HR * EC;
+  C.extPrice = (beta, portRet, targetRet, EL, EC) => { const hr = targetRet + beta * (portRet - targetRet); return { hr, ais: EL + hr * EC }; };
+  C.betas = [-1.2, -1, -0.9, -0.7, -0.4, 0, 0.4, 0.7, 0.9, 1, 1.2];
+
+  /* =====================================================================
+     DEMO 13 — "RAPM" sheets (Ong 2001; scoring clusters)
+     ===================================================================== */
+  C.ong = {
+    summary: { facilities: 2165, commitments: 56, outstanding: 15.1, regCapital: 1.5 },
+    rows: [['1', 7015, 1334, 5367, 0.2, 4.1, 30], ['2', 12587, 1242, 9297, 1.5, 14.6, 106.1], ['3', 28247, 8003, 21162, 12.5, 64.3, 465.8], ['4', 6565, 3572, 5128, 19.7, 32.9, 238.5], ['5', 353, 218, 283, 4.7, 3.7, 27.2], ['6', 58, 58, 58, 4.4, 2.1, 15.2], ['8', 52, 41, 41, 18.6, 2.4, 17.3], ['NR', 46, 0, 27, 0.4, 0.4, 10]],
+    revenue: [10, 40, 150, 65, 20, 10, 15, 4]
+  };
+  C.ongRAPM = rev => { const rows = C.ong.rows.map((r, i) => ({ grade: r[0], com: r[1], os: r[2], ead: r[3], el: r[4], rc: r[5], ec: r[6], rev: rev[i], rapm: (rev[i] - r[4]) / r[6] })); const TR = C.sum(rev), TE = C.sum(rows.map(r => r.ec)), TL = C.sum(rows.map(r => r.el)); return { rows, TR, TE, TL, port: (TR - TL) / TE, totals: { com: C.sum(rows.map(r => r.com)), os: C.sum(rows.map(r => r.os)), ead: C.sum(rows.map(r => r.ead)), rc: C.sum(rows.map(r => r.rc)) } }; };
+  C.clusters = { rows: [['1', '0 – 2', 'C1, C2', 2, 100, 120], ['2', '2.2 – 2.7', 'C4, C5', 2, 200, 150], ['3', '2.8 – 3.2', 'C3', 1, 400, 180], ['4', '3.3 – 3.9', 'Possible customers', 1, 550, 300], ['5', '4.1 – 5', 'C6', 1, 300, 450], ['6', '5.1+', '', 1, 50, 580]] };
+  C.clusterRAPM = (retPer, ul, mult) => { const rows = C.clusters.rows.map((r, i) => { const tot = r[3] * retPer[i]; const ec = mult * ul[i]; return { rating: r[0], range: r[1], who: r[2], n: r[3], per: retPer[i], tot, ul: ul[i], ec, rapm: ec > 0 ? tot / ec : 0 }; }); return { rows, TR: C.sum(rows.map(r => r.tot)), TE: C.sum(rows.map(r => r.ec)) }; };
+
+  /* =====================================================================
+     DEMO 14 — "Rebalance"
+     ===================================================================== */
+  C.reb = { mu: [0.10, 0.12, 0.13], cov: [[0.10, 0.04, 0.03], [0.04, 0.20, -0.04], [0.03, -0.04, 0.60]], w: [0.30, 0.25, 0.45] };
+  C.reb5 = { mu: [0.1, 0.12, 0.13, 0.1, 0.03], cov: [[0.1, 0.04, 0.03, 0.02, 0.06], [0.04, 0.2, -0.04, -0.05, -0.03], [0.03, -0.04, 0.6, -0.02, -0.01], [0.02, -0.05, -0.02, 0.3, -0.07], [0.06, -0.03, -0.01, -0.07, 0.2]], w: [0.2, 0.25, 0.15, 0.3, 0.1] };
+  C.mat3inv = m => { const [a, b, c] = m[0], [d, e, f] = m[1], [g, h, i] = m[2]; const A = e * i - f * h, B = -(d * i - f * g), Cc = d * h - e * g; const det = a * A + b * B + c * Cc; return [[A / det, -(b * i - c * h) / det, (b * f - c * e) / det], [B / det, (a * i - c * g) / det, -(a * f - c * d) / det], [Cc / det, -(a * h - b * g) / det, (a * e - b * d) / det]]; };
+  C.portStats = (w, mu, cov) => { const m = C.dot(w, mu); const ul = Math.sqrt(Math.max(0, C.quad(w, cov, w))); return { mean: m, ul, rapm: m / ul }; };
+  C.minUL = cov => { const S = C.mat3inv(cov); const x = S.map(r => C.sum(r)); const t = C.sum(x); return x.map(v => v / t); };
+  C.maxRAPM = (mu, cov) => { const S = C.mat3inv(cov); const x = S.map(r => C.dot(r, mu)); const t = C.sum(x); return x.map(v => v / t); };
+  C.adjCov = (cov, vf, cf) => cov.map((r, i) => r.map((x, j) => x * vf * (i === j ? 1 : cf)));
+  root.CPRM = C;
+  if (typeof module !== 'undefined') module.exports = C;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+'use strict';
+const C = window.CPRM;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
+const num = (x, d = 0) => Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+const fx = (x, d = 2) => Number(x).toFixed(d);
+const mil = (x, d = 0) => num(x / 1e6, d) + 'm';
+const COL = { navy: '#2a3990', pink: '#d23369', blue: '#7890cd', berry: '#9c254d', teal: '#2f8f86', grey: '#9aa0bd', amber: '#e0a33a' };
+
+/* ---------------- tables, formulas, notes ---------------- */
+function tbl(head, rows, o = {}) {
+  const hl = o.hl ?? -1, tot = o.tot ?? -1, hlc = o.hlc;
+  return `<div class="scroll"><table${o.cls ? ` class="${o.cls}"` : ''}><thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r, i) => `<tr class="${i === hl ? 'hl' : ''}${i === tot ? ' tot' : ''}">${r.map((c, j) => `<td${hlc && hlc(i, j) ? ' class="hl"' : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const F = s => `<div class="f">${s.replace(/→/g, '<span class="ar">→</span>')}</div>`;
+const cap = s => `<div class="cap">${s}</div>`;
+const chk = s => `<div class="chk"><b>Sheet check.</b> ${s}</div>`;
+const P = s => `<p>${s}</p>`;
+const chart = (key, h = 300) => `<div class="chart" data-chart="${key}" data-h="${h}"></div>`;
+const legend = list => `<div class="legend">${list.map(([t, c]) => `<span style="--c:${c}">${esc(t)}</span>`).join('')}</div>`;
+function heat(rowNames, colNames, M, fmt, maxv, o = {}) {
+  const mx = maxv ?? Math.max(...M.flat().map(Math.abs));
+  return `<div class="scroll"><table class="heat"><thead><tr><th></th>${colNames.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${M.map((r, i) => `<tr><th>${rowNames[i]}</th>${r.map((v, j) => { const s = Math.min(100, Math.round(100 * Math.pow(Math.abs(v) / mx, o.gamma ?? 0.5))); const mark = o.mark && o.mark(i, j); return `<td style="background:color-mix(in srgb, ${o.color || COL.pink} ${s}%, #fff);${s > 55 ? 'color:#fff;' : ''}${mark ? 'outline:3px solid #2a3990;outline-offset:-3px;' : ''}">${fmt(v)}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------------- SVG chart engine ---------------- */
+function niceTicks(a, b, n = 5) { const span = b - a; if (!(span > 0)) return [a]; const step0 = span / n; const mag = 10 ** Math.floor(Math.log10(step0)); const st = [1, 2, 2.5, 5, 10].map(x => x * mag).find(x => span / x <= n) || mag * 10; const out = []; for (let v = Math.ceil(a / st - 1e-9) * st; v <= b + 1e-9 * Math.abs(b || 1); v += st) out.push(+v.toFixed(12)); return out; }
+function plot(el, s) {
+  const W = Math.max(280, el.clientWidth), H = s.h || +el.dataset.h || 300;
+  const m = Object.assign({ l: 58, r: 18, t: s.title ? 30 : 12, b: s.xl ? 46 : 30 }, s.m || {});
+  const [x0, x1] = s.x, [y0, y1] = s.y; const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const sx = x => m.l + (x - x0) / (x1 - x0) * iw, sy = y => m.t + ih - (y - y0) / (y1 - y0) * ih;
+  const yf = s.yf || (v => v), xf = s.xf || (v => v);
+  let o = '';
+  if (s.title) o += `<text class="ttl" x="${m.l}" y="18">${esc(s.title)}</text>`;
+  const yt = s.yt || niceTicks(y0, y1, s.yn || 5);
+  for (const t of yt) { const v = typeof t === 'object' ? t.v : t, lab = typeof t === 'object' ? t.t : yf(v); const y = sy(v); o += (s.ygrid === false ? '' : `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="var(--grid)"/>`) + `<text x="${m.l - 7}" y="${y + 4}" text-anchor="end">${esc(lab)}</text>`; }
+  const xt = s.xt || niceTicks(x0, x1, s.xn || 6);
+  for (const t of xt) { const v = typeof t === 'object' ? t.v : t, lab = typeof t === 'object' ? t.t : xf(v); const x = sx(v); if (s.xgrid) o += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t + ih}" stroke="var(--grid)"/>`; String(lab).split('\n').forEach((ln, k) => o += `<text x="${x}" y="${m.t + ih + 17 + k * 14}" text-anchor="middle">${esc(ln)}</text>`); }
+  if (y0 < 0 && y1 > 0 && !s.nozero) o += `<line x1="${m.l}" x2="${W - m.r}" y1="${sy(0)}" y2="${sy(0)}" stroke="#9aa0bd"/>`;
+  if (!s.noaxis) o += `<line x1="${m.l}" x2="${W - m.r}" y1="${m.t + ih}" y2="${m.t + ih}" stroke="#9aa0bd"/>`;
+  if (s.yl) o += `<text x="${14}" y="${m.t + ih / 2}" transform="rotate(-90 14 ${m.t + ih / 2})" text-anchor="middle" class="lab">${esc(s.yl)}</text>`;
+  if (s.xl) o += `<text x="${m.l + iw / 2}" y="${H - 6}" text-anchor="middle" class="lab">${esc(s.xl)}</text>`;
+  const clipY = y => Math.max(m.t - 2, Math.min(m.t + ih, y));
+  for (const L of s.layers || []) {
+    const c = L.c || COL.navy;
+    if (L.type === 'area') { const base = sy(L.base ?? Math.max(y0, 0)); const pts = L.pts.map(p => `${sx(p[0])},${clipY(sy(p[1]))}`); if (pts.length) o += `<polygon points="${sx(L.pts[0][0])},${base} ${pts.join(' ')} ${sx(L.pts[L.pts.length - 1][0])},${base}" fill="${c}" opacity="${L.op ?? 0.25}"/>`; }
+    if (L.type === 'line') { const d = L.pts.map((p, i) => `${i ? 'L' : 'M'}${sx(p[0]).toFixed(1)},${clipY(sy(p[1])).toFixed(1)}`).join(''); o += `<path d="${d}" fill="none" stroke="${c}" stroke-width="${L.w ?? 2.5}" ${L.dash ? `stroke-dasharray="${L.dash}"` : ''} stroke-linejoin="round"/>`; if (L.dots) L.pts.forEach(p => o += `<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="${L.r ?? 3.5}" fill="${c}"/>`); }
+    if (L.type === 'bars') for (const b of L.bars) { const bc = b.c || c; const yb = sy(b.y0 ?? Math.max(y0, 0)), yt2 = sy(b.y); const x = sx(b.x - b.w / 2), w = Math.max(1, sx(b.x + b.w / 2) - x); o += `<rect x="${x}" y="${Math.min(yb, yt2)}" width="${w}" height="${Math.max(0.5, Math.abs(yb - yt2))}" fill="${bc}" ${b.op ? `opacity="${b.op}"` : ''} rx="2"/>`; if (b.lab != null) o += b.labIn ? `<text x="${x + w / 2}" y="${Math.min(yb, yt2) + 16}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:${L.fs || 12.5}px">${esc(b.lab)}</text>` : `<text x="${x + w / 2}" y="${(b.y >= (b.y0 ?? 0) ? Math.min(yb, yt2) - 5 : Math.max(yb, yt2) + 14)}" text-anchor="middle" class="lab" style="font-size:${L.fs || 12.5}px">${esc(b.lab)}</text>`; }
+    if (L.type === 'dots') for (const p of L.pts) o += `<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="${p[3] ?? L.r ?? 3}" fill="${p[2] || c}" opacity="${L.op ?? 0.8}"/>`;
+    if (L.type === 'v') { const x = sx(L.x); o += `<line x1="${x}" x2="${x}" y1="${m.t}" y2="${m.t + ih}" stroke="${c}" stroke-width="${L.w ?? 2}" ${L.dash ? `stroke-dasharray="${L.dash}"` : ''}/>`; if (L.lab) o += `<text x="${x + (L.anchor === 'end' ? -5 : 5)}" y="${m.t + 13 + (L.dy || 0)}" text-anchor="${L.anchor || 'start'}" style="fill:${c};font-weight:600">${esc(L.lab)}</text>`; }
+    if (L.type === 'h') { const y = sy(L.y); o += `<line x1="${m.l}" x2="${W - m.r}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="${L.w ?? 2}" ${L.dash ? `stroke-dasharray="${L.dash}"` : ''}/>`; if (L.lab) o += `<text x="${L.anchor === 'start' ? m.l + 5 : W - m.r - 5}" y="${y - 6}" text-anchor="${L.anchor || 'end'}" style="fill:${c};font-weight:600">${esc(L.lab)}</text>`; }
+    if (L.type === 'txt') o += `<text x="${sx(L.x)}" y="${sy(L.y) + (L.dy || 0)}" text-anchor="${L.anchor || 'middle'}" style="fill:${c};font-weight:${L.bold ? 700 : 400};font-size:${L.size || 12.5}px">${esc(L.t)}</text>`;
+    if (L.type === 'raw') o += L.f(W, H, sx, sy, m);
+  }
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="${esc(s.title || 'chart')}">${o}</svg>` + (s.legend ? legend(s.legend) : '');
+}
+function normalPts(a, b, n = 160) { const pts = []; for (let i = 0; i <= n; i++) { const x = a + (b - a) * i / n; pts.push([x, C.phi(x)]); } return pts; }
+
+/* ---------------- levers ---------------- */
+let D = [], idx = 0, V = {}, CTX = null, CHARTS = {};
+function leverHTML(L) {
+  if (L.show && !L.show(V)) return '';
+  const eff = L.effect ? `<p>${L.effect}</p>` : '';
+  if (L.type === 'seg') return `<div class="lv"><div class="lab">${L.label}</div><div class="seg">${L.opts.map(([v, t]) => `<button class="btn${V[L.id] == v ? ' on' : ''}" data-seg="${L.id}" data-v="${v}">${t}</button>`).join('')}</div>${eff}</div>`;
+  if (L.type === 'sel') return `<div class="lv"><label for="${L.id}">${L.label}</label><select id="${L.id}" data-lv="${L.id}" data-kind="sel">${L.opts.map(([v, t]) => `<option value="${v}"${V[L.id] == v ? ' selected' : ''}>${t}</option>`).join('')}</select>${eff}</div>`;
+  if (L.type === 'num') return `<div class="lv"><label for="${L.id}">${L.label}</label><input type="number" id="${L.id}" data-lv="${L.id}" data-kind="num" step="${L.step ?? 'any'}" value="${V[L.id]}">${eff}</div>`;
+  if (L.type === 'nums') return `<div class="lv"><div class="lab">${L.label}</div><div class="ngrid">${L.ids.map((id, k) => `<div><span>${L.labels[k]}</span><input type="number" data-lv="${id}" data-kind="num" step="${L.step ?? 'any'}" value="${V[id]}" aria-label="${esc(L.label + ' ' + L.labels[k])}"></div>`).join('')}</div>${eff}</div>`;
+  if (L.type === 'btns') return `<div class="lv"><div class="lab">${L.label || ''}</div><div class="seg">${L.items.map(([id, t]) => `<button class="btn" data-act="${id}">${t}</button>`).join('')}</div>${eff}</div>`;
+  if (L.type === 'h') return `<h5>${L.label}</h5>`;
+  return `<div class="lv"><label for="${L.id}"><span>${L.label}</span><output id="${L.id}_o">${(L.fmt || (v => v))(V[L.id])}</output></label><input type="range" id="${L.id}" data-lv="${L.id}" data-kind="range" min="${L.min}" max="${L.max}" step="${L.step}" value="${V[L.id]}">${eff}</div>`;
+}
+function defaults(d) { const v = {}; for (const L of d.levers) { if (L.ids) L.ids.forEach((id, k) => v[id] = L.vals[k]); else if (L.id) v[L.id] = L.val; } if (d.state) Object.assign(v, d.state()); return v; }
+function renderLevers() {
+  const d = D[idx];
+  $('levers').innerHTML = `<h3>Levers</h3><p class="lh">Start values are the spreadsheet's. Each note says what the lever moves.</p><button class="btn reset" id="reset">Reset to the sheet's values</button>` + d.levers.map(leverHTML).join('');
+  $('reset').onclick = () => { V = defaults(d); renderLevers(); update(); };
+  $('levers').querySelectorAll('[data-lv]').forEach(el => {
+    const k = el.dataset.kind, id = el.dataset.lv, L = d.levers.find(x => x.id === id);
+    el.addEventListener(k === 'sel' ? 'change' : 'input', () => {
+      if (k === 'num') { const x = parseFloat(el.value); if (!isFinite(x)) return; V[id] = x; }
+      else if (k === 'sel') { V[id] = isNaN(+el.value) ? el.value : +el.value; if (L && L.onSet) L.onSet(V); renderLevers(); }
+      else { V[id] = +el.value; const o = $(id + '_o'); if (o) o.textContent = (L.fmt || (v => v))(V[id]); }
+      update();
+    });
+  });
+  $('levers').querySelectorAll('[data-seg]').forEach(b => b.onclick = () => { const id = b.dataset.seg; const raw = b.dataset.v; V[id] = isNaN(+raw) ? raw : +raw; const L = d.levers.find(x => x.id === id); if (L && L.onSet) L.onSet(V); renderLevers(); update(true); });
+  $('levers').querySelectorAll('[data-act]').forEach(b => b.onclick = () => { d.actions[b.dataset.act](V); renderLevers(); update(); });
+}
+
+/* ---------------- rendering ---------------- */
+function figs(list) { $('figs').innerHTML = list.map(([t, v, hot]) => `<div class="fig1${hot ? ' hot' : ''}"><span>${t}</span><strong>${v}</strong></div>`).join(''); }
+function update(structural) {
+  const d = D[idx];
+  try { CTX = d.compute(V); } catch (e) { $('steps').innerHTML = '<p class="chk">Calculation error: ' + esc(e.message) + '</p>'; console.error(e); return; }
+  figs(d.figs(CTX, V));
+  const steps = d.steps(CTX, V); CHARTS = {};
+  const box = $('steps');
+  if (structural || box.children.length !== steps.length) box.innerHTML = steps.map((s, i) => `<section class="step" id="d${idx + 1}-s${i + 1}"><h3><i>Step ${i + 1}</i><span></span></h3><div class="sb"></div></section>`).join('');
+  steps.forEach((s, i) => { const sec = box.children[i]; sec.querySelector('h3 span').textContent = s.t; sec.querySelector('.sb').innerHTML = s.html; Object.assign(CHARTS, s.charts || {}); });
+  drawCharts();
+  if (structural) toc();
+}
+function drawCharts() { document.querySelectorAll('#steps [data-chart]').forEach(el => { const sp = CHARTS[el.dataset.chart]; if (sp) plot(el, sp); }); }
+let raf = 0; new ResizeObserver(() => { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawCharts); }).observe($('steps'));
+
+function toc() {
+  const parts = [['Part I', 'From passive to active: building RAPM'], ['Part II', 'The inputs in depth']];
+  const stepTitles = CTX ? D[idx].steps(CTX, V).map(s => s.t) : [];
+  $('toc').innerHTML = parts.map(([p, sub]) => `<h4>${p}<span>${sub}</span></h4>` + D.map((d, i) => d.part !== p ? '' : `<a href="#d${i + 1}" class="${i === idx ? 'on' : ''}"${i === idx ? ' aria-current="page"' : ''}><b>${i + 1}.</b> ${esc(d.toc)}</a>` + (i === idx ? `<div class="sub">${stepTitles.map((t, k) => `<a href="#d${i + 1}-s${k + 1}">${k + 1}. ${esc(t)}</a>`).join('')}</div>` : '')).join('')).join('');
+}
+function go(i, stepNo) {
+  const changed = i !== idx || !CTX; idx = (i + D.length) % D.length;
+  if (changed) { const d = D[idx]; V = defaults(d); $('kick').textContent = `Demo ${idx + 1} of ${D.length} · ${d.part}`; $('title').textContent = d.title; $('src').innerHTML = 'Built from: ' + d.src; $('idea').innerHTML = d.idea; renderLevers(); update(true); }
+  if (stepNo) { const el = $(`d${idx + 1}-s${stepNo}`); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else if (changed) window.scrollTo({ top: 0 });
+  $('toc').classList.remove('open'); $('tocbtn').setAttribute('aria-expanded', 'false');
+}
+function fromHash() { const m = /^#d(\d+)(?:-s(\d+))?$/.exec(location.hash); if (!m) return [0, 0]; return [Math.min(D.length, Math.max(1, +m[1])) - 1, m[2] ? +m[2] : 0]; }
+function start() {
+  window.addEventListener('hashchange', () => { const [i, s] = fromHash(); go(i, s); });
+  $('prev').onclick = () => { location.hash = '#d' + ((idx - 1 + D.length) % D.length + 1); };
+  $('next').onclick = () => { location.hash = '#d' + ((idx + 1) % D.length + 1); };
+  $('tocbtn').onclick = () => { const o = $('toc').classList.toggle('open'); $('tocbtn').setAttribute('aria-expanded', o); };
+  document.addEventListener('keydown', e => { if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return; if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); });
+  const [i, s] = fromHash(); idx = -1; go(i, s);
+}
+
+/* ======================================================================
+   DEMO 1 — Risk-adjusted return across channels
+   ====================================================================== */
+D.push({
+  part: 'Part I', toc: 'Risk-adjusted return across channels', title: 'Risk-adjusted return: three channels, one yardstick',
+  src: 'Performance_Risk_Factoring_Example_RAPM.xlsx › sheet “Channels RAPM Analysis”',
+  idea: P('A channel that earns more is not automatically the better business. <b>Risk-adjusted performance measurement (RAPM)</b> divides what a channel earns by how much its results swing.') + P('The bank’s three channels, over the counter (OTC), ATM and agency/mobile, earn very different returns. Once each return is divided by its own risk, they come out almost the same.'),
+  levers: [
+    { id: 'alpha', label: 'Weight on the range, α', min: 0, max: 1, step: 0.05, val: 0.2, fmt: v => fx(v, 2), effect: 'Mixes the two risk measures: at 0 risk is the volatility alone, at 1 it is the range alone. γ = 1 − α. The sheet uses 0.2.' },
+    { type: 'h', label: 'Revenue and cost per channel' },
+    { type: 'nums', label: 'OTC', ids: ['rv0', 'cs0'], labels: ['Revenue', 'Cost'], vals: [207, 60] },
+    { type: 'nums', label: 'ATM', ids: ['rv1', 'cs1'], labels: ['Revenue', 'Cost'], vals: [241, 14] },
+    { type: 'nums', label: 'Agency/Mobile', ids: ['rv2', 'cs2'], labels: ['Revenue', 'Cost'], vals: [100, 7], effect: 'Return = revenue − cost. A higher cost lowers that channel’s return and its RAPM; its risk does not change.' }
+  ],
+  compute: v => ({ ch: C.channels(v.alpha, [v.rv0, v.rv1, v.rv2], [v.cs0, v.cs1, v.cs2]) }),
+  figs: x => x.ch.map(c => [`${c.name} RAPM`, fx(c.rapm, 2), c.rapm === Math.max(...x.ch.map(z => z.rapm))]).concat([['Gap between highest and lowest', fx(Math.max(...x.ch.map(c => c.rapm)) - Math.min(...x.ch.map(c => c.rapm)), 2)]]),
+  steps: (x, v) => {
+    const ch = x.ch, cols = [COL.navy, COL.pink, COL.blue];
+    return [
+      { t: 'Collect each channel’s results over 12 periods', html: P('The sheet starts from twelve periods of results for each channel.') + chart('c1', 290) + cap('<b>What it shows.</b> ATM earns the most per period but swings the most. Agency/mobile earns the least and is the steadiest. No lever moves this chart: it is the data.'),
+        charts: { c1: { x: [0.5, 12.5], y: [200, 800], xt: Array.from({ length: 12 }, (_, i) => ({ v: i + 1, t: 'P' + (i + 1) })), yl: 'Result per period', layers: ch.map((c, j) => ({ type: 'line', pts: c.col.map((y, i) => [i + 1, y]), c: cols[j], dots: true })), legend: ch.map((c, j) => [c.name, cols[j]]) } } },
+      { t: 'Mean, variance and volatility', html: P('Volatility is the square root of the variance: how far a typical period strays from the average.') + F('Variance = VAR(12 periods) &nbsp;&nbsp; Volatility = √Variance') + tbl(['', ...ch.map(c => c.name)], [['Mean', ...ch.map(c => fx(c.mean, 1))], ['Variance', ...ch.map(c => num(c.variance, 1))], ['Volatility', ...ch.map(c => fx(c.vol, 1))]]) },
+      { t: 'Max, min and the distance between them', html: P('The range (the sheet calls it “Distance”) is the gap between the best and worst period. It picks up one-off extremes that volatility can understate.') + tbl(['', ...ch.map(c => c.name)], [['Max', ...ch.map(c => c.max)], ['Min', ...ch.map(c => c.min)], ['Distance (range)', ...ch.map(c => c.dist)]]) },
+      { t: 'Combine them into one risk measure', html: F(`Risk = α × Distance + γ × Volatility, with γ = 1 − α = <b>${fx(1 - v.alpha, 2)}</b>`) + F(`OTC: ${fx(v.alpha, 2)} × ${ch[0].dist} + ${fx(1 - v.alpha, 2)} × ${fx(ch[0].vol, 1)} = <b>${fx(ch[0].risk, 1)}</b>`) + chart('c4', 250) + cap('<b>What it shows.</b> Each bar is one channel’s risk, split into the part from the range and the part from volatility. Moving α shifts weight between the two parts; ATM stays the riskiest at every α.') + tbl(['', ...ch.map(c => c.name)], [['Risk (sheet row “ARCH (α, γ)”)', ...ch.map(c => fx(c.risk, 1))]]),
+        charts: { c4: { x: [-0.5, 2.5], y: [0, Math.max(...ch.map(c => c.risk)) * 1.25], xt: ch.map((c, i) => ({ v: i, t: c.name })), yl: 'Risk', layers: [{ type: 'bars', bars: ch.map((c, i) => ({ x: i, w: 0.5, y: (1 - v.alpha) * c.vol, c: COL.blue })) }, { type: 'bars', bars: ch.map((c, i) => ({ x: i, w: 0.5, y0: (1 - v.alpha) * c.vol, y: c.risk, c: COL.navy, lab: fx(c.risk, 1) })) }], legend: [['α × distance', COL.navy], ['γ × volatility', COL.blue]] } } },
+      { t: 'Return = revenue − cost', html: tbl(['', ...ch.map(c => c.name)], [['Revenue', ...[v.rv0, v.rv1, v.rv2]], ['Cost', ...[v.cs0, v.cs1, v.cs2]], ['Return', ...ch.map(c => c.ret)]]) },
+      { t: 'RAPM = return ÷ risk', html: F(`OTC: ${ch[0].ret} ÷ ${fx(ch[0].risk, 1)} = <b>${fx(ch[0].rapm, 2)}</b> &nbsp; ATM: ${ch[1].ret} ÷ ${fx(ch[1].risk, 1)} = <b>${fx(ch[1].rapm, 2)}</b> &nbsp; Agency/Mobile: ${ch[2].ret} ÷ ${fx(ch[2].risk, 1)} = <b>${fx(ch[2].rapm, 2)}</b>`) + chart('c6', 260) + cap('<b>What it shows.</b> Return per unit of risk. With the sheet’s numbers all three channels earn about 2.15 per unit of risk, so none is clearly better once risk is counted. Raise a channel’s cost and its bar falls; move α and the bars shift because each channel’s risk changes by a different amount.') + P(`The sheet’s row 30 repeats the division with typed-in risk values (68.4, 105.94, 43.4) and gets ${ch.map(c => fx(c.rapmTyped, 3)).join(', ')}.`),
+        charts: { c6: { x: [-0.5, 2.5], y: [0, Math.max(3, ...ch.map(c => c.rapm)) * 1.15], xt: ch.map((c, i) => ({ v: i, t: c.name })), yl: 'RAPM', yf: v => fx(v, 1), layers: [{ type: 'bars', bars: ch.map((c, i) => ({ x: i, w: 0.5, y: c.rapm, c: cols[i], lab: fx(c.rapm, 2) })) }] } } }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 2 — Risk is what a model cannot explain
+   ====================================================================== */
+D.push({
+  part: 'Part I', toc: 'Risk is what a model cannot explain', title: 'Risk is the part of performance a model cannot explain',
+  src: 'Performance_Risk_Factoring_Example_RAPM.xlsx › sheet “Fitted P&L Risk Factors” (Equity Bank weekly profit and loss, Jan–Apr 2012, Kenya shillings)',
+  idea: P('Not every swing in profit and loss (P&L) is risk. Part of it follows things the bank can see coming: cheque clearing, cash withdrawals, real-time gross settlement (RTGS) flows and last week’s result.') + P('Fit those drivers, and what is left unexplained is the risk to manage. The last step turns that leftover swing into the chance of missing a target, using the Black-Scholes-Merton (BSM) logic of a default model.'),
+  levers: [
+    { id: 'view', type: 'seg', label: 'Show in step 1', opts: [['raw', 'Weekly P&L only'], ['fit', 'With the model’s fit']], val: 'raw', effect: 'Adds the four-driver model to the first chart so you can see how much of each week it accounts for.' },
+    { type: 'h', label: 'Step 5: BSM applied to a target (KPI)' },
+    { id: 'kl', type: 'num', label: 'Current level of the KPI', val: 25000000, step: 1000000, effect: 'The key performance indicator (KPI) today. A higher level puts it closer to the target.' },
+    { id: 'kt', type: 'num', label: 'Target (the “default point”)', val: 600000000, step: 10000000, effect: 'The level the KPI must reach. A higher target raises the chance of missing it.' },
+    { id: 'km', label: 'Expected growth per year, μ', min: 0, max: 25, step: 0.05, val: 23, fmt: v => pct(v, 0), effect: 'The sheet sets μ = (target − level) ÷ level = 2,300%. Lower it towards 318% (the continuous growth that just reaches the target) and the chance of missing climbs to about 50%.' },
+    { id: 'ks', label: 'Leftover (residual) volatility, σ', min: 0.01, max: 3, step: 0.01, val: 0.01, fmt: v => pct(v, 0), effect: 'How unpredictable the KPI is after the drivers are accounted for. More volatility spreads the outcomes and moves the chance of missing towards 50%.' },
+    { id: 'kh', label: 'Horizon, H (years)', min: 0.25, max: 3, step: 0.25, val: 1, fmt: v => fx(v, 2) }
+  ],
+  compute: v => ({ s: C.pnlStats(), k: C.kpiBSM(v.kl, v.kt, v.km, v.ks, v.kh) }),
+  figs: x => [['Average weekly P&L', mil(x.s.mean)], ['Total swing (standard deviation)', mil(x.s.sd)], ['Unexplained swing (standard error)', mil(C.pnl.se), true], ['Share explained (R²)', pct(C.pnl.r2, 1)], ['Chance of missing the target', pct(x.k.pMiss, 1)]],
+  steps: (x, v) => {
+    const p = C.pnl, n = p.actual.length, ym = 1e6, xt = p.dates.map((d, i) => ({ v: i, t: i % 3 === 0 ? d : '' }));
+    const top = 900, bot = -400;
+    const muGrid = []; const mmax = Math.max(x.k.muReach * 2.2, 0.5); for (let i = 0; i <= 120; i++) { const mu = mmax * i / 120; muGrid.push([mu * 100, C.kpiBSM(v.kl, v.kt, mu, v.ks, v.kh).pMiss * 100]); }
+    return [
+      { t: 'Weekly P&L for 16 weeks', html: F(`Average = ${mil(x.s.mean)} &nbsp;&nbsp; Standard deviation = <b>${mil(x.s.sd)}</b> a week`) + chart('p1', 280) + cap(v.view === 'raw' ? '<b>What it shows.</b> With no model, every swing around the average counts as risk: about 314m a week. Switch the first lever to “With the model’s fit” to see how much of this the drivers explain.' : '<b>What it shows.</b> The line is what the four drivers predict for each week. Most of the big moves are anticipated; the gaps between bars and line are what the model cannot explain.'),
+        charts: { p1: { x: [-0.6, n - 0.4], y: [bot, top], xt, yl: 'Kenya shillings, millions', layers: [{ type: 'bars', bars: p.actual.map((a, i) => ({ x: i, w: 0.6, y: a / ym, c: COL.blue })) }, { type: 'h', y: x.s.mean / ym, c: COL.grey, dash: '5 4', lab: 'average', anchor: 'start' }].concat(v.view === 'fit' ? [{ type: 'line', pts: p.fitted.map((f, i) => [i, f / ym]), c: COL.navy, dots: true }] : []), legend: [['Weekly P&L', COL.blue]].concat(v.view === 'fit' ? [['Model’s prediction', COL.navy]] : []) } } },
+      { t: 'Explain it with four drivers (regression)', html: P('The sheet regresses weekly P&L on cheque clearing, cash withdrawals, net RTGS flows and the previous week’s P&L (Excel’s regression output).') + tbl(['Driver', 'Coefficient', 'Standard error', 't-statistic', 'p-value'], p.coef.map(r => [r[0], r[0] === 'Intercept' ? mil(r[1], 1) : fx(r[1], 3), r[0] === 'Intercept' ? mil(r[2], 1) : fx(r[2], 3), fx(r[3], 2), fx(r[4], 3)]), { hl: 4 }) + F(`R² = ${pct(p.r2, 1)} &nbsp; adjusted R² = ${pct(p.adjR2, 1)} &nbsp; F = ${fx(p.F, 2)} (significance ${fx(p.sigF, 4)}) &nbsp; 16 weeks`) + cap('<b>What it shows.</b> Last week’s P&L is the strongest driver (t = −4.43): a strong week tends to be followed by a weaker one. Cash withdrawals add income; clearing and RTGS are not significant on their own.') },
+      { t: 'Predicted against actual weekly P&L', html: chart('p3', 280) + cap('<b>What it shows.</b> The sheet’s chart “Regressions on P&L”: the model’s prediction tracks the actual result closely in most weeks.'),
+        charts: { p3: { x: [-0.4, n - 0.6], y: [bot, top], xt, yl: 'Kenya shillings, millions', layers: [{ type: 'line', pts: p.actual.map((a, i) => [i, a / ym]), c: COL.blue, dots: true }, { type: 'line', pts: p.fitted.map((f, i) => [i, f / ym]), c: COL.navy, dots: true, dash: '6 4' }], legend: [['Weekly P&L', COL.blue], ['Predicted weekly P&L', COL.navy]] } } },
+      { t: 'What is left over is the risk', html: P('The residual is actual minus predicted. Its typical size, the standard error of the regression, is the swing the bank cannot anticipate.') + F(`Unexplained swing = <b>${mil(p.se)}</b> a week, against ${mil(x.s.sd)} with no model`) + chart('p4', 240) + cap('<b>What it shows.</b> The residual for each week. The model explains 78% of the variance, so the risk to manage falls from about 314m to 170m a week.'),
+        charts: { p4: { x: [-0.6, n - 0.4], y: [-300, 300], xt, yl: 'Residual, millions', layers: [{ type: 'bars', bars: x.s.res.map((r, i) => ({ x: i, w: 0.6, y: r / ym, c: r < 0 ? COL.pink : COL.navy })) }] } } },
+      { t: 'From leftover swing to the chance of missing a target', html: P('The sheet reuses the BSM default model on a KPI: how many standard deviations the KPI sits from its target, and the chance of ending below it (the “BSM index”).') + F('Distance to target = [ ln(level ÷ target) + (μ − σ²/2) × H ] ÷ (σ × √H)') + F(`= [ ln(${num(v.kl)} ÷ ${num(v.kt)}) + (${fx(v.km, 2)} − ${fx(v.ks * v.ks / 2, 5)}) × ${v.kh} ] ÷ (${fx(v.ks, 2)} × √${v.kh}) = <b>${num(x.k.dd, 2)}</b>`) + F(`Chance of missing = N(−distance) = <b>${pct(x.k.pMiss, 2)}</b>`) + chart('p5', 250) + cap(`<b>What it shows.</b> The chance of missing the target for each expected growth rate, at the current volatility. The dashed line is growth of ${pct(x.k.muReach, 0)}, which reaches the target exactly; at that growth the chance of missing is about 50%. Raising volatility flattens the curve.${v.km * 100 > mmax * 100 ? ` The lever’s ${pct(v.km, 0)} is off the right of the chart, where the chance is ${pct(x.k.pMiss, 2)}.` : ''}`) + chk(`The sheet’s distance comes out at ${fx(x.k.ddSheet, 1)}: its formula takes LN(KPI)/target instead of LN(KPI/target), and 1/(σ√H) multiplies only the first term. Corrected, it is ${num(x.k.dd, 0)} with the sheet’s inputs. The chance of missing is about 0 either way, because μ = 2,300% is applied as continuous growth and overshoots the target by far.`),
+        charts: { p5: { x: [0, mmax * 100], y: [0, 100], xl: 'Expected growth per year, μ (%)', yl: 'Chance of missing (%)', xf: v => num(v), layers: [{ type: 'line', pts: muGrid, c: COL.navy }, { type: 'v', x: x.k.muReach * 100, c: COL.grey, dash: '5 4', lab: 'reaches target', anchor: 'end' }].concat(v.km <= mmax ? [{ type: 'dots', pts: [[v.km * 100, x.k.pMiss * 100, COL.pink, 6]], op: 1 }] : [{ type: 'txt', x: mmax * 100, y: x.k.pMiss * 100, t: `lever: ${pct(v.km, 0)} →`, anchor: 'end', c: COL.pink, bold: true, dy: -8 }]) } } }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 3 — The African Algorithm
+   ====================================================================== */
+const AAST = [['Language trigger', 'A phrase inventory screens posts for a possible financing need'], ['Credit score', 'A hit calls a separate score built on bank records'], ['Business rule', 'Score plus identity, affordability and policy checks'], ['Tailored query or offer', 'A conditional, unsent candidate record'], ['Reply feeds the next round', 'Replies adjust each rule’s weight for later rounds']];
+function loopSVG(W, H) {
+  const cx = W / 2, cy = H / 2 + 4, rx = Math.min(W * 0.36, 300), ry = Math.min(H * 0.33, 115); let o = `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--line)" stroke-width="8"/>`;
+  const bw = Math.min(170, W * 0.3), bh = 46;
+  AAST.forEach((st, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / 5, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a); o += `<rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="10" fill="${i === 0 ? COL.pink : COL.navy}"/><text x="${x}" y="${y - 3}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:${W < 520 ? 11.5 : 13.5}px">${i + 1}. ${esc(st[0])}</text>`; });
+  return o + `<text x="${cx}" y="${cy + 2}" text-anchor="middle" class="lab" style="font-size:14px">interpret → compute → act → learn</text>`;
+}
+D.push({
+  part: 'Part I', toc: 'The African Algorithm: language signals and credit scores', title: 'The African Algorithm: a cheap language signal calls an expensive credit score',
+  src: 'M. A. Ewing, “The African Algorithm” (manuscript, 2026), Table 1. Feedback rounds are the paper’s labelled software test, not historical outreach.',
+  idea: P('Equity Bank, 2010–2012. A scorecard decides whether to lend to someone who applies; it does not find the customer who could use a loan but has not asked.') + P('The African Algorithm connected two things: bank records (can this person repay?) and language (might this person need financing?). Language spots a possible need, the credit score and the bank’s rules decide whether to act, and the customer’s reply tunes the next round.'),
+  levers: [{ id: 'gate', label: 'Response gate for the next round', min: 0.8, max: 0.99, step: 0.01, val: 0.9, fmt: v => pct(v, 0), effect: 'The reply rate a language rule must reach before it is used again. Round 1 (87.5%) holds below 90%; round 2 (95%) passes up to 95%.' }],
+  compute: v => ({ a: C.aa }),
+  figs: x => [['Posts flagged', pct(x.a.triggers / x.a.posts, 1)], ['Literal dictionary hits', String(x.a.literalHits)], ['Holdout AUC, logistic', fx(x.a.aucLogit, 3)], ['Holdout AUC, random forest', fx(x.a.aucForest, 3), true], ['Bank profiles matched', `${x.a.matched} of ${x.a.dev}`]],
+  steps: (x, v) => {
+    const a = x.a;
+    return [
+      { t: 'The loop at a glance', html: chart('a0', 300) + cap('<b>What it shows.</b> Five steps, one protocol. The cheap step (language) runs first and decides when the expensive step (the credit score) is worth calling.'), charts: { a0: { x: [0, 1], y: [0, 1], xt: [], yt: [], noaxis: true, m: { l: 6, r: 6, t: 6, b: 6 }, layers: [{ type: 'raw', f: (W, H) => loopSVG(W, H) }] } } },
+      { t: 'Language trigger', html: P(`A multilingual inventory of ${num(a.phrases)} English, Swahili and mixed expressions screened ${num(a.posts)} real posts in African languages and flagged ${num(a.triggers)} as possible financing needs. A literal dictionary match found ${a.literalHits}.`) + chart('a1', 200) + cap('<b>What it shows.</b> Matching meaning instead of exact words finds far more possible needs. A flag is a prompt to look, not evidence that the person wants a loan.'),
+        charts: { a1: { x: [0, 1500], y: [-0.6, 1.6], yt: [{ v: 1, t: 'Phrase inventory' }, { v: 0, t: 'Literal dictionary' }], ygrid: false, m: { l: 120, r: 60 }, xl: 'Posts flagged (of 2,252)', layers: [{ type: 'raw', f: (W, H, sx, sy) => [[1, a.triggers, COL.pink], [0, a.literalHits, COL.grey]].map(([r, val, c]) => `<rect x="${sx(0)}" y="${sy(r) - 14}" width="${Math.max(2, sx(val) - sx(0))}" height="28" fill="${c}" rx="3"/><text x="${sx(val) + 6}" y="${sy(r) + 5}" class="lab">${num(val)}</text>`).join('') }] } } },
+      { t: 'Credit score', html: P(`A language hit does not mean “lend”. It calls a separate score built on bank records: ${num(a.records)} genuine Equity records, ${a.dev} for building the model and ${a.holdout} held out for testing, ${a.holdoutDefaults} of them defaults.`) + chart('a2', 210) + cap('<b>What it shows.</b> The area under the ROC curve (AUC) measures how well a score ranks good borrowers above bad ones: 0.5 is a coin toss, 1.0 is perfect. Both scores rank better than chance on customers they never saw.'),
+        charts: { a2: { x: [0, 1], y: [-0.6, 1.6], yt: [{ v: 1, t: 'Random forest' }, { v: 0, t: 'Logistic regression' }], ygrid: false, m: { l: 130, r: 30 }, xl: 'Holdout AUC', xt: [0, 0.25, 0.5, 0.75, 1].map(v => ({ v, t: fx(v, 2) })), layers: [{ type: 'raw', f: (W, H, sx, sy) => [[1, a.aucForest, COL.pink], [0, a.aucLogit, COL.navy]].map(([r, val, c]) => `<rect x="${sx(0)}" y="${sy(r) - 14}" width="${sx(val) - sx(0)}" height="28" fill="${c}" rx="3"/><text x="${sx(val) - 8}" y="${sy(r) + 5}" text-anchor="end" style="fill:#fff;font-weight:700">${fx(val, 3)}</text>`).join('') }, { type: 'v', x: 0.5, c: COL.grey, dash: '5 4', lab: 'chance', anchor: 'end' }] } } },
+      { t: 'Business rule', html: P('Only a score that meets the bank’s rule, together with identity, affordability and policy checks, can lead to contact. People who cannot be matched or verified stay unscored.') + F(`Matching test: ${a.matched} of ${a.dev} bank reference profiles matched (${pct(a.matched / a.dev, 1)}); ${a.unmatched} stay unscored`) + cap('<b>What it shows.</b> Matching is a bank-to-bank software test, not real external customers. It suggests an offer to review; it never approves a loan.') },
+      { t: 'Tailored query or offer', html: P('A conditional query or offer is prepared. In the 2026 reconstruction this is an unsent candidate record: it sends nothing and approves nothing.') },
+      { t: 'Reply feeds the next round', html: P('Replies from completed rounds adjust each language rule’s weight for later rounds only, never decisions already taken.') + chart('a5', 200) + cap(`<b>What it shows.</b> Each round’s reply rate against the gate set by the lever (${pct(v.gate, 0)}). Round 2 had a 95% reply rate but every reply was negative, so that rule’s vote fell in the next round: a high response rate is not the same as demand. Historically, the response rate among existing customers rose above 90% after several rounds (the author’s first-hand account).`),
+        charts: { a5: { x: [0, 1], y: [-0.6, 1.6], yt: [{ v: 1, t: 'Round 1: 35 of 40' }, { v: 0, t: 'Round 2: 38 of 40' }], ygrid: false, m: { l: 130, r: 30 }, xl: 'Reply rate', xt: [0, 0.25, 0.5, 0.75, 1].map(v => ({ v, t: pct(v, 0) })), layers: [{ type: 'raw', f: (W, H, sx, sy) => a.rounds.map((r, k) => { const rr = r.replies / r.contacts, pass = rr >= v.gate - 1e-9; const y = sy(1 - k); return `<rect x="${sx(0)}" y="${y - 14}" width="${sx(rr) - sx(0)}" height="28" fill="${pass ? COL.pink : COL.blue}" rx="3"/><text x="${sx(rr) - 8}" y="${y + 5}" text-anchor="end" style="fill:#fff;font-weight:700">${pct(rr, 1)}: ${pass ? 'passes' : 'holds'}</text>`; }).join('') }, { type: 'v', x: v.gate, c: COL.navy, dash: '5 4', lab: 'gate ' + pct(v.gate, 0), anchor: 'end' }] } } }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 4 — One loan: PD, EAD, EL, UL
+   ====================================================================== */
+const EXPO_IDS = ['V0', 'mu', 'sigma', 'STD', 'LTD', 'adj', 'COM', 'OS', 'UGD', 'rec'];
+D.push({
+  part: 'Part II', toc: 'One loan: PD, EAD, EL and UL', title: 'One loan: from the balance sheet to expected and unexpected loss',
+  src: 'Stress_Testing_Credit_Models_Pfl.xls › sheet “Correlation”, Exposure 1 and Exposure 2 (rows 36–74)',
+  idea: P('Five numbers describe one loan’s credit risk: the <b>probability of default (PD)</b>, the <b>exposure at default (EAD)</b>, the <b>loss given default (LGD)</b>, and from them the <b>expected loss (EL)</b> and <b>unexpected loss (UL)</b>.') + P('The sheet gets PD from the firm’s balance sheet with the Black-Scholes-Merton (BSM) model: how many standard deviations the firm’s assets sit above the point where it can no longer pay its debts.'),
+  levers: [
+    { id: 'ex', type: 'seg', label: 'Loan', opts: [[0, 'Exposure 1'], [1, 'Exposure 2']], val: 0, effect: 'Loads the sheet’s inputs for that exposure.', onSet: V => { const e = C.expo[V.ex]; EXPO_IDS.forEach(k => V[k] = e[k]); } },
+    { type: 'h', label: 'The firm (BSM model)' },
+    { id: 'V0', label: 'Asset value today, V(0)', min: 500, max: 2000, step: 10, val: 1000, fmt: v => num(v), effect: 'More assets push the firm further above its default point: distance to default rises, PD falls.' },
+    { id: 'mu', label: 'Expected asset growth per year, μ', min: -0.2, max: 0.6, step: 0.01, val: 0.4, fmt: v => pct(v, 0), effect: 'Faster expected growth moves assets away from the default point by the horizon.' },
+    { id: 'sigma', label: 'Asset volatility per year, σ', min: 0.05, max: 0.6, step: 0.01, val: 0.2, fmt: v => pct(v, 0), effect: 'The yardstick of the distance: higher volatility shrinks the distance in standard deviations and raises PD fast.' },
+    { id: 'STD', label: 'Short-term debt', min: 0, max: 1200, step: 10, val: 600, fmt: v => num(v), effect: 'Counts in full in the default point.' },
+    { id: 'LTD', label: 'Long-term debt', min: 0, max: 1600, step: 10, val: 800, fmt: v => num(v), effect: 'Counts at half in the default point.' },
+    { id: 'adj', label: 'Calibration added to the BSM index', min: -0.02, max: 0.02, step: 0.001, val: -0.007, fmt: v => (v >= 0 ? '+' : '') + pct(v, 1), effect: 'The sheet adjusts the BSM index to a calibrated PD by a typed-in amount (−0.7 points for Exposure 1, +0.4 for Exposure 2).' },
+    { type: 'h', label: 'The facility' },
+    { id: 'COM', type: 'num', label: 'Commitment, COM', val: 10000000, step: 500000, effect: 'The full credit line.' },
+    { id: 'OS', type: 'num', label: 'Outstanding, OS', val: 5000000, step: 500000, effect: 'What is drawn today.' },
+    { id: 'UGD', label: 'Usage given default, UGD', min: 0, max: 1, step: 0.05, val: 0.65, fmt: v => pct(v, 0), effect: 'Share of the undrawn line a borrower draws before defaulting. Raises EAD, and EL and UL with it.' },
+    { id: 'rec', label: 'Recovery rate, δ', min: 0, max: 1, step: 0.05, val: 0.5, fmt: v => pct(v, 0), effect: 'LGD = 1 − δ. Higher recovery cuts EL and UL in proportion.' }
+  ],
+  compute: v => { const e = { V0: v.V0, mu: v.mu, sigma: v.sigma, STD: v.STD, LTD: v.LTD, H: 1, adj: v.adj, COM: v.COM, OS: v.OS, UGD: v.UGD, rec: v.rec }; return { e, r: C.exposure(e) }; },
+  figs: x => [['Distance to default', fx(x.r.DD, 2)], ['PD used', pct(x.r.PD, 2)], ['EAD', num(x.r.EAD)], ['Expected loss', num(x.r.EL)], ['Unexpected loss', num(x.r.UL), true]],
+  steps: (x, v) => {
+    const e = x.e, r = x.r, lim = Math.max(4, Math.abs(r.DD) + 1);
+    return [
+      { t: 'Default point', html: P('The firm is in trouble when its assets fall below what it owes soon. The sheet counts all short-term debt and half the long-term debt.') + F(`Default point (DPT) = STD + 0.5 × LTD = ${num(e.STD)} + 0.5 × ${num(e.LTD)} = <b>${num(r.DPT)}</b>`) + chk('The label in the sheet reads “STD + .05LTD”; its formula uses 0.5, as here.') },
+      { t: 'Distance to default', html: P('“The number of standard deviations that the obligor is away from defaulting” (the sheet’s note).') + F(`DD = [ ln(V(0) ÷ DPT) + (μ − σ²/2) × H ] ÷ (σ × √H) = [ ln(${num(e.V0)} ÷ ${num(r.DPT)}) + (${fx(e.mu, 2)} − ${fx(e.sigma ** 2 / 2, 3)}) × 1 ] ÷ ${fx(e.sigma, 2)} = <b>${fx(r.DD, 2)}</b>`) + chart('e2', 260) + cap(`<b>What it shows.</b> The firm’s asset value at the one-year horizon, measured in standard deviations from where it is expected to be. Default happens in the shaded tail, ${fx(r.DD, 2)} standard deviations below. More assets or growth move the cut-off left and shrink the tail; more volatility or debt move it right and grow it.`),
+        charts: { e2: { x: [-lim, Math.min(lim, 4)], y: [0, 0.45], yt: [], m: { l: 18 }, xl: 'Standard deviations from the expected asset value', xf: v => fx(v, 0), layers: [{ type: 'area', pts: normalPts(-lim, Math.min(lim, 4)), c: COL.blue, op: 0.25 }, { type: 'area', pts: normalPts(-lim, -r.DD), c: COL.pink, op: 0.85 }, { type: 'line', pts: normalPts(-lim, Math.min(lim, 4)), c: COL.navy, w: 2 }, { type: 'v', x: -r.DD, c: COL.pink, lab: `default point: −${fx(r.DD, 2)}`, anchor: r.DD > 0 ? 'start' : 'end' }] } } },
+      { t: 'BSM index and the calibrated PD', html: F(`BSM index = N(−DD) = N(−${fx(r.DD, 2)}) = <b>${pct(r.index, 2)}</b>`) + F(`PD used = BSM index ${e.adj >= 0 ? '+' : '−'} ${pct(Math.abs(e.adj), 1)} = <b>${pct(r.PD, 2)}</b>`) + P('The sheet calls the result “the (supposedly) calibrated PD using the BSM index”: the model’s raw probability, adjusted towards observed default rates.') },
+      { t: 'Exposure at default', html: P('A borrower heading for default usually draws more of the line first. Usage given default (UGD) is the share of the undrawn amount expected to be drawn.') + F(`EAD = OS + (COM − OS) × UGD = ${num(e.OS)} + (${num(e.COM)} − ${num(e.OS)}) × ${pct(e.UGD, 0)} = <b>${num(r.EAD)}</b>`) + chart('e4', 150) + cap('<b>What it shows.</b> The commitment split into what is drawn today, what is expected to be drawn before default, and the rest.'),
+        charts: { e4: { x: [0, Math.max(e.COM, r.EAD) * 1.02], y: [-0.6, 0.6], yt: [], ygrid: false, m: { l: 26, r: 26, b: 34 }, xf: v => num(v / 1e6, 1) + 'm', layers: [{ type: 'raw', f: (W, H, sx, sy) => { const y = sy(0); const segs = [[0, e.OS, COL.navy, '#fff', 'Drawn'], [e.OS, r.EAD, COL.pink, '#fff', 'Drawn before default'], [r.EAD, e.COM, '#dfe3f4', '#1b2140', 'Undrawn']]; return segs.map(([a, b, c, tc, t]) => b > a ? `<rect x="${sx(a)}" y="${y - 22}" width="${sx(b) - sx(a)}" height="44" fill="${c}"/>` + (sx(b) - sx(a) > t.length * 7 ? `<text x="${(sx(a) + sx(b)) / 2}" y="${y + 5}" text-anchor="middle" style="fill:${tc};font-weight:600">${t}</text>` : '') : '').join(''); } }] } } },
+      { t: 'Loss given default', html: F(`LGD = 1 − recovery rate = 1 − ${pct(e.rec, 0)} = <b>${pct(r.LGD, 0)}</b>`) },
+      { t: 'Expected and unexpected loss', html: F(`EL = EAD × PD × LGD = ${num(r.EAD)} × ${pct(r.PD, 2)} × ${pct(r.LGD, 0)} = <b>${num(r.EL)}</b>`) + F(`UL = EAD × √(PD − PD²) × LGD = ${num(r.EAD)} × ${fx(Math.sqrt(r.PD - r.PD * r.PD), 4)} × ${pct(r.LGD, 0)} = <b>${num(r.UL)}</b>`) + chart('e6', 230) + cap(`<b>What it shows.</b> EL is the average loss, covered by pricing and provisions. UL is one standard deviation of loss around that average, which capital must absorb. Here UL is ${fx(r.UL / r.EL, 1)} times EL: rare defaults make loss lumpy. Raise PD and both rise; UL rises by more in amount but less in proportion, so UL ÷ EL shrinks.`),
+        charts: { e6: { x: [-0.5, 1.5], y: [0, Math.max(r.UL, r.EL) * 1.2], xt: [{ v: 0, t: 'Expected loss (EL)' }, { v: 1, t: 'Unexpected loss (UL)' }], yf: v => num(v / 1e3) + 'k', layers: [{ type: 'bars', bars: [{ x: 0, w: 0.5, y: r.EL, c: COL.navy, lab: num(r.EL) }, { x: 1, w: 0.5, y: r.UL, c: COL.pink, lab: num(r.UL) }] }] } } }
+    ];
+  },
+  actions: {}
+});
+
+/* ======================================================================
+   DEMO 5 — Two loans: portfolio EL, UL and risk contribution
+   ====================================================================== */
+D.push({
+  part: 'Part II', toc: 'Two loans: portfolio UL and risk contribution', title: 'Two loans: expected losses add, unexpected losses do not',
+  src: 'Stress_Testing_Credit_Models_Pfl.xls › sheets “UL Correl” and “Correlation” (rows 13–31)',
+  idea: P('Expected losses (EL) simply add up. Unexpected losses (UL) add up only to the extent the loans default together, which is what <b>correlation</b> measures. Unless defaults move in lockstep, the portfolio’s UL is less than the sum of the parts: that gap is diversification.') + P('Each loan’s <b>risk contribution (RC)</b> shares out the portfolio’s UL so that the parts add back exactly to the whole. That tells you which loan uses up the capital.'),
+  levers: [
+    { type: 'h', label: 'Simple example (sheet “UL Correl”)' },
+    { id: 'p1', label: 'PD of asset 1, p(1)', min: 0.001, max: 0.15, step: 0.0001, val: 0.0317, fmt: v => pct(v, 2), effect: 'A higher PD raises that asset’s EL and its UL.' },
+    { id: 'p2', label: 'PD of asset 2, p(2)', min: 0.001, max: 0.15, step: 0.0001, val: 0.0287, fmt: v => pct(v, 2) },
+    { id: 'rho', label: 'Default correlation, Correl(1,2)', min: -0.3, max: 1, step: 0.01, val: 0.2, fmt: v => fx(v, 2), effect: 'At 1 there is no diversification: UL(p) equals UL(1) + UL(2). Lower it and UL(p) falls; EL never moves.' },
+    { type: 'h', label: 'The two BSM loans (sheet “Correlation”)' },
+    { id: 'ra', label: 'Asset correlation, ρ(asset)', min: 0, max: 0.95, step: 0.01, val: 0.35, fmt: v => fx(v, 2), effect: 'The sheet’s note: “Changing this correlation by assumption will change our estimated default correlation below and thereby change our result.”' },
+    { type: 'h', label: 'Five-asset example' },
+    { id: 'w1', label: 'Weight on asset 1', min: -0.5, max: 1, step: 0.05, val: 0.2, fmt: v => pct(v, 0) },
+    { id: 'w2', label: 'Weight on asset 2', min: -0.5, max: 1, step: 0.05, val: 0.25, fmt: v => pct(v, 0) },
+    { id: 'w3', label: 'Weight on asset 3', min: -0.5, max: 1, step: 0.05, val: 0.15, fmt: v => pct(v, 0) },
+    { id: 'w4', label: 'Weight on asset 4', min: -0.5, max: 1, step: 0.05, val: 0.3, fmt: v => pct(v, 0), effect: 'Asset 5 takes the rest, so weights add to 100% (as in the sheet). Moving weight to asset 3, the most volatile, raises UL(p).' }
+  ],
+  compute: v => {
+    const s = C.twoUL(v.p1, v.p2, 1, 1, 1, 1, v.rho);
+    const e1 = C.exposure(C.expo[0]), e2 = C.exposure(C.expo[1]);
+    const j = C.jointFromAsset(e1.PD, e2.PD, v.ra), sj = C.sheetJPD(e1.index, e2.index, v.ra);
+    const t = C.twoUL(e1.PD, e2.PD, e1.LGD, e2.LGD, e1.EAD, e2.EAD, j.rhoD), ts = C.twoUL(e1.PD, e2.PD, e1.LGD, e2.LGD, e1.EAD, e2.EAD, sj.rho);
+    const w = [v.w1, v.w2, v.w3, v.w4, 1 - v.w1 - v.w2 - v.w3 - v.w4];
+    const el5 = C.dot(C.ulc5.el, w), ul5 = Math.sqrt(Math.max(0, C.quad(w, C.ulc5.cov, w)));
+    return { s, e1, e2, j, sj, t, ts, w, el5, ul5 };
+  },
+  figs: x => [['UL(p), simple example', fx(x.s.ULp, 4)], ['Saved by diversification', pct(1 - x.s.ULp / x.s.sumUL, 1), true], ['Default correlation, BSM loans', fx(x.j.rhoD, 3)], ['UL(p), BSM loans', num(x.t.ULp)], ['Loan 2’s share of UL(p)', pct(x.t.RC2 / x.t.ULp, 1)]],
+  steps: (x, v) => {
+    const s = x.s, t = x.t, e1 = x.e1, e2 = x.e2;
+    return [
+      { t: 'The two formulas', html: P('The sheet assumes constant severities (LGD is not random). Then, for two assets:') + F('EL(p) = EL(1) + EL(2) = p(1) × LGD(1) × EAD(1) + p(2) × LGD(2) × EAD(2)') + F('UL(p)² = UL(1)² + UL(2)² + 2 × Correl(1,2) × UL(1) × UL(2), &nbsp; and UL(p) = √UL(p)²') + P('With LGD and EAD set to 1, each asset’s UL is √(p − p²), the standard deviation of a default (1) or no default (0).') },
+      { t: 'A numerical example', html: F(`EL(p) = ${pct(v.p1, 2)} + ${pct(v.p2, 2)} = <b>${fx(s.EL, 4)}</b>`) + F(`UL(1) = √(${fx(v.p1, 4)} − ${fx(v.p1, 4)}²) = ${fx(s.UL1, 4)} &nbsp;&nbsp; UL(2) = ${fx(s.UL2, 4)}`) + F(`UL(p) = √(${fx(s.UL1, 4)}² + ${fx(s.UL2, 4)}² + 2 × ${fx(v.rho, 2)} × ${fx(s.UL1, 4)} × ${fx(s.UL2, 4)}) = <b>${fx(s.ULp, 4)}</b>, against UL(1) + UL(2) = ${fx(s.sumUL, 4)}`) + chart('u2', 250) + cap(`<b>What it shows.</b> The portfolio’s UL (pink) against the sum of the stand-alone ULs. The gap, ${pct(1 - s.ULp / s.sumUL, 1)}, is what diversification saves. Move the correlation lever to 1 and the gap closes; lower it and the gap widens.`) + F(`Taking the 99% level as 3 standard deviations from EL: UL(99%) = 3 × ${fx(s.ULp, 4)} = <b>${fx(s.ul99, 4)}</b>`),
+        charts: { u2: { x: [-0.5, 3.5], y: [0, s.sumUL * 1.2], xt: [{ v: 0, t: 'UL(1)' }, { v: 1, t: 'UL(2)' }, { v: 2, t: 'UL(1) + UL(2)' }, { v: 3, t: 'UL(p)' }], yf: v => fx(v, 2), layers: [{ type: 'bars', bars: [{ x: 0, w: 0.55, y: s.UL1, c: COL.blue, lab: fx(s.UL1, 4) }, { x: 1, w: 0.55, y: s.UL2, c: COL.blue, lab: fx(s.UL2, 4) }, { x: 2, w: 0.55, y: s.sumUL, c: COL.navy, lab: fx(s.sumUL, 4) }, { x: 3, w: 0.55, y: s.ULp, c: COL.pink, lab: fx(s.ULp, 4) }] }] } } },
+      { t: 'Default correlation for the two BSM loans', html: P('Now the two loans from Demo 3. Their default correlation is not observed, so the sheet derives it from an assumed <b>asset</b> correlation.') + tbl(['', 'Exposure 1', 'Exposure 2'], [['BSM index', pct(e1.index, 2), pct(e2.index, 2)], ['PD used (calibrated)', pct(e1.PD, 2), pct(e2.PD, 2)], ['Default threshold, N⁻¹(PD)', fx(C.PhiInv(e1.PD), 3), fx(C.PhiInv(e2.PD), 3)]]) + F(`Joint PD = bivariate normal at the two thresholds with correlation ${fx(v.ra, 2)} = <b>${pct(x.j.jpd, 3)}</b> (independent: ${pct(x.j.indep, 3)})`) + F(`Default correlation = (JPD − PD(1) × PD(2)) ÷ √(PD(1)(1 − PD(1)) × PD(2)(1 − PD(2))) = <b>${fx(x.j.rhoD, 4)}</b>`) + cap('<b>What it shows.</b> Default correlation is much smaller than asset correlation: two firms whose assets move together still rarely default in the same year, because each default is rare.') + chk(`The sheet’s joint PD formula, PD(1) × PD(2) + ρ(asset) × √(…), puts the asset correlation where the default correlation belongs and uses the raw BSM indices; it gives ${pct(x.sj.jpd, 3)}. Its default-correlation line then has a bracket error and gives ${fx(x.sj.rho, 4)}; with the brackets fixed it would simply return ${fx(v.ra, 2)} again. The demo uses the bivariate normal and the calibrated PDs that also drive EL and UL.`) },
+      { t: 'Portfolio EL, UL and risk contributions', html: F(`EL(p) = ${num(e1.EL)} + ${num(e2.EL)} = <b>${num(t.EL)}</b>`) + F(`UL(p) = √(${num(t.UL1)}² + ${num(t.UL2)}² + 2 × ${fx(x.j.rhoD, 4)} × ${num(t.UL1)} × ${num(t.UL2)}) = <b>${num(t.ULp)}</b>`) + F(`RC(1) = UL(1) × (UL(1) + UL(2) × ρ) ÷ UL(p) = <b>${num(t.RC1)}</b>`) + F(`RC(2) = UL(2) × (UL(2) + UL(1) × ρ) ÷ UL(p) = <b>${num(t.RC2)}</b> &nbsp;&nbsp; RC(1) + RC(2) = ${num(t.RC1 + t.RC2)} = UL(p)`) + chart('u4', 270) + cap(`<b>What it shows.</b> Left: the two stand-alone ULs stacked, ${num(t.sumUL)}. Right: the two risk contributions stacked, which add exactly to UL(p) = ${num(t.ULp)}. Loan 2 is riskier on its own and also takes the larger share of portfolio risk. Raise the asset correlation and the right bar grows towards the left one.`) + chk(`The sheet’s EL(p) cell adds UL(1) to EL(2) and shows 748,639; the sum of the two ELs is ${num(t.EL)}. With the sheet’s default correlation (0.0583), UL(p) would be ${num(x.ts.ULp)}.`),
+        charts: { u4: { x: [-0.6, 1.6], y: [0, t.sumUL * 1.15], xt: [{ v: 0, t: 'UL(1) + UL(2)' }, { v: 1, t: 'RC(1) + RC(2) = UL(p)' }], yf: v => num(v / 1e3) + 'k', layers: [{ type: 'bars', bars: [{ x: 0, w: 0.5, y: t.UL1, c: COL.blue }, { x: 0, w: 0.5, y0: t.UL1, y: t.sumUL, c: COL.navy, lab: num(t.sumUL) }, { x: 1, w: 0.5, y: t.RC1, c: COL.blue }, { x: 1, w: 0.5, y0: t.RC1, y: t.ULp, c: COL.pink, lab: num(t.ULp) }] }, { type: 'txt', x: 0, y: t.UL1 / 2, t: 'Loan 1', c: '#fff', bold: true }, { type: 'txt', x: 0, y: t.UL1 + t.UL2 / 2, t: 'Loan 2', c: '#fff', bold: true }, { type: 'txt', x: 1, y: t.RC1 / 2, t: 'RC(1)', c: '#fff', bold: true }, { type: 'txt', x: 1, y: t.RC1 + t.RC2 / 2, t: 'RC(2)', c: '#fff', bold: true }] } } },
+      { t: 'Many assets: the matrix version', html: P('For more than two assets the sheet uses a variance-covariance matrix Σ and the portfolio weights w.') + F('EL(p) = Σ wᵢ × ELᵢ &nbsp;&nbsp; UL(p) = √(wᵀ Σ w) &nbsp;&nbsp; UL(99%) = 3 × UL(p)') + `<div class="two">${tbl(['', 'EL', 'Weight'], C.ulc5.names.map((n, i) => [n, fx(C.ulc5.el[i], 2), pct(x.w[i], 0)]), { hl: x.w[4] < 0 ? 4 : -1 })}${tbl(['Σ', ...C.ulc5.names.map((n, i) => 'A' + (i + 1))], C.ulc5.cov.map((r, i) => ['A' + (i + 1), ...r.map(c => fx(c, 2))]), { hlc: (i, j) => (i === 0 && j === 4) || (i === 3 && j === 1) })}</div>` + F(`EL(p) = <b>${fx(x.el5, 4)}</b> &nbsp;&nbsp; UL(p) = <b>${fx(x.ul5, 4)}</b> &nbsp;&nbsp; UL(99%) = <b>${fx(3 * x.ul5, 4)}</b>`) + cap('<b>What it shows.</b> The same diversification logic with five assets. The sheet notes that “there is an obvious diversification effect, which is why many banks argue that Basel II should account for this.”') + chk('The sheet multiplies the EL column into the matrix in place of the weights, giving UL(p) = 0.1876 and UL(99%) = 0.5629. Its covariance between assets 1 and 4 is 0.2, which implies a correlation above 1; the copy of this matrix on the “Rebalance” sheet has 0.02, used here (highlighted).') }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 6 — Default correlation, joint PDs and copulas
+   ====================================================================== */
+D.push({
+  part: 'Part II', toc: 'Default correlation and joint PDs, including copulas', title: 'Where default correlation comes from: five routes to a joint PD',
+  src: 'Stress_Testing_Credit_Models_Pfl.xls › sheets “Correlation” (rows 1–210) and “Cpla”',
+  idea: P('Portfolio UL needs the chance that two borrowers default together, the <b>joint probability of default (joint PD)</b>. Defaults are rare and seldom observed in pairs, so it has to be built.') + P('The sheet shows five routes: a formula from asset correlation, statistical estimation from asset values, counting defaulting pairs within a rating, published industry tables, and copulas.'),
+  levers: [
+    { type: 'h', label: 'Route 1: from asset correlation' },
+    { id: 'ra6', label: 'Asset correlation', min: 0, max: 0.95, step: 0.01, val: 0.35, fmt: v => fx(v, 2), effect: 'Higher asset correlation raises the joint PD, slowly at first and then steeply.' },
+    { type: 'h', label: 'Route 3: counting pairs in one rating' },
+    { id: 'N', label: 'Firms in the rating, N(i)', min: 2, max: 100, step: 1, val: 20, fmt: v => num(v), effect: 'More firms means many more possible pairs, N(N − 1)/2, so each defaulting pair counts for less.' },
+    { id: 'T', label: 'Firms that defaulted, T(i,D)', min: 0, max: 20, step: 1, val: 2, fmt: v => num(v), effect: 'One default makes no pair at all; two make one pair; three make three.' },
+    { type: 'h', label: 'Route 3: pooling several years' },
+    { type: 'nums', label: 'Defaults in years 1–3', ids: ['d1', 'd2', 'd3'], labels: ['Year 1', 'Year 2', 'Year 3'], vals: [0, 1, 2], step: 1 },
+    { type: 'nums', label: 'Firms rated in years 1–3', ids: ['n1', 'n2', 'n3'], labels: ['Year 1', 'Year 2', 'Year 3'], vals: [17, 19, 20], step: 1 },
+    { type: 'nums', label: 'Your weights on years 1–3', ids: ['y1', 'y2', 'y3'], labels: ['Year 1', 'Year 2', 'Year 3'], vals: [0.2, 0.2, 0.6], step: 0.05, effect: 'The sheet’s “Weight on year” row; the demo applies it as one more weighting.' },
+    { type: 'h', label: 'Route 4: industry matrix' },
+    { id: 'i1', type: 'sel', label: 'Industry 1', opts: C.spNames.map((n, i) => [i, n]), val: 1 },
+    { id: 'i2', type: 'sel', label: 'Industry 2', opts: C.spNames.map((n, i) => [i, n]), val: 9, effect: 'Picks the cell of the S&P matrix to read.' },
+    { type: 'h', label: 'Route 5: copulas (sheet “Cpla”)' },
+    { id: 'xa', label: 'Firm A asset value (standardised)', min: -3, max: 3, step: 0.005, val: 0.02, fmt: v => fx(v, 3), effect: 'Lower values push firm A’s marginal probability u towards 0.' },
+    { id: 'xb', label: 'Firm B asset value (standardised)', min: -3, max: 3, step: 0.005, val: 0.045, fmt: v => fx(v, 3) },
+    { id: 'th', label: 'Copula parameter θ', min: 1, max: 6, step: 0.05, val: 1.2, fmt: v => fx(v, 2), effect: 'θ sets how strongly the two move together in each copula. Gumbel needs θ ≥ 1; all three rise with θ.' }
+  ],
+  compute: v => {
+    const e1 = C.exposure(C.expo[0]), e2 = C.exposure(C.expo[1]);
+    const j = C.jointFromAsset(e1.PD, e2.PD, v.ra6);
+    const pr = C.pairsJPD(v.N, Math.min(v.T, v.N));
+    const T = [v.d1, v.d2, v.d3], N = [v.n1, v.n2, v.n3];
+    const y = C.yearsJPD(T, N, [v.y1, v.y2, v.y3]);
+    const u = C.Phi(v.xa), w = C.Phi(v.xb); const cop = C.copulas(u, w, v.th);
+    return { e1, e2, j, pr, T, N, y, u, w, cop, sp: C.sp[v.i1][v.i2] };
+  },
+  figs: x => [['Joint PD from asset correlation', pct(x.j.jpd, 3)], ['Default correlation', fx(x.j.rhoD, 3), true], ['Joint PD from counting pairs', pct(x.pr.jpd, 2)], ['S&P default correlation (chosen pair)', fx(x.sp, 1) + '%'], ['Gumbel copula value', fx(x.cop.gumbel, 3)]],
+  steps: (x, v) => {
+    const e1 = x.e1, e2 = x.e2, y = x.y; const sweep = []; for (let r = 0; r <= 0.95001; r += 0.01) sweep.push([r, C.jointFromAsset(e1.PD, e2.PD, r).jpd * 100]);
+    const top = Math.max(...sweep.map(p => p[1])) * 1.1;
+    const est = [['Equal weights', y.eq], ['Relative weights', y.rel], ['Academic weights', y.acad], ['De Servigny–Renault', y.dsEq], ['Your weights', y.user]];
+    const cops = [['Independent (u × v)', x.cop.indep, COL.grey], ['Gumbel', x.cop.gumbel, COL.navy], ['Frank', x.cop.frank, COL.blue], ['Clayton', x.cop.clayton, COL.pink]];
+    return [
+      { t: 'From asset correlation to a joint PD', html: P('“If we have an internal model from which we can obtain individual PDs … all we need is to assume (or estimate) asset correlation.” Each firm defaults when its standardised asset value falls below N⁻¹(PD); the joint PD is the chance both fall below together.') + F(`PDs from Demo 3: ${pct(e1.PD, 2)} and ${pct(e2.PD, 2)}; thresholds N⁻¹(PD) = ${fx(C.PhiInv(e1.PD), 3)} and ${fx(C.PhiInv(e2.PD), 3)}`) + F(`Joint PD at asset correlation ${fx(v.ra6, 2)} = <b>${pct(x.j.jpd, 3)}</b> &nbsp; (independent: ${pct(x.j.indep, 3)})`) + F(`Default correlation = (JPD − PD(1) × PD(2)) ÷ √(PD(1)(1 − PD(1)) × PD(2)(1 − PD(2))) = <b>${fx(x.j.rhoD, 4)}</b>`) + chart('j1', 260) + cap('<b>What it shows.</b> The joint PD for every asset correlation, with the lever’s value marked. At zero it equals PD(1) × PD(2); it climbs slowly at first and steeply as correlation nears 1.') + chk('The sheet’s formula, PD(1) × PD(2) + ρ(asset) × √(…), treats asset correlation as if it were default correlation. The demo uses the bivariate normal instead.'),
+        charts: { j1: { x: [0, 0.95], y: [0, top], xl: 'Asset correlation', yl: 'Joint PD (%)', yf: v => fx(v, 2), layers: [{ type: 'line', pts: sweep, c: COL.navy }, { type: 'h', y: x.j.indep * 100, c: COL.grey, dash: '5 4', lab: 'independent', anchor: 'start' }, { type: 'dots', pts: [[v.ra6, x.j.jpd * 100, COL.pink, 6]], op: 1 }] } } },
+      { t: 'Estimating asset correlation from data', html: P('The sheet’s recipe, in four parts:') + `<ul class="q"><li><b>(1)</b> Turn each firm’s asset values into returns: (value at date 2 − value at date 1) ÷ value at date 1.</li><li><b>(2)</b> Average the returns over several periods, and estimate their covariance: the average of (return of AA − its mean) × (return of B − its mean).</li><li><b>(3)</b> Calculate each firm’s variance.</li><li><b>(4)</b> Correlation = covariance ÷ (σ(AA) × σ(B)).</li></ul>` + P('To let the covariance change over time, the sheet lists two models:') + F('Exponentially weighted moving average: Cov(t) = λ × Cov(t − 1) + (1 − λ) × v(AA, t − 1) × v(B, t − 1)') + F('GARCH(1,1): Cov(t) = ω + α × v(AA, t − 1) × v(B, t − 1) + β × Cov(t − 1); &nbsp; long-run covariance = ω ÷ (1 − α − β)') + chk('The sheet writes the GARCH line as ω × v(AA) + α × v(B) + β × Cov; the standard form is shown here.') },
+      { t: 'Counting defaulting pairs in one rating', html: F(`${v.N} firms rated i give ${v.N} × ${v.N - 1} ÷ 2 = <b>${num(x.pr.pairs)}</b> possible pairs`) + F(`${Math.min(v.T, v.N)} defaults give ${Math.min(v.T, v.N)} × ${Math.max(0, Math.min(v.T, v.N) - 1)} ÷ 2 = <b>${num(x.pr.defPairs)}</b> defaulting pairs`) + F(`Joint PD = defaulting pairs ÷ possible pairs = <b>${pct(x.pr.jpd, 3)}</b>`) + cap('<b>What it shows.</b> A direct, model-free estimate. Its weakness shows at once: set defaults to 1 and the joint PD is 0, even though a default happened.') },
+      { t: 'Pooling several years', html: P('One year is too few, so the sheet pools years with different weights. “Problem is that for years where there are no defaults we get spurious results”; De Servigny and Renault (2003) use T²/N² instead of pairs.') + tbl(['', 'Year 1', 'Year 2', 'Year 3'], [['Defaults, T', ...x.T], ['Firms rated, N', ...x.N], ['Joint PD from pairs', ...y.g.map(g => pct(g, 3))], ['Relative weight, N ÷ ΣN', ...y.relW.map(w => fx(w, 3))], ['Academic weight, N(N − 1) ÷ Σ N(N − 1)', ...y.acW.map(w => fx(w, 3))], ['T² ÷ N²', ...y.ds.map(d => pct(d, 3))]]) + chart('j4', 230) + cap('<b>What it shows.</b> Five pooled estimates from the same three years. Year 2 had a default but contributes nothing under the pair-counting methods (the sheet’s note: “this is zero even though 1 default occurred!”); De Servigny–Renault counts it.') + chk(`The sheet’s row of firms is labelled “Non-Defaults”, but its formulas and the one-year example (20 firms, 2 defaults) treat it as the number of firms rated i, as here. The sheet divides the equal-weight sum by 2 instead of 3 (${pct(y.sheet.eq, 3)} against ${pct(y.eq, 3)}); its relative and academic weights divide by the other years only (${y.sheet.relW.map(w => fx(w, 3)).join(', ')}), so they do not add to 1; and its academic estimate adds two terms that should be multiplied, giving ${fx(C.sheetAcademic(y.sheet.acW, y.g), 3)}.`),
+        charts: { j4: { x: [-0.5, 4.5], y: [0, Math.max(...est.map(e => e[1])) * 100 * 1.25 || 1], xt: est.map((e, i) => ({ v: i, t: e[0].replace(' weights', '\nweights').replace('–', '–\n') })), m: { b: 44 }, yl: 'Joint PD (%)', yf: v => fx(v, 2), layers: [{ type: 'bars', bars: est.map((e, i) => ({ x: i, w: 0.55, y: e[1] * 100, c: i === 3 ? COL.pink : COL.navy, lab: pct(e[1], 3) })) }] } } },
+      { t: 'Published industry default correlations (S&P)', html: P('“Here we simply assume that the only defaults that matter are in comparison across industries.” The matrix gives default correlations in percent.') + F(`${esc(C.spNames[v.i1])} with ${esc(C.spNames[v.i2])}: <b>${fx(x.sp, 1)}%</b>`) + heat(C.spNames.map((n, i) => `${i + 1}. ${n}`), C.spNames.map((n, i) => i + 1), C.sp, z => fx(z, 1), 17, { mark: (i, j) => (i === v.i1 && j === v.i2) || (i === v.i2 && j === v.i1) }) + cap('<b>What it shows.</b> Darker cells are higher correlations. The diagonal (firms within the same industry, 7.9% to 17%) is far higher than almost any pair across industries (0% to 5.6%). The chosen pair is outlined.') },
+      { t: 'Copulas', html: P('“When we are less convinced that the asset values of two firms are Gaussian, copulas provide a means of obtaining joint PDs.” Step 1 turns each asset value into a probability; step 2 joins the two probabilities with a copula.') + F(`Step 1: u = N(${fx(v.xa, 3)}) = <b>${fx(x.u, 4)}</b> &nbsp;&nbsp; v = N(${fx(v.xb, 3)}) = <b>${fx(x.w, 4)}</b>`) + F(`Gumbel: exp( −[ (−ln u)<sup>θ</sup> + (−ln v)<sup>θ</sup> ]<sup>1/θ</sup> ) = <b>${fx(x.cop.gumbel, 4)}</b>`) + F(`Frank: −(1/θ) × ln( 1 + (e<sup>−θu</sup> − 1)(e<sup>−θv</sup> − 1) ÷ (e<sup>−θ</sup> − 1) ) = <b>${fx(x.cop.frank, 4)}</b>`) + F(`Clayton: max( (u<sup>−θ</sup> + v<sup>−θ</sup> − 1)<sup>−1/θ</sup>, 0 ) = <b>${fx(x.cop.clayton, 4)}</b>`) + chart('j6', 240) + cap('<b>What it shows.</b> The joint probability from each copula against independence. With the same two marginals, the choice of copula alone moves the joint probability. Raise θ and all three rise above independence.') + chk(`The sheet says “try the Poisson distribution” but applies the normal (NORMSDIST), as here. Its Gumbel formula raises the whole exponential to 1/θ instead of the sum inside it and gives ${fx(x.cop.gumbelSheet, 4)}.`),
+        charts: { j6: { x: [-0.5, 3.5], y: [0, Math.max(...cops.map(c => c[1])) * 1.2], xt: cops.map((c, i) => ({ v: i, t: c[0] })), yf: v => fx(v, 2), layers: [{ type: 'bars', bars: cops.map((c, i) => ({ x: i, w: 0.55, y: c[1], c: c[2], lab: fx(c[1], 4) })) }] } } }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 7 — Correlated simulation (Cholesky)
+   ====================================================================== */
+D.push({
+  part: 'Part II', toc: 'Correlated simulation (Cholesky)', title: 'Correlated simulation: one matrix step makes random draws move together',
+  src: 'Stress_Testing_Credit_Models_Pfl.xls › sheet “Simulation”',
+  idea: P('To simulate a portfolio, the random moves of its assets must be correlated the way the real assets are. The sheet does it the RiskMetrics way: a <b>Cholesky</b> step splits the covariance matrix so that two independent random draws become two correlated changes in value.') + P('Repeat thousands of times, and the spread of the simulated portfolio gives a value at risk (VaR) that reflects the correlation.'),
+  levers: [
+    { id: 'sA', label: 'Standard deviation of bond A, σ(A)', min: 0.005, max: 0.05, step: 0.001, val: 0.02, fmt: v => pct(v, 1), effect: 'Scales bond A’s moves (α).' },
+    { id: 'sB', label: 'Standard deviation of bond B, σ(B)', min: 0.001, max: 0.03, step: 0.0005, val: 0.005, fmt: v => pct(v, 2), effect: 'Scales bond B’s moves (β and φ).' },
+    { id: 'r7', label: 'Correlation in asset values, ρ', min: -0.95, max: 0.95, step: 0.05, val: -0.6, fmt: v => fx(v, 2), effect: 'Sets how much of bond B’s move is borrowed from bond A’s draw (β). At 0 the cloud is round; positive values tilt it up and raise the portfolio’s VaR.' },
+    { id: 'nrep', label: 'Repetitions (step 4)', min: 100, max: 20000, step: 100, val: 5000, fmt: v => num(v), effect: 'More repetitions make the simulated correlation and VaR settle down.' },
+    { type: 'btns', label: 'Random draws', items: [['reseed', 'New random draws']] }
+  ],
+  state: () => ({ seed: 11 }),
+  actions: { reseed: V => { V.seed = (V.seed || 11) + 1; } },
+  compute: v => {
+    const ch = C.chol2(v.sA, v.sB, v.r7); const z = C.normals(26, v.seed); const rows = []; for (let i = 0; i < 13; i++) { const z1 = z[2 * i], z2 = z[2 * i + 1]; rows.push([z1, z2, ch.alpha * z1, ch.beta * z1 + ch.phi * z2]); }
+    const n = v.nrep | 0, zz = C.normals(2 * n, v.seed + 1000); const dA = new Float64Array(n), dB = new Float64Array(n), dP = new Float64Array(n);
+    for (let i = 0; i < n; i++) { dA[i] = ch.alpha * zz[2 * i]; dB[i] = ch.beta * zz[2 * i] + ch.phi * zz[2 * i + 1]; dP[i] = dA[i] + dB[i]; }
+    const sdP = Math.sqrt(v.sA ** 2 + v.sB ** 2 + 2 * v.r7 * v.sA * v.sB);
+    return { ch, rows, dA, dB, dP, corr: C.corr(dA, dB), q1: C.quantile(dP, 0.01), q5: C.quantile(dP, 0.05), sdP };
+  },
+  figs: x => [['α', fx(x.ch.alpha, 4)], ['β', fx(x.ch.beta, 4)], ['φ', fx(x.ch.phi, 4)], ['Simulated correlation', fx(x.corr, 3)], ['1% VaR, simulated', pct(-x.q1, 2), true], ['1% VaR, formula', pct(2.33 * x.sdP, 2)]],
+  steps: (x, v) => {
+    const ch = x.ch, LA = v.sA * 3.8, LB = v.sB * 3.8; const pts = []; const step = Math.max(1, Math.floor(x.dA.length / 3000)); for (let i = 0; i < x.dA.length; i += step) pts.push([x.dA[i] * 100, x.dB[i] * 100]);
+    const lo = Math.min(...x.dP), hi = Math.max(...x.dP), nb = 50, bw = (hi - lo) / nb || 1; const h = new Array(nb).fill(0); for (const d of x.dP) h[Math.min(nb - 1, Math.floor((d - lo) / bw))]++;
+    return [
+      { t: 'The covariance matrix, C', html: P('Two bonds, each with its own volatility, and an assumed correlation between their asset values.') + `<div class="two">${tbl(['C', 'Bond A', 'Bond B'], [['Bond A', 'σ(A)² = a', 'ρσ(A)σ(B) = b'], ['Bond B', 'ρσ(A)σ(B) = b', 'σ(B)² = c']])}${tbl(['C', 'Bond A', 'Bond B'], [['Bond A', fx(ch.a, 6), fx(ch.b, 6)], ['Bond B', fx(ch.b, 6), fx(ch.c, 6)]])}</div>` },
+      { t: 'Cholesky: split C into the matrix A', html: P('Cholesky decomposition finds a matrix A whose product with its own transpose gives back C. Its entries become the weights in the simulation.') + F(`α = √a = <b>${fx(ch.alpha, 4)}</b> &nbsp;&nbsp; β = b ÷ √a = <b>${fx(ch.beta, 4)}</b> &nbsp;&nbsp; φ = √(c − b² ÷ a) = <b>${fx(ch.phi, 4)}</b>`) + tbl(['Matrix A', 'Column 1', 'Column 2'], [['Row 1', 'α = ' + fx(ch.alpha, 4), 'β = ' + fx(ch.beta, 4)], ['Row 2', '0', 'φ = ' + fx(ch.phi, 4)]]) },
+      { t: 'Turn two independent draws into correlated changes', html: F('ΔBond A = α × draw 1 &nbsp;&nbsp;&nbsp; ΔBond B = β × draw 1 + φ × draw 2') + P('Bond B borrows part of bond A’s draw through β; that shared part is the correlation. Thirteen rows, as in the sheet:') + tbl(['', 'Draw 1', 'Draw 2', 'ΔBond A', 'ΔBond B'], x.rows.map((r, i) => [i + 1, fx(r[0], 3), fx(r[1], 3), pct(r[2], 2), pct(r[3], 2)])) + chk('The sheet’s draws are uniform numbers between 0 and 100 (for example 9.07 and 76.17), so its changes in bond A run up to 188%. The text asks for standard normal draws, which the demo uses.') },
+      { t: 'Repeat thousands of times', html: F(`Correlation of the simulated changes = <b>${fx(x.corr, 3)}</b> (target ρ = ${fx(v.r7, 2)}, from ${num(v.nrep)} repetitions)`) + chart('s4', 330) + cap('<b>What it shows.</b> Each dot is one simulated pair of changes (each axis is scaled to its own bond’s volatility). The tilt of the cloud is the correlation: with ρ = −0.6 bond B tends to fall when bond A rises. Set ρ to 0 and the cloud loses its tilt.'),
+        charts: { s4: { x: [-LA * 100, LA * 100], y: [-LB * 100, LB * 100], xl: 'Change in bond A (%)', yl: 'Change in bond B (%)', xf: v => fx(v, 1), yf: v => fx(v, 1), xgrid: true, layers: [{ type: 'dots', pts, r: 2, op: 0.45, c: COL.navy }] } } },
+      { t: 'Read value at risk off the simulated portfolio', html: P('Add the two changes for a portfolio holding one unit of each bond, as in the two equations, and read the percentiles of the simulated results.') + F(`Simulated: 1% = <b>${pct(x.q1, 2)}</b>, 5% = ${pct(x.q5, 2)} &nbsp;&nbsp; Formula check: 2.33 × √(σ(A)² + σ(B)² + 2ρσ(A)σ(B)) = ${pct(2.33 * x.sdP, 2)}`) + chart('s5', 250) + cap('<b>What it shows.</b> The simulated portfolio changes, with the 1% and 5% points marked. Negative correlation offsets the two bonds’ moves and narrows the spread; move ρ towards +0.95 and the VaR widens.'),
+        charts: { s5: { x: [lo * 100, hi * 100], y: [0, Math.max(...h) / x.dP.length * 100 * 1.2], xl: 'Change in portfolio value (%)', yl: 'Share of draws (%)', xf: v => fx(v, 1), yf: v => fx(v, 1), layers: [{ type: 'bars', bars: h.map((c, i) => ({ x: (lo + (i + 0.5) * bw) * 100, w: bw * 100 * 0.92, y: c / x.dP.length * 100, c: (lo + (i + 0.5) * bw) < x.q5 ? COL.pink : COL.blue })) }, { type: 'v', x: x.q1 * 100, c: COL.berry, lab: '1%', anchor: 'end' }, { type: 'v', x: x.q5 * 100, c: COL.pink, lab: '5%', dy: 16 }] } } }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 8 — CreditMetrics and CreditVaR
+   ====================================================================== */
+function thresholdSVG(p, z, ratings) {
+  return (W, H, sx, sy) => {
+    const b = C.bands(p); const cols = ['#c9d2f2', '#7890cd', '#c9d2f2', '#2a3990', '#f3b6c9', '#d23369', '#9c254d', '#5a1530']; let o = '';
+    b.forEach(([lo, hi], k) => { const a = Math.max(-4.2, lo), c = Math.min(4.2, hi); if (!(c > a)) return; const pts = []; for (let i = 0; i <= 40; i++) { const x = a + (c - a) * i / 40; pts.push(`${sx(x)},${sy(C.phi(x))}`); } o += `<polygon points="${sx(a)},${sy(0)} ${pts.join(' ')} ${sx(c)},${sy(0)}" fill="${cols[k]}" opacity=".9"/>`; });
+    z.forEach((zz, k) => { if (zz > -4.2 && zz < 4.2) o += `<line x1="${sx(zz)}" x2="${sx(zz)}" y1="${sy(0)}" y2="${sy(0.42)}" stroke="#1b2140" stroke-width="1" stroke-dasharray="3 3"/>`; });
+    // label only the bands wide enough to hold text; the table below the chart lists every band
+    b.forEach(([lo, hi], k) => { const a = Math.max(-4.2, lo), c = Math.min(4.2, hi); const mid = (a + c) / 2; if (p[k] <= 0 || (sx(c) - sx(a)) < 64) return; const h = C.phi(mid); const inside = h > 0.12; o += `<text x="${sx(mid)}" y="${inside ? sy(h / 2) : sy(h) - 8}" text-anchor="middle" style="fill:${inside && (k === 3 || k >= 5) ? '#fff' : '#1b2140'};font-weight:700;font-size:12.5px">${ratings[k]} ${pct(p[k], 1)}</text>`; });
+    z.forEach((zz, k) => { if (zz > -4.2 && zz < 4.2) o += `<text x="${sx(zz)}" y="${sy(0.42) - 4 - (k % 2) * 13}" text-anchor="middle" style="font-size:11px">Z(${ratings[k]})</text>`; });
+    return o;
+  };
+}
+const CM0 = C.oneBond(3, 0.06, 0.5113), CM0S = C.oneBond(3, 0.06, 0.5113, false);
+D.push({
+  part: 'Part II', toc: 'CreditMetrics and CreditVaR', title: 'CreditMetrics: value the bond in every rating it could reach',
+  src: 'Stress_Testing_Credit_Models_Pfl.xls › sheet “CreditMetrics”',
+  idea: P('CreditMetrics values a bond in every rating it could migrate to over the next year, weights each value by its migration probability, and reads the loss at a chosen percentile: the <b>credit value at risk (CreditVaR)</b>.') + P('Because the value distribution has a long left tail (default is rare but costly), the true 1% loss is bigger than a normal curve would suggest. The second view does the same for two bonds whose ratings move together.'),
+  levers: [
+    { id: 'view', type: 'seg', label: 'View', opts: [['one', 'One bond'], ['two', 'Two bonds']], val: 'one', effect: 'The sheet first builds one BBB bond, then a portfolio of an A-rated and a BB-rated bond.' },
+    { id: 'rt', type: 'sel', label: 'Rating today', opts: C.cm.ratings.slice(0, 7).map((r, i) => [i, r]), val: 3, show: V => V.view === 'one', effect: 'Picks the row of the transition matrix. Lower ratings migrate and default more, widening the tail.' },
+    { id: 'cp', label: 'Coupon', min: 0.01, max: 0.15, step: 0.005, val: 0.06, fmt: v => pct(v, 1), show: V => V.view === 'one', effect: 'A higher coupon raises the value in every rating except default, so a default costs more.' },
+    { id: 'sen', type: 'sel', label: 'Seniority (sets the value in default)', opts: C.cm.seniority.map((s, i) => [i, `${s[0]} (${pct(s[1], 1)})`]), val: 1, show: V => V.view === 'one', effect: 'Mean recovery by seniority; the bond is worth recovery × 100 in default. The sheet uses senior unsecured, 51.13.' },
+    { id: 'r2b', label: 'Asset correlation between the two obligors', min: -0.5, max: 0.95, step: 0.05, val: 0.2, fmt: v => fx(v, 2), show: V => V.view === 'two', effect: 'Raises the chance that both migrate the same way, including both defaulting.' },
+    { id: 'cA', label: 'Coupon of the A-rated bond', min: 0.01, max: 0.15, step: 0.005, val: 0.05, fmt: v => pct(v, 1), show: V => V.view === 'two' },
+    { id: 'cB', label: 'Coupon of the BB-rated bond', min: 0.01, max: 0.15, step: 0.005, val: 0.1, fmt: v => pct(v, 1), show: V => V.view === 'two' },
+    { id: 'dA', label: 'Value of the A bond in default', min: 0, max: 100, step: 1, val: 65, fmt: v => num(v), show: V => V.view === 'two', effect: 'An assumption in the sheet.' },
+    { id: 'dB', label: 'Value of the BB bond in default', min: 0, max: 100, step: 1, val: 35, fmt: v => num(v), show: V => V.view === 'two', effect: 'An assumption in the sheet. The BB bond’s default is the single largest loss.' }
+  ],
+  compute: v => {
+    if (v.view === 'two') return { two: C.twoBonds(2, v.cA, v.dA, 4, v.cB, v.dB, v.r2b), ind: C.twoBonds(2, v.cA, v.dA, 4, v.cB, v.dB, 0) };
+    const rec = C.cm.seniority[v.sen][1];
+    return { one: C.oneBond(v.rt, v.cp, rec), sheet: C.oneBond(v.rt, v.cp, rec, false), rec };
+  },
+  figs: (x, v) => x.one ? [['Mean value', fx(x.one.mean, 2)], ['Standard deviation', fx(x.one.sd, 2)], ['1% CreditVaR (actual)', fx(x.one.var1, 2), true], ['1% if normal (2.33σ)', fx(x.one.normal1, 2)], ['5% CreditVaR (actual)', fx(x.one.var5, 2)]] : [['Portfolio mean', fx(x.two.mean, 2)], ['Standard deviation', fx(x.two.sd, 2)], ['1% CreditVaR', fx(x.two.var1, 2), true], ['5% CreditVaR', fx(x.two.var5, 2)], ['Both default', pct(x.two.bothDefault, 4)]],
+  steps: (x, v) => {
+    const R = C.cm.ratings;
+    if (x.one) {
+      const o = x.one, r = R[v.rt];
+      const cumMax = Math.min(1, Math.max(0.08, (o.cumRows.find(c => c.cum >= 0.01) || { cum: 0.08 }).cum * 1.4));
+      return [
+        { t: 'Specify a ratings transition matrix', html: P(`One-year transition probabilities (%). The sheet focuses on a bond rated ${r} today, the highlighted row. “It could be generated by any external rating agency or using the BSM model internally; the latter is generally more relevant.”`) + tbl(['From \\ to', ...R], C.cm.T.map((row, i) => [R[i], ...row.map(c => fx(c, 2))]), { hl: v.rt }) + chk('The sheet types the A, BBB and BB rows as decimals and the others as percentages; all are shown here as percentages.') },
+        { t: 'Divide the value distribution into thresholds (Z’s)', html: P('Each rating gets a slice of a standard normal curve whose area equals its migration probability. The thresholds Z are the cut points: Z(rating) = N⁻¹(chance of ending in a worse state).') + chart('m2', 280) + tbl(['', ...R], [['Migration probability', ...o.p.map(q => pct(q, 2))], ['Threshold Z (cut below this rating)', ...o.z.map(z => fx(z, 4)), '—']], { hl: -1 }) + cap(`<b>What it shows.</b> The sheet’s “threshold graph”: ${r} keeps ${pct(o.p[v.rt], 2)} of the area in the middle; default is the far-left sliver (${pct(o.p[7], 2)}). The sheet’s note: “there is no threshold beyond AAA, so Z(AA) is the highest.” These same thresholds let two bonds’ ratings move together in the two-bond view.`),
+          charts: { m2: { x: [-4.2, 4.2], y: [0, 0.43], yt: [], m: { l: 16, t: 36 }, xl: 'Standardised asset return (Z)', xf: v => fx(v, 0), layers: [{ type: 'raw', f: thresholdSVG(o.p, o.z, R) }] } } },
+        { t: 'Value the bond in each rating with forward curves', html: P(`The bond pays a ${pct(v.cp, 1)} coupon on 100 and matures in five years. In one year it has received one coupon, and the remaining four flows are discounted on the forward zero curve of whatever rating it has reached.`) + tbl(['Forward zero curve', 'Year 1', 'Year 2', 'Year 3', 'Year 4'], C.cm.fwd.map((c, i) => [R[i], ...c.map(z => pct(z, 2))]), { hlc: (i, j) => i === 6 && j === 3 }) + F(`V(${r}) = ${fx(v.cp * 100, 1)} + ${fx(v.cp * 100, 1)} ÷ ${fx(1 + C.cm.fwd[v.rt][0], 4)} + ${fx(v.cp * 100, 1)} ÷ ${fx(1 + C.cm.fwd[v.rt][1], 4)}² + ${fx(v.cp * 100, 1)} ÷ ${fx(1 + C.cm.fwd[v.rt][2], 4)}³ + ${fx(100 + v.cp * 100, 1)} ÷ ${fx(1 + C.cm.fwd[v.rt][3], 4)}⁴ = <b>${fx(o.V[v.rt], 2)}</b>`) + F(`In default the bond is worth its recovery: ${pct(x.rec, 2)} × 100 = <b>${fx(o.V[7], 2)}</b> (seniority table below)`) + tbl(['Seniority class', 'Mean recovery', 'Standard deviation'], C.cm.seniority.map(s => [s[0], pct(s[1], 2), pct(s[2], 2)]), { hl: v.sen }) + tbl(['', ...R], [['Value in one year', ...o.V.map(z => fx(z, 2))]]) + chk(`The CCC year-3 rate is typed 0.01403 (1.4%) in the sheet; read as 14.03%, the sheet’s 6% bond is worth ${fx(CM0.V[6], 2)} in CCC rather than ${fx(CM0S.V[6], 2)}. The worked text for V(BBB) also shows exponents of 2 on years 3 and 4; the cell formula uses 3 and 4, as here.`) },
+        { t: 'Mean and standard deviation of the value', html: tbl(['Rating in one year', 'Probability p(i)', 'Value B(i)', '(B(i) − μ)²', 'p(i) × (B(i) − μ)²'], R.map((rr, i) => [rr, pct(o.p[i], 2), fx(o.V[i], 2), fx(o.dev2[i], 3), fx(o.p[i] * o.dev2[i], 4)]), { hl: v.rt }) + F(`Mean μ(B) = Σ p(i) × B(i) = <b>${fx(o.mean, 2)}</b> &nbsp;&nbsp; Variance = Σ p(i) × (B(i) − μ)² = ${fx(o.variance, 3)} &nbsp;&nbsp; σ(B) = <b>${fx(o.sd, 2)}</b>`) + cap('<b>What it shows.</b> Default carries most of the variance even though it is the rarest state: it is far from the mean.') },
+        { t: 'Read the CreditVaR off the distribution', html: P('Rank the end states from worst to best and add up their probabilities. The 1% CreditVaR is the mean minus the value at which the running total first reaches 1%.') + tbl(['Worst to best', 'Value', 'Probability', 'Running total'], o.cumRows.map(c => [R[c.i], fx(c.v, 2), pct(c.p, 2), pct(c.cum, 2)]), { hl: o.cumRows.findIndex(c => c.cum >= 0.01 - 1e-12) }) + F(`1% CreditVaR = ${fx(o.mean, 2)} − ${fx(o.q1, 2)} = <b>${fx(o.var1, 2)}</b> &nbsp;&nbsp; If the value were normal: 2.33 × ${fx(o.sd, 2)} = ${fx(o.normal1, 2)}`) + chart('m5', 260) + cap(`<b>What it shows.</b> The running total of probability from the worst outcome up, with the 1% line. The first bar to cross it sets the 1% value (${fx(o.q1, 2)}). The normal shortcut gives ${fx(o.normal1, 2)} instead of ${fx(o.var1, 2)}: “we’d underestimate the potential losses.” Choose a lower rating today and default alone passes 1%.`) + chk(`For its BBB bond the sheet computes “CreditVaR” as σ × Z(CCC) = ${fx(CM0S.sd * Math.abs(CM0S.z[6]), 2)}, which mixes a normal measure with a migration threshold; the percentile is ${fx(CM0.var1, 2)}. Its text quotes a mean of 107.94; the computed mean is ${fx(CM0.mean, 2)}.`),
+          charts: { m5: { x: [-0.5, 7.5], y: [0, cumMax * 100], xt: o.cumRows.map((c, k) => ({ v: k, t: R[c.i] })), yl: 'Running total (%)', yf: v => fx(v, 1), layers: [{ type: 'bars', bars: o.cumRows.map((c, k) => ({ x: k, w: 0.6, y: Math.min(c.cum, cumMax) * 100, c: c.cum >= 0.01 - 1e-12 && (k === 0 || o.cumRows[k - 1].cum < 0.01 - 1e-12) ? COL.pink : (c.cum < 0.01 ? COL.berry : COL.blue), lab: pct(c.cum, c.cum < 0.1 ? 2 : 1), labIn: c.cum > cumMax })) }, { type: 'h', y: 1, c: COL.navy, dash: '5 4', lab: '1%', anchor: 'start' }] } } }
+      ];
+    }
+    const t = x.two, ind = x.ind; const Jp = t.J.map(r => r.map(c => c * 100));
+    const sorted = t.states.slice().sort((a, b) => a.v - b.v); let c = 0; const cum = sorted.map(s => { c += s.p; return [s.v, c * 100]; });
+    const stepPts = []; cum.forEach((p, k) => { if (k) stepPts.push([p[0], cum[k - 1][1]]); stepPts.push(p); });
+    const ymax = Math.max(6, Math.min(100, (cum.find(p => p[1] >= 5) || [0, 6])[1] * 1.3));
+    return [
+      { t: 'Joint migration probabilities', html: P('“Consider a portfolio made up of 2 bonds with an initial rating of BB and A.” Each obligor has its own thresholds from step 2 of the one-bond view; correlation enters through the asset returns behind those thresholds.') + tbl(['Thresholds Z', ...R.slice(0, 7)], [['A-rated obligor', ...t.z1.map(z => fx(z, 3))], ['BB-rated obligor', ...t.z2.map(z => fx(z, 3))]]) + F(`Joint probability (A ends in X, BB ends in Y) = chance that both asset returns land in those two bands, with correlation ${fx(v.r2b, 2)}`) + F(`Both keep their rating: <b>${pct(t.bothStay, 2)}</b> &nbsp; (independent: 91.05% × 80.53% = ${pct(t.indepStay, 2)})`) + F(`Both default: <b>${pct(t.bothDefault, 4)}</b> &nbsp; (independent: ${pct(ind.bothDefault, 4)})`) + P('Joint probabilities (%), A-rated obligor down the side, BB-rated across the top:') + heat(R.map(r => 'A → ' + r), R.map(r => r), Jp, z => z >= 0.01 ? fx(z, 2) : z > 0 ? '<0.01' : '0', 100, { gamma: 0.25, mark: (i, j) => i === 2 && j === 4 }) + cap('<b>What it shows.</b> Almost all the probability sits in the outlined cell where both keep their rating. Correlation shifts probability onto the diagonal, where the two move the same way; raise it and “both default” grows many times over.') + chk('The sheet’s joint formula adds ρ × √(Var(A) + Var(BB)) to the product of the two probabilities: it sums the two variances inside the root and does not use the thresholds it computes. Its portfolio table then keeps only the eight cells where both reach the same rating. The demo uses all 64 cells from the bivariate normal.') },
+      { t: 'Value both bonds in every rating', html: F(`A-rated bond: ${pct(v.cA, 1)} coupon. BB-rated bond: ${pct(v.cB, 1)} coupon. Both five years, valued on the forward curves of the one-bond view.`) + tbl(['Rating in one year', ...R], [['Value of A bond', ...t.V1.map(z => fx(z, 2))], ['Value of BB bond', ...t.V2.map(z => fx(z, 2))]]) + chk('The sheet’s text says the A bond pays 4%; its cells use 5%, as here. Several of its BB values discount the A bond’s coupon in year 1, and V(A) for the A bond uses the AAA year-4 rate; the demo prices each bond with its own coupon on each rating’s curve. The default values, 65 and 35, are the sheet’s assumptions.') },
+      { t: 'The portfolio distribution and its CreditVaR', html: F(`Portfolio mean = Σ p × (V(A) + V(BB)) over all 64 joint states = <b>${fx(t.mean, 2)}</b> &nbsp;&nbsp; σ = <b>${fx(t.sd, 2)}</b>`) + F(`1% value = ${fx(t.q1, 2)} → 1% CreditVaR = <b>${fx(t.var1, 2)}</b> (${pct(t.var1 / t.mean, 1)} of the mean) &nbsp;&nbsp; 5% CreditVaR = ${fx(t.var5, 2)}`) + chart('m8', 280) + cap(`<b>What it shows.</b> The chance that the portfolio ends up worth a given value or less. It is nearly flat until the BB bond defaults (about 1.06%), which drops the portfolio to about ${fx(t.V1[2] + t.V2[7], 0)}. That single event sets the 1% CreditVaR, so correlation barely moves it here; correlation changes the chance of joint losses such as both defaulting (step 1). Raise the BB bond’s value in default and the 1% CreditVaR shrinks.`) + chk('The sheet’s two-bond CreditVaR, VaR(A) + VaR(BB) + 2 × correlation × σ(portfolio), gives −22.96 (10.4%). The percentile of the full distribution is shown instead.'),
+        charts: { m8: { x: [Math.floor(sorted[0].v / 10) * 10 - 5, Math.ceil(sorted[sorted.length - 1].v / 5) * 5 + 2], y: [0, ymax], xl: 'Portfolio value in one year', yl: 'Chance of this value or less (%)', yf: v => fx(v, 1), layers: [{ type: 'line', pts: stepPts, c: COL.navy, w: 2.5 }, { type: 'h', y: 1, c: COL.pink, dash: '5 4', lab: '1%', anchor: 'start' }, { type: 'h', y: 5, c: COL.blue, dash: '5 4', lab: '5%', anchor: 'start' }, { type: 'v', x: t.q1, c: COL.pink, lab: '1% value ' + fx(t.q1, 1) }, { type: 'v', x: t.mean, c: COL.grey, dash: '3 3', lab: 'mean', anchor: 'end' }] } } }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 9 — KMV Portfolio Manager
+   ====================================================================== */
+D.push({
+  part: 'Part II', toc: 'KMV Portfolio Manager: simulated defaults', title: 'KMV Portfolio Manager: a common factor makes defaults cluster',
+  src: 'Stress_Testing_Credit_Models_Pfl.xls › sheet “KMV Correl”',
+  idea: P('Moody’s KMV Portfolio Manager takes each firm’s <b>expected default frequency (EDF)</b> as input, and links firms through common economic factors (countries and sectors). The share of a firm’s asset swings that comes from the common factor, <b>R²</b>, is what makes defaults happen together.') + P('The sheet simulates asset values, compares each with the default point implied by its EDF, and counts defaults. Repeating that many times shows how often several firms fail in the same year.'),
+  levers: [
+    { id: 'edf', label: 'EDF of each firm', min: 0.0005, max: 0.05, step: 0.0005, val: 0.0033, fmt: v => pct(v, 2), effect: 'Raises the default point; every firm defaults more often.' },
+    { id: 'R2', label: 'R², share from the common factor', min: 0, max: 0.95, step: 0.01, val: 0.56, fmt: v => fx(v, 2), effect: 'At 0 firms fail independently. Higher R² leaves the average number of defaults unchanged but makes bad years much worse.' },
+    { id: 'A0', type: 'num', label: 'Initial asset value, A(0)', val: 100, step: 5 },
+    { id: 'g', label: 'Asset growth rate, μ', min: -0.2, max: 0.6, step: 0.01, val: 0.3, fmt: v => pct(v, 0), effect: 'Shifts asset values and the default point together, so it does not change how often firms default.' },
+    { id: 'sg', label: 'Firm asset volatility, σ', min: 0.05, max: 0.6, step: 0.01, val: 0.2, fmt: v => pct(v, 0), effect: 'Spreads asset values; the default point moves with it, so default frequency stays at the EDF.' },
+    { id: 'nf', label: 'Number of firms', min: 2, max: 50, step: 1, val: 10, fmt: v => num(v) },
+    { id: 'yrs', label: 'Simulated years (step 6)', min: 1000, max: 50000, step: 1000, val: 20000, fmt: v => num(v), effect: 'More years give a steadier picture of the rare bad years.' },
+    { type: 'btns', label: 'Random draws', items: [['reseed', 'New draw for steps 2–5']] }
+  ],
+  state: () => ({ seed: 21 }),
+  actions: { reseed: V => { V.seed = (V.seed || 21) + 1; } },
+  compute: v => {
+    const H = 1, DPT = C.kmvDPT(v.A0, v.g, v.sg, H, v.edf); const z = C.normals(v.nf + 1, v.seed);
+    const firms = C.kmvYear(z[0], Array.from(z.slice(1)), v.R2, v.A0, v.g, v.sg, H, DPT);
+    const many = C.kmvMany(v.yrs | 0, v.nf, v.R2, v.A0, v.g, v.sg, H, DPT, 999); const ind = C.binomPMF(v.nf, v.edf);
+    const mean = many.reduce((s, p, i) => s + p * i, 0), q99 = C.pmfQuantile(many, 0.99), p2 = 1 - many[0] - many[1];
+    return { DPT, lam: z[0], firms, many, ind, mean, q99, p2, q99i: C.pmfQuantile(ind, 0.99), p2i: 1 - ind[0] - ind[1] };
+  },
+  figs: x => [['Default point', fx(x.DPT, 2)], ['Defaults in this draw', String(x.firms.filter(f => f.def).length)], ['Average defaults per year', fx(x.mean, 3)], ['99th percentile (defaults)', String(x.q99), true], ['Chance of 2 or more', pct(x.p2, 2)]],
+  steps: (x, v) => {
+    const nd = x.firms.filter(f => f.def).length; const amax = Math.max(...x.firms.map(f => f.A), x.DPT) * 1.12, amin = Math.min(0, ...x.firms.map(f => f.A));
+    const tail = pm => pm.map((_, k) => pm.slice(k).reduce((s, q) => s + q, 0)); const tS = tail(x.many), tI = tail(x.ind); const kk = Math.max(3, Math.min(v.nf, 10));
+    const lg = (k, p) => p * 100 >= 1e-4 ? [[k, Math.log10(p * 100)]] : []; const tailS = [], tailI = []; for (let k = 1; k <= kk; k++) { tailS.push(...lg(k, tS[k])); tailI.push(...lg(k, tI[k])); }
+    return [
+      { t: 'How Portfolio Manager links firms', html: F('A(j) = ρ(j) × F(j) + ε(j) &nbsp;&nbsp; F(j) = Σ β(j,i) × country(i) + Σ γ(j,k) × sector(k), &nbsp; with Σβ = Σγ = 1') + `<ul class="q"><li><b>Step 1.</b> Estimate the first equation to get ρ(j), each firm’s exposure to its composite factor.</li><li><b>Step 2.</b> Estimate the country and sector equations that make up F.</li><li><b>Step 3.</b> “The R² is estimated: this is the correlation between asset values.”</li></ul>` + P('“We then use the information in the same fashion as CreditMetrics”: simulate asset values, compare them with a default point, and count.') },
+      { t: 'Simulate the shocks for one year', html: P(`One common shock λ for the year (here ${fx(x.lam, 3)}), and one shock v of its own for each firm, both standard normal. The combined shock gives the common factor a share R² = ${fx(v.R2, 2)}.`) + F(`Combined shock = √R² × λ + √(1 − R²) × v = ${fx(Math.sqrt(v.R2), 3)} × ${fx(x.lam, 3)} + ${fx(Math.sqrt(1 - v.R2), 3)} × v`) + tbl(['Firm', 'Own shock v', 'Combined shock'], x.firms.map((f, i) => [i + 1, fx(f.v, 3), fx(f.x, 3)])) + chk('The sheet draws uniform numbers between 0 and 1,000 and gives each firm its own λ, so nothing is common across firms; it combines them as b(j) × σ(j) × λ + σ × √(1 − R²) × v with b(j) = 0.2 and σ(j) = 0.1. With one composite factor those two inputs enter only through R², so the demo uses R² directly.') },
+      { t: 'Turn shocks into asset values', html: F(`A = A(0) × exp((μ − σ²/2) × H + σ × √H × combined shock) = ${num(v.A0)} × exp((${fx(v.g, 2)} − ${fx(v.sg * v.sg / 2, 3)}) + ${fx(v.sg, 2)} × shock)`) + tbl(['Firm', 'Combined shock', 'Asset value'], x.firms.map((f, i) => [i + 1, fx(f.x, 3), fx(f.A, 2)])) + chk('The sheet computes the logarithm of asset value (for example 38.63) and compares it with the default point, which is in levels; the demo compares levels.') },
+      { t: 'Default point from the EDF', html: F(`DPT = A(0) × exp((μ − σ²/2) × H + σ × √H × N⁻¹(EDF)) = ${num(v.A0)} × exp(${fx(v.g - v.sg * v.sg / 2, 3)} + ${fx(v.sg, 2)} × ${fx(C.PhiInv(v.edf), 3)}) = <b>${fx(x.DPT, 3)}</b>`) + cap('<b>What it shows.</b> The asset level a firm falls below with probability equal to its EDF. This is why growth and volatility do not change how often a firm defaults: they move the asset values and the default point together.') },
+      { t: 'Count the defaults', html: F(`Default = 1 if asset value < ${fx(x.DPT, 2)} → <b>${nd}</b> of ${v.nf} firms default in this draw`) + chart('k5', 270) + cap('<b>What it shows.</b> Each firm’s simulated asset value against the default point. In a year with a bad common shock, many firms sit low together; press “New draw” a few times to see the common factor pull them up or down as a group.'),
+        charts: { k5: { x: [0.4, v.nf + 0.6], y: [amin, amax], xt: x.firms.map((f, i) => ({ v: i + 1, t: v.nf > 20 && (i % 2) ? '' : String(i + 1) })), xl: 'Firm', yl: 'Asset value in one year', layers: [{ type: 'bars', bars: x.firms.map((f, i) => ({ x: i + 1, w: 0.6, y: f.A, c: f.def ? COL.pink : COL.blue })) }, { type: 'h', y: x.DPT, c: COL.navy, dash: '6 4', lab: 'default point ' + fx(x.DPT, 1), anchor: 'start' }] } } },
+      { t: 'Repeat for many years', html: P(`“Technically speaking, Moody’s KMV uses a simulation technique”: the same draw, repeated ${num(v.yrs)} times. Each year has its own common shock.`) + F(`Average defaults per year = <b>${fx(x.mean, 3)}</b> &nbsp; (EDF × firms = ${fx(v.edf * v.nf, 3)})`) + F(`99th percentile = <b>${x.q99}</b> ${x.q99 === 1 ? 'default' : 'defaults'} (independent firms: ${x.q99i}) &nbsp;&nbsp; Chance of 2 or more = <b>${pct(x.p2, 2)}</b> (independent: ${pct(x.p2i, 3)})`) + chart('k6', 270) + cap('<b>What it shows.</b> The chance of k or more defaults in a year, with the common factor (pink, simulated) and if firms were independent (blue, exact). Each gridline is ten times the one below. The average is the same; the common factor makes years with several defaults far more likely. Set R² to 0 and the two lines meet.'),
+        charts: { k6: { x: [0.7, kk + 0.3], y: [-4, 2], xt: Array.from({ length: kk }, (_, i) => ({ v: i + 1, t: String(i + 1) })), yt: [[-4, '0.0001%'], [-3, '0.001%'], [-2, '0.01%'], [-1, '0.1%'], [0, '1%'], [1, '10%'], [2, '100%']].map(([v2, t2]) => ({ v: v2, t: t2 })), xl: 'k: number of defaults in a year', yl: 'Chance of k or more', nozero: true, layers: [{ type: 'line', pts: tailI, c: COL.blue, dots: true }, { type: 'line', pts: tailS, c: COL.pink, dots: true }], legend: [['With the common factor (simulated)', COL.pink], ['Independent firms (exact)', COL.blue]] } } }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 10 — CreditRisk+
+   ====================================================================== */
+D.push({
+  part: 'Part II', toc: 'CreditRisk+ for retail pools', title: 'CreditRisk+: how many defaults to prepare for in a retail pool',
+  src: 'Stress_Testing_Credit_Models_Pfl.xls › sheet “CR+”',
+  idea: P('For a retail pool, the bank assesses the default rate of the pool rather than each loan. CreditRisk+ (from Credit Suisse First Boston) treats the number of defaults next year as <b>Poisson</b>, with the pool’s average default rate as its mean.') + P('Capital is then read off the 99% point: the number of defaults exceeded only 1% of the time, times the cost of each default, less the losses already expected.'),
+  levers: [
+    { id: 'mu', label: 'Expected default rate, μ (defaults per 100)', min: 0.5, max: 15, step: 0.1, val: 3, fmt: v => fx(v, 1), effect: 'Shifts the whole distribution right and widens it, so the 99% point, CreditVaR and capital all rise.' },
+    { id: 'cl', label: 'Confidence level', min: 0.9, max: 0.999, step: 0.001, val: 0.99, fmt: v => pct(v, 1), effect: 'A stricter level reads further into the tail and raises capital.' },
+    { id: 'uc', type: 'num', label: 'Cost per default ($)', val: 1000, step: 100, effect: 'Scales CreditVaR, expected loss and capital in proportion.' },
+    { type: 'h', label: 'Correlation considerations' },
+    { id: 'pA', label: 'Average PD of obligor A', min: 0.0001, max: 0.05, step: 0.0001, val: 0.0033, fmt: v => pct(v, 2) },
+    { id: 'pB', label: 'Average PD of obligor B', min: 0.0001, max: 0.05, step: 0.0001, val: 0.000274, fmt: v => pct(v, 3) },
+    { id: 'wA', label: 'Weight of A in the sector', min: 0, max: 0.5, step: 0.01, val: 0.3, fmt: v => pct(v, 0) },
+    { id: 'wB', label: 'Weight of B in the sector', min: 0, max: 0.5, step: 0.01, val: 0.35, fmt: v => pct(v, 0) },
+    { id: 'vol', label: 'Volatility of the sector default rate', min: 0, max: 0.3, step: 0.005, val: 0.15, fmt: v => pct(v, 1), effect: 'CreditRisk+ links two obligors only through a shared sector; more sector volatility relative to the sector’s average PD means more correlation.' }
+  ],
+  compute: v => { const km = Math.max(20, Math.ceil(v.mu * 4 + 12)); const p = C.poisson(v.mu, km); const q = C.pmfQuantile(p.pdf, v.cl); return { p, km, q, cvar: q * v.uc, el: v.mu * v.uc, ec: q * v.uc - v.mu * v.uc, corr: C.crCorr(v.pA, v.pB, v.wA, v.wB, v.vol) }; },
+  figs: (x, v) => [[`${pct(v.cl, 1)} point (defaults)`, String(x.q)], ['CreditVaR', '$' + num(x.cvar)], ['Expected loss', '$' + num(x.el)], ['Economic capital', '$' + num(x.ec), true], ['Default correlation (A, B)', fx(x.corr.rho, 4)]],
+  steps: (x, v) => {
+    const p = x.p, show = Math.min(x.km, Math.max(20, x.q + 4));
+    return [
+      { t: 'Estimate the expected default rate', html: F(`μ = sum of the PDs of all exposures in the pool = <b>${fx(v.mu, 1)}</b> defaults per 100 loans`) + P('“μ is the number we report as our PD to the supervisor, unless we anticipate that the number of defaults next year will be closer to the prospective rate n, in which case we use n.”') },
+      { t: 'Use the Poisson distribution', html: F(`Probability of n defaults = μⁿ × e^(−μ) ÷ n! &nbsp;&nbsp; (Excel: POISSON(n, μ, FALSE); the cumulative version uses TRUE)`) + chart('r2', 290) + cap('<b>What it shows.</b> The sheet’s chart, “Distributions for different mean default rates”: the probability of each number of defaults (PDF) and of that many or fewer (CDF). Raise μ and both curves move right.') + tbl(['n', ...Array.from({ length: Math.min(show, 15) + 1 }, (_, k) => k)], [['PDF', ...p.pdf.slice(0, Math.min(show, 15) + 1).map(z => pct(z, 2))], ['CDF', ...p.cdf.slice(0, Math.min(show, 15) + 1).map(z => pct(z, 2))]], { hlc: (i, j) => j - 1 === x.q }),
+        charts: { r2: { x: [0, show], y: [0, 100], xt: Array.from({ length: show + 1 }, (_, k) => ({ v: k, t: show > 25 && k % 2 ? '' : String(k) })), xl: 'Number of prospective defaults', yl: 'Probability (%)', layers: [{ type: 'line', pts: p.pdf.slice(0, show + 1).map((z, k) => [k, z * 100]), c: COL.navy, dots: true }, { type: 'line', pts: p.cdf.slice(0, show + 1).map((z, k) => [k, z * 100]), c: COL.pink, dots: true }, { type: 'h', y: v.cl * 100, c: COL.grey, dash: '5 4', lab: pct(v.cl, 1), anchor: 'start' }], legend: [['PDF', COL.navy], ['CDF', COL.pink]] } } },
+      { t: 'Take the 99% point and turn it into capital', html: F(`${pct(v.cl, 1)} point = smallest n with CDF ≥ ${pct(v.cl, 1)} = <b>${x.q}</b> (CDF at ${x.q - 1} is ${pct(p.cdf[x.q - 1] ?? 0, 2)}; at ${x.q} it is ${pct(p.cdf[x.q], 2)})`) + F(`CreditVaR = $${num(v.uc)} × ${x.q} = <b>$${num(x.cvar)}</b> &nbsp;&nbsp; Expected loss = $${num(v.uc)} × ${fx(v.mu, 1)} = $${num(x.el)} &nbsp;&nbsp; Economic capital = <b>$${num(x.ec)}</b>`) + chart('r3', 240) + cap('<b>What it shows.</b> The tail beyond the expected number of defaults. Capital covers the gap between the expected losses (priced and provisioned) and the 99% point.') + chk('The sheet’s text says the 99% point for μ = 3 is 7 defaults, giving $7,000 and capital of $4,000. The CDF at 7 is 98.81%, below 99%; the 99% point is 8, so CreditVaR is $8,000 and capital $5,000.'),
+        charts: { r3: { x: [-0.6, show + 0.6], y: [0, Math.max(...p.pdf) * 100 * 1.25], xt: Array.from({ length: show + 1 }, (_, k) => ({ v: k, t: show > 25 && k % 2 ? '' : String(k) })), xl: 'Number of defaults', yl: 'Probability (%)', yf: v => fx(v, 0), layers: [{ type: 'bars', bars: p.pdf.slice(0, show + 1).map((z, k) => ({ x: k, w: 0.7, y: z * 100, c: k > x.q ? COL.berry : k > v.mu ? COL.pink : COL.blue })) }, { type: 'v', x: v.mu, c: COL.navy, dash: '5 4', lab: 'expected ' + fx(v.mu, 1) }, { type: 'v', x: x.q + 0.5, c: COL.berry, lab: pct(v.cl, 1) + ' point: ' + x.q, dy: 16 }] } } },
+      { t: 'Correlation considerations', html: P('“CreditRisk+ assumes that two obligors with no sector in common have zero correlation. Hence, even for retail portfolios, auto loans and mortgages would be assumed to have zero correlation.” For obligors in the same sector it uses an approximation:') + F('Default correlation(A, B) ≈ √(p(A) × p(B)) × w(A) × w(B) × (sector volatility ÷ sector average PD)²') + tbl(['Firm in the sector', 'PD', 'Weight', 'PD × weight'], C.crSector.firms.map(([pp, w], i) => ['Firm ' + (i + 1), pct(pp, 2), pct(w, 0), fx(pp * w, 6)]).concat([['Obligor A', pct(v.pA, 2), pct(v.wA, 0), fx(v.pA * v.wA, 6)], ['Obligor B', pct(v.pB, 3), pct(v.wB, 0), fx(v.pB * v.wB, 6)], ['Sector average PD, p(k)', '', pct(x.corr.wSum, 0), pct(x.corr.pk, 3)]]), { tot: 7 }) + F(`Default correlation = √(${pct(v.pA, 2)} × ${pct(v.pB, 3)}) × ${pct(v.wA, 0)} × ${pct(v.wB, 0)} × (${pct(v.vol, 1)} ÷ ${pct(x.corr.pk, 3)})² = <b>${fx(x.corr.rho, 4)}</b>`) + chk(`The sheet’s sector-PD cell adds two of the PD-and-weight pairs instead of multiplying them (…+F112+D112+F113+D113…), giving a sector PD of ${pct(x.corr.pkSheet, 1)} and a correlation of ${fx(x.corr.rhoSheet, 6)}.`) }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 11 — Stress testing VaR models
+   ====================================================================== */
+function histSpec(res, prices, c, conf, title, xr) {
+  const rows = res.rows; const ymax = Math.max(...rows.map(r => r.freq), 1) * 1.3;
+  return { title, x: xr, y: [0, ymax], h: 210, xl: 'Simulated price', yl: 'Draws', yf: v => num(v), layers: [{ type: 'bars', bars: rows.map((r, k) => ({ x: r.bin - (k ? (r.bin - rows[k - 1].bin) / 2 : 1), w: (k ? (r.bin - rows[k - 1].bin) : 2) * 0.9, y: r.freq, c: res.var !== null && r.bin <= res.var + 2 ? (r.bin <= res.var ? COL.berry : c) : c, op: 0.9 })) }, { type: 'v', x: res.var, c: COL.berry, lab: `VaR(${pct(conf, 0)}) = ${fx(res.var, 1)}`, anchor: 'end' }] };
+}
+function interpLine(res, conf) { const k = res.rows.findIndex((r, i) => i > 0 && r.rev <= conf + 1e-12 && res.rows[i - 1].rev > conf); if (k < 1) return ''; const a = res.rows[k - 1], b = res.rows[k]; return F(`VaR = ${fx(a.bin, 1)} + (${fx(b.bin, 1)} − ${fx(a.bin, 1)}) × (${pct(a.rev, 2)} − ${pct(conf, 0)}) ÷ (${pct(a.rev, 2)} − ${pct(b.rev, 2)}) = <b>${fx(res.var, 2)}</b> &nbsp; (share of draws above each price, interpolated)`); }
+D.push({
+  part: 'Part II', toc: 'Stress testing VaR models', title: 'Stress testing: mix in a harsher distribution and see how far VaR moves',
+  src: 'Stress_Testing_Credit_Models_Pfl.xls › sheet “Stress Testing”',
+  idea: P('A value at risk (VaR) model reads a percentile off a forecast distribution. Stress testing asks what happens if some shocks come from a harsher distribution. The Bank for International Settlements (BIS, 2005) defines it as evaluating the impact of a specific event (scenario analysis) or of movements in a set of financial variables (sensitivity tests).') + P('Following Berkowitz (1999), the sheet mixes stressed and normal shocks into one distribution and holds extra capital for the gap between the normal and the combined VaR.'),
+  levers: [
+    { id: 'mode', type: 'seg', label: 'Draws', opts: [['sheet', 'Sheet’s 24 draws'], ['rand', 'New random draws']], val: 'sheet', effect: 'The sheet’s own draws reproduce its VaRs exactly. Random draws let you change the mix and the sample size.' },
+    { id: 'mu', label: 'Mean return per year', min: 0, max: 0.6, step: 0.01, val: 0.3, fmt: v => pct(v, 0), effect: 'Shifts every simulated price up a little.' },
+    { id: 'sg', label: 'Volatility per year, σ', min: 0.05, max: 0.8, step: 0.01, val: 0.3, fmt: v => pct(v, 0), effect: 'Widens every distribution and pushes every VaR down.' },
+    { id: 'cf', label: 'VaR confidence level', min: 0.9, max: 0.99, step: 0.01, val: 0.95, fmt: v => pct(v, 0), effect: 'Reads further into the left tail.' },
+    { id: 'al', label: 'α, share of draws from the stressed distribution', min: 0, max: 1, step: 0.05, val: 0.2, fmt: v => pct(v, 0), show: V => V.mode === 'rand', effect: 'At 0 the combined VaR equals the unstressed one; at 1 it equals the stressed one.' },
+    { id: 'ss', label: 'Stressed standard deviation', min: 1, max: 3, step: 0.1, val: 1.6, fmt: v => fx(v, 1), show: V => V.mode === 'rand', effect: 'The sheet’s stressed shocks are Normal(0, 1.6): a fatter tail on both sides.' },
+    { id: 'nd', label: 'Draws in each set', min: 24, max: 5000, step: 1, val: 24, fmt: v => num(v), show: V => V.mode === 'rand', effect: 'Twenty-four draws give a jumpy answer; thousands settle it.' },
+    { type: 'btns', label: '', items: [['reseed', 'New random draws']], show: V => V.mode === 'rand' }
+  ],
+  state: () => ({ seed: 31 }),
+  actions: { reseed: V => { V.seed = (V.seed || 31) + 1; } },
+  compute: v => {
+    const st = C.st, dt = 1 / st.N; let un, sx, cb, k;
+    if (v.mode === 'sheet') { un = st.un; sx = st.sx; cb = st.cb; k = st.cbStressed; }
+    else { const n = v.nd | 0, z = C.normals(3 * n, v.seed); un = Array.from(z.slice(0, n)); sx = Array.from(z.slice(n, 2 * n)).map(q => q * v.ss); k = Math.round(n * v.al); cb = Array.from(z.slice(2 * n, 3 * n)).map((q, i) => i < k ? q * v.ss : q); }
+    const price = f => C.stPrice(st.S, v.mu, v.sg, dt, f);
+    const pu = un.map(price), ps = sx.map(price), pc = cb.map(price);
+    const r = a => C.stVaR(a, C.binsFor(a, 2), v.cf);
+    const ru = r(pu), rs = r(ps), rc = r(pc); const a = v.mode === 'sheet' ? 0.2 : v.al;
+    return { pu, ps, pc, ru, rs, rc, k, n: un.length, a, mix: a * rs.var + (1 - a) * ru.var, cap: ru.var - rc.var, ex: C.stPrice(st.S, v.mu, v.sg, dt, st.phiEx) };
+  },
+  figs: x => [['Unstressed VaR', fx(x.ru.var, 2)], ['Stressed VaR', fx(x.rs.var, 2)], ['Combined VaR', fx(x.rc.var, 2), true], ['Extra capital (unstressed − combined)', fx(x.cap, 2)]],
+  steps: (x, v) => {
+    const all = x.pu.concat(x.ps, x.pc); const xr = [Math.floor(Math.min(...all) / 2) * 2 - 2, Math.ceil(Math.max(...all) / 2) * 2 + 2];
+    return [
+      { t: 'Choose the VaR model', html: P('“Here we use our Monte Carlo model for equities since … that can be used as the basis for all of our Market VaR models.”') + F('ΔS = [mean return × Δt + σ × √Δt × φ] × S, &nbsp; with Δt = T ÷ N = 1 ÷ 24 and φ a standard normal draw') + F(`Example: φ = 0.52 → ΔS = [${fx(v.mu, 2)} × ${fx(1 / 24, 4)} + ${fx(v.sg, 2)} × ${fx(Math.sqrt(1 / 24), 4)} × 0.52] × 100 = ${fx(x.ex - 100, 2)} → final price <b>${fx(x.ex, 2)}</b>`) },
+      { t: 'Unstressed draws and their VaR', html: P(`${x.n} draws of φ from Normal(0, 1) give ${x.n} simulated prices. Group them into bins of 2, count, and find the price with ${pct(v.cf, 0)} of draws above it.`) + chart('t2', 210) + interpLine(x.ru, v.cf) + cap('<b>What it shows.</b> The unstressed distribution of prices. Its VaR is the price level below which only 5% of outcomes fall (at 95%).'), charts: { t2: histSpec(x.ru, x.pu, COL.blue, v.cf, 'Unstressed: Normal(0, 1) shocks', xr) } },
+      { t: 'Stressed draws and their VaR', html: P('“The idea of stress testing is that there may be some values of the risk factor φ drawn from a different (usually more skewed) distribution that are exceptional.” The sheet draws them from Normal(0, 1.6).') + chart('t3', 210) + interpLine(x.rs, v.cf) + cap('<b>What it shows.</b> The same model with fatter-tailed shocks. “Clearly this is worse than the VaR drawn from above.”'), charts: { t3: histSpec(x.rs, x.ps, COL.pink, v.cf, `Stressed: Normal(0, ${v.mode === 'sheet' ? '1.6' : fx(v.ss, 1)}) shocks`, xr) } },
+      { t: 'Combine the two (Berkowitz, 1999)', html: F(`With probability α = ${pct(x.a, 0)} a shock is stressed: ${x.n} × ${fx(x.a, 2)} ≈ <b>${x.k}</b> stressed draws and ${x.n - x.k} unstressed`) + chart('t4', 210) + interpLine(x.rc, v.cf) + cap(`<b>What it shows.</b> The combined distribution. Its VaR (${fx(x.rc.var, 2)}) falls between the two, but it is not the weighted average of the two VaRs (${fx(x.mix, 2)}): mixing distributions is not the same as averaging percentiles.`) + chk('The sheet’s text says “with probability α draw from the unstressed distribution; with probability (1 − α) from the stressed” and later “NOT equal to .2 × Unstressed + .8 × Stressed”, the reverse of its own example (α = 0.2 stressed, 5 of 24 draws). It also says “a shock that occurs 2% of the time” where α is 20%. The calculations use α as the stressed share, as here.'), charts: { t4: histSpec(x.rc, x.pc, COL.navy, v.cf, 'Combined: stressed and unstressed mixed', xr) } },
+      { t: 'Hold capital for the gap', html: F(`Additional capital = unstressed VaR − combined VaR = ${fx(x.ru.var, 2)} − ${fx(x.rc.var, 2)} = <b>${fx(x.cap, 2)}</b>`) + chart('t5', 150) + P('The sheet’s caveats: this gives a coherent VaR, but “it does not admit a readily comprehensible notion of scenario testing” (useful for regime changes, less for one-off shocks), and “this is strongly affected by the stress distribution that you choose.”'),
+        charts: { t5: { x: xr, y: [-0.6, 0.6], yt: [], m: { l: 16, b: 34 }, layers: [{ type: 'raw', f: (W, H, sx, sy) => { const y = sy(0); const items = [[x.rs.var, COL.pink, 'stressed'], [x.rc.var, COL.navy, 'combined'], [x.ru.var, COL.blue, 'unstressed']]; return `<line x1="${sx(xr[0])}" x2="${sx(xr[1])}" y1="${y}" y2="${y}" stroke="#9aa0bd"/><rect x="${sx(x.rc.var)}" y="${y - 10}" width="${Math.max(1, sx(x.ru.var) - sx(x.rc.var))}" height="20" fill="${COL.pink}" opacity=".25"/>` + items.map(([val, c, t], i) => `<circle cx="${sx(val)}" cy="${y}" r="8" fill="${c}"/><text x="${sx(val)}" y="${y + (i % 2 ? 28 : -16)}" text-anchor="middle" style="fill:${c};font-weight:700">${t} ${fx(val, 1)}</text>`).join(''); } }] } } }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 12 — RaROC, RaRORAC and pricing
+   ====================================================================== */
+D.push({
+  part: 'Part III', toc: 'RaROC, RaRORAC and pricing', title: 'RaROC, RaRORAC and the price of a loan',
+  src: 'RAPM_Examples.xls › sheet “RAPM Ex”',
+  idea: P('Two ways to adjust return for risk. <b>RaROC</b> (risk-adjusted return on capital) divides the net return, all-in spread (AIS) minus expected loss (EL), by the economic capital (EC) the asset needs on its own. <b>RaRORAC</b> (risk-adjusted return on risk-adjusted capital) also charges each asset for how it moves with the rest of the portfolio.') + P('Correlation changes RaRORAC but never RaROC. That is why pricing with RaROC alone can ignore the cost of concentration and the benefit of diversification.'),
+  levers: [
+    { type: 'h', label: 'Asset 1' },
+    { id: 'a1', label: 'All-in spread (AIS)', min: 0, max: 0.2, step: 0.005, val: 0.04, fmt: v => pct(v, 1) },
+    { id: 'e1', label: 'Expected loss (EL)', min: 0, max: 0.1, step: 0.005, val: 0.01, fmt: v => pct(v, 1) },
+    { id: 'u1', label: 'Total risk (UL) = economic capital', min: 0.01, max: 0.4, step: 0.005, val: 0.06, fmt: v => pct(v, 1) },
+    { id: 'c1', label: 'Correlation with the portfolio', min: -1, max: 1, step: 0.05, val: 0.1, fmt: v => fx(v, 2), effect: 'Moves RaRORAC only. Higher correlation means a bigger charge for adding to portfolio risk.' },
+    { type: 'h', label: 'Asset 2' },
+    { id: 'a2', label: 'All-in spread (AIS)', min: 0, max: 0.2, step: 0.005, val: 0.1, fmt: v => pct(v, 1), effect: 'Set it to 11.5%, the price found in step 3, and both assets reach the same RaROC.' },
+    { id: 'e2', label: 'Expected loss (EL)', min: 0, max: 0.1, step: 0.005, val: 0.04, fmt: v => pct(v, 1) },
+    { id: 'u2', label: 'Total risk (UL) = economic capital', min: 0.01, max: 0.4, step: 0.005, val: 0.15, fmt: v => pct(v, 1) },
+    { id: 'c2', label: 'Correlation with the portfolio', min: -1, max: 1, step: 0.05, val: 0.3, fmt: v => fx(v, 2) },
+    { type: 'h', label: 'Both assets' },
+    { id: 'sr', label: 'Benchmark Sharpe ratio of the portfolio', min: 0, max: 3, step: 0.05, val: 1, fmt: v => fx(v, 2), effect: 'The price of a unit of portfolio risk. Higher Sharpe, bigger charge, lower RaRORAC.' },
+    { id: 'up', label: 'Portfolio risk, UL(p)', min: 0.05, max: 0.5, step: 0.01, val: 0.2, fmt: v => pct(v, 0), effect: 'Cancels out of the sheet’s formula: it appears above and below the line.' },
+    { type: 'h', label: 'Step 4: pricing by beta' },
+    { id: 'bt', label: 'Portfolio beta of the new loan', min: -1.5, max: 1.5, step: 0.1, val: 0, fmt: v => fx(v, 1), effect: 'A loan that moves with the portfolio (high beta) must earn a higher hurdle rate, so its minimum price rises.' },
+    { id: 'pr', label: 'Portfolio return', min: 0, max: 0.6, step: 0.01, val: 0.38, fmt: v => pct(v, 0) },
+    { id: 'tr', label: 'Target return', min: 0, max: 0.6, step: 0.01, val: 0.3, fmt: v => pct(v, 0) },
+    { type: 'h', label: 'Step 5: internal (transfer) pricing' },
+    { type: 'nums', label: 'Portfolio ($m, %)', ids: ['ps', 'phr', 'pais', 'ploss', 'pec'], labels: ['Size', 'Hurdle', 'AIS', 'Loss', 'EC'], vals: [100, 0.3, 0.18, 0.11, 0.2], step: 0.01 },
+    { type: 'nums', label: 'New loan ($m, %)', ids: ['ns', 'nais', 'nel', 'nec'], labels: ['Size', 'AIS', 'EL', 'EC'], vals: [10, 0.18, 0.03, 0.2], step: 0.01 }
+  ],
+  compute: v => {
+    const A = { AIS: v.a1, EL: v.e1, UL: v.u1, rho: v.c1, SR: v.sr, ULp: v.up }, B = { AIS: v.a2, EL: v.e2, UL: v.u2, rho: v.c2, SR: v.sr, ULp: v.up };
+    const r1 = C.rapm(A), r2 = C.rapm(B); const HR = r1.RaROC; const ais2 = C.minAIS(v.e2, v.u2, HR);
+    const ext = C.betas.map(b => ({ b, ...C.extPrice(b, v.pr, v.tr, 0.03, 0.03) })); const cur = C.extPrice(v.bt, v.pr, v.tr, 0.03, 0.03);
+    const pRaroc = (v.pais - v.ploss) / v.pec, nRaroc = (v.nais - v.nel) / v.nec;
+    const sheet426 = v.ps * pRaroc + v.ns * nRaroc; const combined = (v.ps * (v.pais - v.ploss) + v.ns * (v.nais - v.nel)) / (v.ps * v.pec + v.ns * v.nec);
+    return { r1, r2, HR, ais2, ext, cur, pRaroc, nRaroc, sheet426, combined };
+  },
+  figs: x => [['Asset 1 RaROC', pct(x.r1.RaROC, 1)], ['Asset 1 RaRORAC', pct(x.r1.RaRORAC, 1)], ['Asset 2 RaROC', pct(x.r2.RaROC, 1)], ['Asset 2 RaRORAC', pct(x.r2.RaRORAC, 1), true], ['Minimum AIS for asset 2', pct(x.ais2, 2)]],
+  steps: (x, v) => {
+    const r1 = x.r1, r2 = x.r2; const allv = [r1.RaROC, r1.RaRORAC, r2.RaROC, r2.RaRORAC]; const lo = Math.min(0, ...allv) * 1.25, hi = Math.max(0.1, ...allv) * 1.25;
+    return [
+      { t: 'Inputs for two assets', html: tbl(['', 'Asset 1', 'Asset 2'], [['All-in spread (AIS)', pct(v.a1, 1), pct(v.a2, 1)], ['Expected loss (EL)', pct(v.e1, 1), pct(v.e2, 1)], ['Total risk (UL) of the transaction', pct(v.u1, 1), pct(v.u2, 1)], ['Economic capital (= total risk)', pct(v.u1, 1), pct(v.u2, 1)], ['Correlation with the current portfolio', fx(v.c1, 2), fx(v.c2, 2)], ['Benchmark Sharpe ratio', fx(v.sr, 2), fx(v.sr, 2)], ['Portfolio risk, UL(p)', pct(v.up, 0), pct(v.up, 0)]]) + P('“Typically EC is set equal to some sort of value-at-risk measure”, which is why the sheet sets economic capital equal to the transaction’s total risk.') },
+      { t: 'Two ways to adjust for risk', html: F('Risk-adjusted return (RaR) = AIS − Sharpe × (correlation × UL × UL(p) ÷ UL(p)) − EL') + F(`Asset 1: RaR = ${pct(v.a1, 1)} − ${fx(v.sr, 2)} × (${fx(v.c1, 2)} × ${pct(v.u1, 1)}) − ${pct(v.e1, 1)} = ${pct(r1.RaR, 2)} → RaRORAC = RaR ÷ EC = <b>${pct(r1.RaRORAC, 1)}</b>; RaROC = (AIS − EL) ÷ EC = <b>${pct(r1.RaROC, 1)}</b>`) + F(`Asset 2: RaR = ${pct(v.a2, 1)} − ${fx(v.sr, 2)} × (${fx(v.c2, 2)} × ${pct(v.u2, 1)}) − ${pct(v.e2, 1)} = ${pct(r2.RaR, 2)} → RaRORAC = <b>${pct(r2.RaRORAC, 1)}</b>; RaROC = <b>${pct(r2.RaROC, 1)}</b>`) + chart('q2', 260) + cap('<b>What it shows.</b> RaROC (navy) ignores the portfolio; RaRORAC (pink) charges for correlation. Raise either correlation: its RaRORAC falls and can turn negative, while RaROC does not move. Set both correlations to 0 and the two measures are equal.') + P('The sheet’s class exercise:') + `<ul class="q"><li>Raise the correlations: “RaRORAC falls for both and becomes negative for Asset 2. RaROC does not change.”</li><li>Set both to 0: “RaRORAC increases for both and the values equal RaROC.”</li><li>Make them negative: RaRORAC rises above RaROC; with −0.2 for Asset 1 and −0.3 for Asset 2, the two RaRORACs are equal.</li><li>“Correlation does not affect individual RaROC but increases (decreases) RaRORAC as it decreases (increases).”</li><li>As total risk falls, both measures rise and the gap between them narrows; as the Sharpe ratio falls, RaRORAC rises.</li></ul>`,
+        charts: { q2: { x: [-0.5, 1.5], y: [lo, hi], xt: [{ v: 0, t: 'Asset 1' }, { v: 1, t: 'Asset 2' }], yf: v => pct(v, 0), layers: [{ type: 'bars', bars: [{ x: -0.15, w: 0.28, y: r1.RaROC, c: COL.navy, lab: pct(r1.RaROC, 1) }, { x: 0.15, w: 0.28, y: r1.RaRORAC, c: COL.pink, lab: pct(r1.RaRORAC, 1) }, { x: 0.85, w: 0.28, y: r2.RaROC, c: COL.navy, lab: pct(r2.RaROC, 1) }, { x: 1.15, w: 0.28, y: r2.RaRORAC, c: COL.pink, lab: pct(r2.RaRORAC, 1) }] }], legend: [['RaROC', COL.navy], ['RaRORAC', COL.pink]] } } },
+      { t: 'External price: what must officer 2 charge?', html: P('“Suppose you have two loan officers (competing): one with Asset 1 and another with Asset 2. The desk manager just wants both officers to obtain the same RaROC.”') + F(`Target hurdle rate (HR) = officer 1’s RaROC = <b>${pct(x.HR, 1)}</b>`) + F(`Minimum AIS for asset 2 = EL + HR × EC = ${pct(v.e2, 1)} + ${pct(x.HR, 1)} × ${pct(v.u2, 1)} = <b>${pct(x.ais2, 2)}</b>`) + cap('<b>What it shows.</b> The external price that equalises RaROC. Move asset 2’s correlation: this price does not change at all. “Using RaROC as a standalone measure could lead traders and loan officers to ignore the costs of concentration risk and the benefits of diversification.”') },
+      { t: 'External pricing by portfolio beta', html: F('Hurdle rate = target return + beta × (portfolio return − target return) &nbsp;&nbsp; Minimum AIS = EL + hurdle rate × EC') + F(`At beta ${fx(v.bt, 1)}: hurdle = ${pct(v.tr, 0)} + ${fx(v.bt, 1)} × (${pct(v.pr, 0)} − ${pct(v.tr, 0)}) = ${pct(x.cur.hr, 1)} → minimum AIS = 3% + ${pct(x.cur.hr, 1)} × 3% = <b>${pct(x.cur.ais, 3)}</b>`) + chart('q4', 240) + tbl(['Beta', ...x.ext.map(e => fx(e.b, 1))], [['Hurdle rate', ...x.ext.map(e => pct(e.hr, 1))], ['Minimum AIS', ...x.ext.map(e => pct(e.ais, 3))]]) + cap('<b>What it shows.</b> The sheet’s “external pricing chart example” (transaction EL and EC both 3%). “The external prices are driven by the beta, other things equal.”'),
+        charts: { q4: { x: [-1.5, 1.5], y: [Math.min(...x.ext.map(e => e.ais), x.cur.ais) * 100 * 0.98, Math.max(...x.ext.map(e => e.ais), x.cur.ais) * 100 * 1.02], xl: 'Portfolio beta of the transaction', yl: 'Minimum AIS (%)', yf: v => fx(v, 2), xf: v => fx(v, 1), layers: [{ type: 'line', pts: x.ext.map(e => [e.b, e.ais * 100]), c: COL.navy, dots: true }, { type: 'dots', pts: [[v.bt, x.cur.ais * 100, COL.pink, 7]], op: 1 }] } } },
+      { t: 'Internal (transfer) pricing', html: P('Internal pricing sets quoted prices, usually without funds changing hands, between the portfolio manager (PM) and the front-line lenders.') + F(`Realised portfolio RaROC = (AIS − realised loss) ÷ EC = (${pct(v.pais, 0)} − ${pct(v.ploss, 0)}) ÷ ${pct(v.pec, 0)} = <b>${pct(x.pRaroc, 1)}</b> against a hurdle of ${pct(v.phr, 0)}: “Will the PM lose her job?” ${x.pRaroc >= v.phr ? 'No.' : 'Yes: the portfolio is below its hurdle.'}`) + F(`New loan: RaROC = (${pct(v.nais, 0)} − ${pct(v.nel, 0)}) ÷ ${pct(v.nec, 0)} = <b>${pct(x.nRaroc, 1)}</b> → accept? <b>${x.nRaroc >= v.phr ? 'Yes' : 'No'}</b>, it ${x.nRaroc >= v.phr ? 'beats' : 'misses'} the ${pct(v.phr, 0)} hurdle`) + F(`Portfolio with the loan, as a rate: (${num(v.ps)} × ${pct(v.pais - v.ploss, 0)} + ${num(v.ns)} × ${pct(v.nais - v.nel, 0)}) ÷ (${num(v.ps)} × ${pct(v.pec, 0)} + ${num(v.ns)} × ${pct(v.nec, 0)}) = <b>${pct(x.combined, 1)}</b>`) + F(`The sheet’s transfer-price arithmetic: maximum the PM will pay = (${fx(x.sheet426, 1)} − ${fx(v.ps * x.pRaroc, 1)}) × ${num(v.ns)} = ${fx((x.sheet426 - v.ps * x.pRaroc) * v.ns, 1)}; price the loan officer will want = ${num(v.ns)} × ${fx(v.ns * x.nRaroc, 1)} = ${fx(v.ns * v.ns * x.nRaroc, 1)}`) + chk(`The sheet’s “portfolio RaROC including the new loan”, ${fx(x.sheet426, 1)}, is ${num(v.ps)} × ${pct(x.pRaroc, 0)} + ${num(v.ns)} × ${pct(x.nRaroc, 0)}: a sum of size-weighted RaROCs in $ million, not a rate. As a rate the combined portfolio earns ${pct(x.combined, 1)}. The two transfer prices are shown as the sheet computes them.`) }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 13 — Portfolio RAPM by grade
+   ====================================================================== */
+D.push({
+  part: 'Part III', toc: 'Portfolio RAPM by grade', title: 'Portfolio RAPM: which grades pay for the risk they bring?',
+  src: 'RAPM_Examples.xls › sheet “RAPM” (Ong, 2001) and Stress_Testing_RAPM.xls › sheet “RAPM” (the scoring clusters)',
+  idea: P('RAPM for the whole book, grade by grade: net revenue less expected loss, divided by the economic capital the grade uses. Grades below the portfolio’s RAPM, and above all below zero, are where the bank is not being paid for the risk it takes.') + P('The second view applies the same idea to the rating classes built in the scoring exercise.'),
+  levers: [
+    { id: 'view', type: 'seg', label: 'View', opts: [['ong', 'Credit group (Ong, 2001)'], ['cl', 'Scoring clusters']], val: 'ong' },
+    { type: 'nums', label: 'Net revenue by grade ($ million)', ids: ['g0', 'g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7'], labels: ['1', '2', '3', '4', '5', '6', '8', 'NR'], vals: C.ong.revenue, step: 1, show: V => V.view === 'ong', effect: 'Raise grade 8’s revenue: its RAPM turns positive once revenue exceeds its EL of 18.6.' },
+    { type: 'nums', label: 'Returns per customer', ids: ['c0', 'c1', 'c2', 'c3', 'c4', 'c5'], labels: ['1', '2', '3', '4', '5', '6'], vals: [100, 200, 400, 550, 300, 50], step: 10, show: V => V.view === 'cl' },
+    { type: 'nums', label: 'Unexpected loss (UL) per rating', ids: ['l0', 'l1', 'l2', 'l3', 'l4', 'l5'], labels: ['1', '2', '3', '4', '5', '6'], vals: [120, 150, 180, 300, 450, 580], step: 10, show: V => V.view === 'cl' },
+    { id: 'mult', label: 'Economic capital as a multiple of UL', min: 1, max: 5, step: 0.1, val: 3, fmt: v => fx(v, 1), show: V => V.view === 'cl', effect: 'The sheet uses 3 (about the 99% level). A higher multiple lowers every RAPM in proportion.' }
+  ],
+  compute: v => v.view === 'cl' ? { cl: C.clusterRAPM([v.c0, v.c1, v.c2, v.c3, v.c4, v.c5], [v.l0, v.l1, v.l2, v.l3, v.l4, v.l5], v.mult) } : { o: C.ongRAPM([v.g0, v.g1, v.g2, v.g3, v.g4, v.g5, v.g6, v.g7]) },
+  figs: x => x.o ? [['Total net revenue', num(x.o.TR, 0)], ['Total EL', num(x.o.TL, 1)], ['Total EC', num(x.o.TE, 1)], ['Portfolio RAPM', pct(x.o.port, 1), true], ['Lowest grade RAPM', pct(Math.min(...x.o.rows.map(r => r.rapm)), 1)]] : [['Total returns', num(x.cl.TR)], ['Economic capital needed', num(x.cl.TE)], ['Portfolio RAPM', pct(x.cl.TR / x.cl.TE, 1), true], ['Best rating', 'Rating ' + x.cl.rows.reduce((b, r) => r.rapm > b.rapm ? r : b).rating]],
+  steps: (x, v) => {
+    if (x.o) {
+      const o = x.o, rs = o.rows.map(r => r.rapm); const lo = Math.min(0, ...rs) * 1.3, hi = Math.max(...rs, o.port) * 1.2;
+      return [
+        { t: 'The credit group’s portfolio', html: tbl(['Sample portfolio summary', ''], [['Total number of facilities', num(C.ong.summary.facilities)], ['Commitments ($ billion)', C.ong.summary.commitments], ['Current outstanding ($ billion)', C.ong.summary.outstanding], ['Total regulatory capital ($ billion)', C.ong.summary.regCapital]]) },
+        { t: 'Breakdown by internal rating', html: tbl(['Grade', 'Commitment ($m)', 'Outstanding ($m)', 'EAD ($m)', 'EL ($m)', 'EL ÷ EAD', 'Risk contribution ($m)', 'RC ÷ EAD', 'Economic capital ($m)'], o.rows.map(r => [r.grade, num(r.com), num(r.os), num(r.ead), fx(r.el, 1), pct(r.el / r.ead, 2), fx(r.rc, 1), pct(r.rc / r.ead, 2), fx(r.ec, 1)]).concat([['Total', num(o.totals.com), num(o.totals.os), num(o.totals.ead), fx(o.TL, 1), pct(o.TL / o.totals.ead, 2), fx(o.totals.rc, 1), pct(o.totals.rc / o.totals.ead, 2), fx(o.TE, 1)]]), { tot: 8 }) + cap('<b>What it shows.</b> Expected loss per unit of exposure climbs steeply down the grades: grade 8 loses 45% of its EAD on average, grade 1 almost nothing.') },
+        { t: 'RAPM for each grade', html: F('RAPM = (net revenue − EL) ÷ economic capital') + F(`Grade 3: (${fx(o.rows[2].rev, 0)} − ${fx(o.rows[2].el, 1)}) ÷ ${fx(o.rows[2].ec, 1)} = <b>${pct(o.rows[2].rapm, 1)}</b> &nbsp;&nbsp; Grade 8: (${fx(o.rows[6].rev, 0)} − ${fx(o.rows[6].el, 1)}) ÷ ${fx(o.rows[6].ec, 1)} = <b>${pct(o.rows[6].rapm, 1)}</b>`) + chart('g3', 270) + cap('<b>What it shows.</b> RAPM by grade against the portfolio’s (dashed). The sheet’s note: “Negative RAPM indicates the bank is not being compensated for risk and loans are not worthwhile.” Raise a grade’s revenue to see what it would take to bring it up to the portfolio.'),
+          charts: { g3: { x: [-0.5, 7.5], y: [lo, hi], xt: o.rows.map((r, i) => ({ v: i, t: r.grade })), xl: 'Internal rating', yl: 'RAPM', yf: v => pct(v, 0), layers: [{ type: 'bars', bars: o.rows.map((r, i) => ({ x: i, w: 0.6, y: r.rapm, c: r.rapm < 0 ? COL.berry : r.rapm < o.port ? COL.blue : COL.navy, lab: pct(r.rapm, 0) })) }, { type: 'h', y: o.port, c: COL.pink, dash: '6 4', lab: 'portfolio ' + pct(o.port, 1), anchor: 'start' }] } } },
+        { t: 'Portfolio RAPM', html: F(`Portfolio RAPM = (total revenue − total EL) ÷ total EC = (${num(o.TR)} − ${fx(o.TL, 1)}) ÷ ${fx(o.TE, 1)} = <b>${pct(o.port, 2)}</b>`) }
+      ];
+    }
+    const c = x.cl;
+    return [
+      { t: 'The rating classes from the scoring exercise', html: P('“Applying RAPM to the ratings system we have constructed.” Customers C1–C6 from the scoring exercise fall into six rating classes by score.') + tbl(['Rating', 'Score cluster', 'Customers', 'Number', 'Returns per customer', 'Total returns', 'UL', 'Economic capital', 'RAPM'], c.rows.map(r => [r.rating, r.range, r.who || '—', r.n, num(r.per), num(r.tot), num(r.ul), num(r.ec), pct(r.rapm, 1)]).concat([['Total', '', '', '', '', num(c.TR), '', num(c.TE), pct(c.TR / c.TE, 1)]]), { tot: 6 }) + F(`Economic capital = ${fx(v.mult, 1)} × UL &nbsp;&nbsp; RAPM = total returns ÷ economic capital`) + chk('RAPM_Examples.xls has an earlier version of this table that sets capital at 130% to 350% of returns rather than from UL; the Stress_Testing_RAPM.xls version is used here. This table divides returns by capital without subtracting EL.') },
+      { t: 'Ratings and returns distribution', html: chart('h2', 240) + cap(`<b>What it shows.</b> The sheet’s chart: customers in each rating class. “This distribution of customers in the various ratings classes generates this return”: ${num(c.TR)} in total.`),
+        charts: { h2: { x: [0.4, 6.6], y: [0, Math.max(...c.rows.map(r => r.n)) * 1.3], xt: c.rows.map(r => ({ v: +r.rating, t: r.rating })), xl: 'Rating', yl: 'Number of customers', yf: v => fx(v, 1), layers: [{ type: 'bars', bars: c.rows.map(r => ({ x: +r.rating, w: 0.55, y: r.n, c: COL.blue, lab: String(r.n) })) }] } } },
+      { t: 'RAPM levels and ratings', html: chart('h3', 260) + cap(`<b>What it shows.</b> The sheet’s chart: RAPM by rating. Capital needed for this mix of customers: ${num(c.TE)} (“the amount of risk capital necessary for this distribution of customers”). Rating 6 earns almost nothing for the capital it ties up.`),
+        charts: { h3: { x: [0.4, 6.6], y: [0, Math.max(...c.rows.map(r => r.rapm), c.TR / c.TE) * 1.25], xt: c.rows.map(r => ({ v: +r.rating, t: r.rating })), xl: 'Rating', yl: 'RAPM', yf: v => fx(v, 1), layers: [{ type: 'bars', bars: c.rows.map(r => ({ x: +r.rating, w: 0.55, y: r.rapm, c: r.rapm < c.TR / c.TE ? COL.blue : COL.navy, lab: fx(r.rapm, 2) })) }, { type: 'h', y: c.TR / c.TE, c: COL.pink, dash: '6 4', lab: 'portfolio ' + fx(c.TR / c.TE, 2), anchor: 'start' }] } } }
+    ];
+  }
+});
+
+/* ======================================================================
+   DEMO 14 — Rebalancing
+   ====================================================================== */
+D.push({
+  part: 'Part III', toc: 'Rebalancing: minimum UL vs maximum RAPM', title: 'Rebalancing: minimise risk, or maximise return per unit of risk?',
+  src: 'Stress_Testing_Credit_Models_Pfl.xls › sheet “Rebalance”',
+  idea: P('“Most often the portfolio manager is faced with an existing portfolio and must choose some way of rebalancing”, because the market changes or money flows in and out.') + P('Two objectives give two different answers: minimise the portfolio’s unexpected loss (UL), or maximise its RAPM (mean net return ÷ UL). The weights must add to 1; a negative weight means selling short.'),
+  levers: [
+    { id: 'w1', label: 'Weight on asset 1', min: -1, max: 2, step: 0.01, val: 0.3, fmt: v => pct(v, 0) },
+    { id: 'w2', label: 'Weight on asset 2', min: -1, max: 2, step: 0.01, val: 0.25, fmt: v => pct(v, 0), effect: 'Asset 3 takes the rest so the weights add to 1 (the sheet’s constraint). Asset 3 has the highest return but by far the highest variance.' },
+    { type: 'btns', label: 'Let the “Solver” choose', items: [['min', 'Minimise UL'], ['max', 'Maximise RAPM'], ['back', 'Back to the existing mix']], effect: 'Sets the weights to the solution of each objective.' },
+    { type: 'h', label: 'Targeting correlation (five assets)' },
+    { id: 'vf', label: 'Key variance adjustment factor', min: 0.25, max: 3, step: 0.05, val: 1, fmt: v => fx(v, 2), effect: 'Scales every variance and covariance: UL(p) moves with its square root.' },
+    { id: 'cf', label: 'Key correlation adjustment factor', min: -1, max: 2, step: 0.05, val: 1, fmt: v => fx(v, 2), effect: 'Scales the covariances between different assets only. Lower it to see diversification grow.' }
+  ],
+  actions: { min: V => { const w = C.minUL(C.reb.cov); V.w1 = +w[0].toFixed(4); V.w2 = +w[1].toFixed(4); }, max: V => { const w = C.maxRAPM(C.reb.mu, C.reb.cov); V.w1 = +w[0].toFixed(4); V.w2 = +w[1].toFixed(4); }, back: V => { V.w1 = 0.3; V.w2 = 0.25; } },
+  compute: v => {
+    const mu = C.reb.mu, cov = C.reb.cov; const w = [v.w1, v.w2, 1 - v.w1 - v.w2];
+    const ex = C.portStats(C.reb.w, mu, cov), cur = C.portStats(w, mu, cov); const wm = C.minUL(cov), wx = C.maxRAPM(mu, cov); const mn = C.portStats(wm, mu, cov), mx = C.portStats(wx, mu, cov);
+    const cov5 = C.adjCov(C.reb5.cov, v.vf, v.cf); const el5 = C.dot(C.reb5.mu, C.reb5.w), ul5 = Math.sqrt(Math.max(0, C.quad(C.reb5.w, cov5, C.reb5.w)));
+    return { w, ex, cur, wm, wx, mn, mx, cov5, el5, ul5 };
+  },
+  figs: x => [['Mean net return', pct(x.cur.mean, 2)], ['Portfolio UL', fx(x.cur.ul, 4)], ['RAPM', fx(x.cur.rapm, 3), true], ['Lowest possible UL', fx(x.mn.ul, 4)], ['Highest possible RAPM', fx(x.mx.rapm, 3)]],
+  steps: (x, v) => {
+    const sets = [['Existing', C.reb.w, COL.grey], ['Minimum UL', x.wm, COL.navy], ['Maximum RAPM', x.wx, COL.pink], ['Your weights', x.w, COL.amber]];
+    const bars = []; sets.forEach(([n, w, c], s) => w.forEach((z, i) => bars.push({ x: i + (s - 1.5) * 0.2, w: 0.18, y: z, c })));
+    const pts = [[x.ex.ul, x.ex.mean, COL.grey, 8, 'existing ' + fx(x.ex.rapm, 3)], [x.mn.ul, x.mn.mean, COL.navy, 8, 'min UL ' + fx(x.mn.rapm, 3)], [x.mx.ul, x.mx.mean, COL.pink, 8, 'max RAPM ' + fx(x.mx.rapm, 3)]];
+    const ulmax = Math.max(...pts.map(p => p[0]), x.cur.ul) * 1.2, mmax = Math.max(...pts.map(p => p[1]), x.cur.mean, 0) * 1.25;
+    return [
+      { t: 'The existing portfolio', html: `<div class="two">${tbl(['', 'Mean net return (AIS − EL)', 'Weight'], ['Asset 1', 'Asset 2', 'Asset 3'].map((n, i) => [n, pct(C.reb.mu[i], 0), pct(C.reb.w[i], 0)]))}${tbl(['Variance-covariance', 'Asset 1', 'Asset 2', 'Asset 3'], C.reb.cov.map((r, i) => ['Asset ' + (i + 1), ...r.map(z => fx(z, 2))]))}</div>` + F(`Mean net return = Σ w × mean = <b>${pct(x.ex.mean, 2)}</b> &nbsp;&nbsp; Portfolio UL = √(wᵀ Σ w) = <b>${fx(x.ex.ul, 4)}</b> &nbsp;&nbsp; RAPM = ${pct(x.ex.mean, 2)} ÷ ${fx(x.ex.ul, 4)} = <b>${fx(x.ex.rapm, 3)}</b>`) + P('“How can the PM rebalance this portfolio? What should be the objective?”') },
+      { t: 'The constraint: weights add to 1', html: F(`w(1) + w(2) + w(3) = ${pct(x.w[0], 0)} + ${pct(x.w[1], 0)} + ${pct(x.w[2], 0)} = 100%`) + P('“The new resulting proportions indicate how much we short and long the existing assets”: a weight above the existing one means buy, below means sell, and below zero means sell short.') },
+      { t: 'Objective 1: minimise UL', html: F(`Solver’s answer: weights ${x.wm.map(z => pct(z, 1)).join(', ')} → UL = <b>${fx(x.mn.ul, 4)}</b>, mean = ${pct(x.mn.mean, 2)}, RAPM = ${fx(x.mn.rapm, 3)}`) + chart('b3', 260) + cap('<b>What it shows.</b> Weights under each objective, and your own (from the levers). Minimising UL moves out of asset 3, the most volatile, and into asset 1, which has the lowest variance.'),
+        charts: { b3: { x: [-0.5, 2.5], y: [Math.min(0, ...bars.map(b => b.y)) - 0.05, Math.max(...bars.map(b => b.y)) * 1.15], xt: [{ v: 0, t: 'Asset 1' }, { v: 1, t: 'Asset 2' }, { v: 2, t: 'Asset 3' }], yl: 'Weight', yf: v => pct(v, 0), layers: [{ type: 'bars', bars }], legend: sets.map(s => [s[0], s[2]]) } } },
+      { t: 'Objective 2: maximise RAPM', html: F(`Solver’s answer: weights ${x.wx.map(z => pct(z, 1)).join(', ')} → RAPM = <b>${fx(x.mx.rapm, 3)}</b>, UL = ${fx(x.mx.ul, 4)}, mean = ${pct(x.mx.mean, 2)}`) + chart('b4', 270) + cap('<b>What it shows.</b> Each portfolio’s risk (UL) and mean net return; the label gives its RAPM. The steeper the line from the origin to a point, the higher its RAPM. Minimum UL is the leftmost point; maximum RAPM sits just to its right with a little more return. The ring marks your own weights.'),
+        charts: { b4: { x: [0, ulmax], y: [Math.min(0, x.cur.mean * 1.2), mmax], m: { r: 84 }, xl: 'Portfolio UL', yl: 'Mean net return', xf: v => fx(v, 2), yf: v => pct(v, 1), layers: [{ type: 'raw', f: (W, H, sx, sy) => pts.map(p => `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(p[0])}" y2="${sy(p[1])}" stroke="${p[2]}" stroke-dasharray="4 4" opacity=".7"/>`).join('') + pts.map((p, k) => `<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="${p[3]}" fill="${p[2]}"/><text x="${sx(p[0]) + (k === 1 ? -12 : 12)}" y="${sy(p[1]) + (k === 2 ? -10 : 18)}" text-anchor="${k === 1 ? 'end' : 'start'}" style="fill:${p[2]};font-weight:700">${p[4]}</text>`).join('') + `<circle cx="${sx(x.cur.ul)}" cy="${sy(x.cur.mean)}" r="11" fill="none" stroke="${COL.amber}" stroke-width="3"/>` }], legend: sets.map(s => [s[0], s[2]]) } } },
+      { t: 'What do we learn?', html: P('“What do we learn about the relationship between RAPM and the objectives of the PM?”') + `<ul class="q"><li>Minimising UL alone already lifts RAPM from ${fx(x.ex.rapm, 3)} to ${fx(x.mn.rapm, 3)}, because the existing mix holds too much of the most volatile asset.</li><li>Maximising RAPM adds little more (${fx(x.mx.rapm, 3)}) and accepts a slightly higher UL (${fx(x.mx.ul, 4)} against ${fx(x.mn.ul, 4)}) for a higher mean return.</li><li>The two objectives agree on direction (out of asset 3) but not on size: the choice of objective is a choice of risk appetite.</li></ul>` },
+      { t: 'Targeting correlation (five assets)', html: P('“Using this powerful tool it seems that the PM could also choose to target correlation through a choice of certain exposures over others; try this as an exercise.”') + tbl(['Adjusted Σ', 'A1', 'A2', 'A3', 'A4', 'A5'], x.cov5.map((r, i) => ['Asset ' + (i + 1), ...r.map(z => fx(z, 3))])) + F(`EL = Σ w × EL = <b>${fx(x.el5, 4)}</b> &nbsp;&nbsp; UL(p) = √(wᵀ Σ w) = <b>${fx(x.ul5, 4)}</b> &nbsp;&nbsp; UL(99%) = 3 × UL(p) = <b>${fx(3 * x.ul5, 4)}</b>`) + cap('<b>What it shows.</b> Turning the correlation factor down shrinks the covariances between assets and UL(p) with them; turning the variance factor up scales all risk.') + chk('The sheet’s UL(p) cell multiplies the expected-return column into the matrix in place of the weights (0.1619; with the weights it is 0.2265). Its adjustment factors are applied unevenly: asset 1’s row is multiplied by the variance factor, the other variances by its square root, three of asset 2’s covariances by the square root of the correlation factor, and the remaining cells are typed in. The demo applies the variance factor to every entry and the correlation factor to the covariances only.') }
+    ];
+  }
+});
+
+
+/* ======================================================================
+   DEMO — Project debt capacity (SADC_Project_Finance_Example.xls, "Financing Plan")
+   ====================================================================== */
+C.pfAF = (g, I, N) => Math.abs(I - g) < 1e-12 ? N / (1 + I) : (1 - Math.pow((1 + g) / (1 + I), N)) / (I - g);
+C.pf = (R, E, Cn, T, gR, gE, I, N, a, M, D) => {
+  const aR = C.pfAF(gR, I, N), aE = C.pfAF(gE, I, N), a0 = C.pfAF(0, I, N);
+  const pvR = (1 - T) * R * aR, pvE = (1 - T) * E * aE, pvC = T * Cn * a0, pv = pvR - pvE + pvC;
+  const years = Array.from({ length: N }, (_, i) => { const t = i + 1; const cf = (1 - T) * (R * Math.pow(1 + gR, i) - E * Math.pow(1 + gE, i)) + T * Cn; return { t, cf, pv: cf / Math.pow(1 + I, t) }; });
+  const rExact = (a * D + pvE - pvC) / ((1 - T) * aR);
+  const rSheet = Math.abs(I - gR) < 1e-12 ? NaN : (a * D * (I - gR)) / ((1 - T) * (1 - Math.pow((1 + gR) / (1 + I), N))) + E;
+  return { pvR, pvE, pvC, pv, years, dstar: pv / a, rExact, rSheet, dM: pv / (a * Math.pow(1 + I, M)), pvM: Math.pow(1 + I, M) * a * (pv / (a * Math.pow(1 + I, M))) };
+};
+D.push({
+  part: 'Part I', toc: 'A project: how much debt can it carry?', title: 'Project finance: how much debt can the project’s cash flow carry?',
+  src: 'SADC_Project_Finance_Example.xls › sheet “Financing Plan”',
+  idea: P('A project has no credit history. What a lender can rely on is the cash the project is forecast to produce once it is running.') + P('The sheet turns that forecast into a borrowing capacity: value the after-tax cash flows over the life of the loan, then divide by the <b>coverage ratio</b> the lender wants, that is, how many times the cash flow must cover the debt.'),
+  levers: [
+    { id: 'R', label: 'Cash revenues, first full year, R', min: 50, max: 300, step: 1, val: 150, fmt: v => num(v), effect: 'More revenue raises the project’s value and its debt capacity.' },
+    { id: 'E', label: 'Cash expenses, first full year, E', min: 0, max: 150, step: 1, val: 26, fmt: v => num(v) },
+    { id: 'Cn', label: 'Non-cash, tax-deductible expenses, C', min: 0, max: 60, step: 1, val: 0, fmt: v => num(v), effect: 'These cost no cash but reduce tax, so they add T × C to each year’s cash flow. The sheet sets C to 0.' },
+    { id: 'T', label: 'Income tax rate, T', min: 0, max: 0.6, step: 0.01, val: 0.4, fmt: v => pct(v, 0) },
+    { id: 'gR', label: 'Growth of revenues per year, g(R)', min: 0, max: 0.09, step: 0.005, val: 0.05, fmt: v => pct(v, 1), effect: 'Set this to 3% to answer the sheet’s question 3: slower growth means the first-year revenue has to be higher to carry the same debt.' },
+    { id: 'gE', label: 'Growth of expenses per year, g(E)', min: 0, max: 0.09, step: 0.005, val: 0.05, fmt: v => pct(v, 1) },
+    { id: 'I', label: 'Interest cost of debt, I', min: 0.04, max: 0.2, step: 0.005, val: 0.1, fmt: v => pct(v, 1), effect: 'A higher interest rate discounts the cash flows more heavily and lowers the debt the project can carry.' },
+    { id: 'N', label: 'Life of the loan, N (years)', min: 3, max: 25, step: 1, val: 12, fmt: v => num(v) },
+    { id: 'a', label: 'Target cash-flow coverage ratio, a', min: 1, max: 2.5, step: 0.05, val: 1.5, fmt: v => fx(v, 2), effect: 'The lender’s safety margin. At 1.0 the debt equals the whole value of the cash flows; at 1.5 it is two-thirds of it.' },
+    { type: 'h', label: 'Questions 3 and 4' },
+    { id: 'Dl', label: 'Debt level to support (question 3)', min: 100, max: 700, step: 10, val: 350, fmt: v => num(v) },
+    { id: 'M', label: 'Deferral before repayment, M (years)', min: 0, max: 5, step: 1, val: 2, fmt: v => num(v), effect: 'Interest accrues during the deferral, so the loan that can be granted today is smaller.' }
+  ],
+  compute: v => C.pf(v.R, v.E, v.Cn, v.T, v.gR, v.gE, v.I, v.N, v.a, v.M, v.Dl),
+  figs: x => [['Present value of the project', fx(x.pv, 1)], ['Debt capacity, D*', fx(x.dstar, 1), true], ['Debt capacity with deferral', fx(x.dM, 1)]],
+  steps: (x, v) => {
+    const cov = Array.from({ length: 31 }, (_, i) => 1 + i * 0.05);
+    return [
+      { t: 'The forecast', html: P('The sheet starts from the first full year of operation and lets revenues and expenses grow at fixed rates over the life of the loan.') + tbl(['Input', 'Value'], [['R, cash revenues in the first full year', num(v.R)], ['E, cash expenses in the first full year', num(v.E)], ['C, non-cash tax-deductible expenses', num(v.Cn)], ['T, income tax rate', pct(v.T, 0)], ['g(R), growth of revenues', pct(v.gR, 1)], ['g(E), growth of expenses', pct(v.gE, 1)], ['I, interest cost of debt', pct(v.I, 1)], ['N, life of the loan', num(v.N) + ' years'], ['a, target coverage ratio', fx(v.a, 2)]]) + P('The sheet leaves K, the total capital cost, blank: borrowing capacity depends on the cash flows, not on what the project cost to build.') },
+      { t: 'Question 1: the present value of the project', html: F('PV = (1 − T) × R × A(g(R)) − (1 − T) × E × A(g(E)) + T × C × A(0), &nbsp; where A(g) = [1 − ((1 + g) ÷ (1 + I))^N] ÷ (I − g)') + F(`PV = ${fx(x.pvR, 1)} − ${fx(x.pvE, 1)} + ${fx(x.pvC, 1)} = <b>${fx(x.pv, 2)}</b>`) + chart('p2', 280) + cap('<b>What it shows.</b> Each year’s after-tax cash flow and what it is worth today at the interest rate on the debt. The dark bars add up to the present value. Raise the interest rate and the dark bars shrink, most of all in the later years.'),
+        charts: { p2: { x: [0.4, v.N + 0.6], y: [0, Math.max(...x.years.map(y => y.cf)) * 1.15], xt: x.years.filter(y => v.N <= 14 || y.t % 2 === 1).map(y => ({ v: y.t, t: String(y.t) })), xl: 'Year of operation', yl: 'Cash flow', layers: [{ type: 'bars', bars: x.years.map(y => ({ x: y.t - 0.2, w: 0.36, y: y.cf, c: COL.blue })) }, { type: 'bars', bars: x.years.map(y => ({ x: y.t + 0.2, w: 0.36, y: y.pv, c: COL.navy })) }], legend: [['After-tax cash flow', COL.blue], ['Its value today', COL.navy]] } } },
+      { t: 'Question 2: the debt capacity', html: F(`D* = PV ÷ a = ${fx(x.pv, 2)} ÷ ${fx(v.a, 2)} = <b>${fx(x.dstar, 2)}</b>`) + P('“The project is capable of supporting D* of debt bearing at I% interest rate over N years.”') + chart('p3', 270) + cap('<b>What it shows.</b> Debt capacity at every coverage ratio from 1.0 to 2.5. The vertical line is the ratio chosen. A lender who asks for more cover lends less against the same cash flows.'),
+        charts: { p3: { x: [1, 2.5], y: [0, x.pv * 1.08], xl: 'Target coverage ratio, a', yl: 'Debt capacity, D*', xf: z => fx(z, 1), layers: [{ type: 'line', pts: cov.map(c => [c, x.pv / c]), c: COL.navy }, { type: 'v', x: v.a, c: COL.pink, dash: '5 4', lab: 'D* = ' + fx(x.dstar, 1) }] } } },
+      { t: 'Question 3: the revenue needed for a given debt', html: P(`“Suppose now the Debt level is $${num(v.Dl)}; how much revenue would the project have to generate in the first full year?”`) + F(`R* = [a × D + (1 − T) × E × A(g(E)) − T × C × A(0)] ÷ [(1 − T) × A(g(R))] = <b>${fx(x.rExact, 2)}</b>`) + P(`“What happens to R* if the long-run growth rate of revenue falls to 3%?” The sheet leaves this cell empty. Move g(R) to 3% to see it: with growth of ${pct(v.gR, 1)}, R* is ${fx(x.rExact, 2)}.`) + (Math.abs(x.rExact - x.rSheet) > 0.005 ? chk(`The sheet’s formula for R* adds first-year expenses E on their own, which is exact only when revenues and expenses grow at the same rate and C is 0. With the current inputs it gives ${fx(x.rSheet, 2)}; solving the present-value equation exactly gives ${fx(x.rExact, 2)}.`) : '') },
+      { t: 'Question 4: a deferral period', html: P(`“Suppose there is a deferral period of payment of M years. What is the PV, the maximum loan amount?”`) + F(`PV(M) = (1 + I)^M × a × D* &nbsp;&nbsp; so &nbsp;&nbsp; D* = PV ÷ [a × (1 + I)^M] = ${fx(x.pv, 2)} ÷ [${fx(v.a, 2)} × ${fx(Math.pow(1 + v.I, v.M), 4)}] = <b>${fx(x.dM, 2)}</b>`) + chart('p5', 240) + cap(`<b>What it shows.</b> The largest loan at each deferral period. Every year of deferral adds a year of accrued interest to what must be repaid, so the amount that can be lent today falls by the factor (1 + I) each year.`),
+        charts: { p5: { x: [-0.5, 5.5], y: [0, x.dstar * 1.15], xt: [0, 1, 2, 3, 4, 5].map(m => ({ v: m, t: m + (m === 1 ? ' year' : ' years') })), yl: 'Maximum loan', layers: [{ type: 'bars', bars: [0, 1, 2, 3, 4, 5].map(m => ({ x: m, w: 0.55, y: x.pv / (v.a * Math.pow(1 + v.I, m)), c: m === v.M ? COL.pink : COL.navy, lab: fx(x.pv / (v.a * Math.pow(1 + v.I, m)), 1) })) }] } } }
+    ];
+  }
+});
+
+// course order: Part I builds RAPM (old demos 1, 2, 4, project debt capacity, 5, 12, 13, 14); Part II covers the inputs (old 3, 6-11)
+(function () { const o = [1, 2, 4, 15, 5, 12, 13, 14, 3, 6, 7, 8, 9, 10, 11]; const src = D.slice(); if (src.length !== o.length) throw new Error('demo count'); D.length = 0; o.forEach((k, i) => { const d = src[k - 1]; d.part = i < 8 ? 'Part I' : 'Part II'; D.push(d); }); })();
+
+start();
+
+</script>
+</body>
+</html>
